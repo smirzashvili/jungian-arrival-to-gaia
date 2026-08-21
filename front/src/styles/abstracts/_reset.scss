@@ -1,0 +1,86 @@
+@use './variables' as *;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html {
+    font-size: calc(16px * var(--app-scale));
+    scrollbar-width: none;
+    -webkit-scrollbar-width: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 500;
+    width: 100vw;
+    height: 100vh;
+}
+
+#root, .app {
+    width: 100vw;
+    height: 100vh;
+}
+
+input,
+button,
+textarea,
+select {
+    color: inherit;
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    outline: none;
+}
+
+img,
+svg {
+    vertical-align: middle;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+a {
+    text-decoration: none;
+    color: unset;
+    transition: 200ms;
+
+    &:visited {
+        color: unset;
+    }
+
+    &:not(.logoContainer):hover {
+        opacity: .7;
+    }
+}
+
+h1, h2 {
+    font-weight: 600;
+}
+
+textarea {
+    resize: none;
+}
+
+ul {
+    list-style: none;
+}
+
+::selection {
+    background-color: var(--secondary-green);
+    color: var(--white);
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}

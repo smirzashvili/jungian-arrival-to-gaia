@@ -1,0 +1,618 @@
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bradley";
+  src: url("/fonts/Bradley.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --bg-color: rgb(250, 250, 250);
+  --navigation-bg-color: rgb(255, 255, 255, 0.8);
+  --white: #ffffff;
+  --primary-green: #199890;
+  --secondary-green: #199890bb;
+  --darker-green: #16817a;
+  --border-grey: #e5e7eb;
+  --darker-grey: rgb(118, 118, 118);
+  --hover-grey: #e7edf3;
+  --text-color: black;
+  --primary-red: #e20000;
+  --shadow-sm: 0 0 #0000, 0 0 #0000, 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 0 #0000, 0 0 #0000, 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 0 #0000, 0 0 #0000, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+body.dark {
+  --bg-color: #111827;
+  --text-color: #f5f5f5;
+  --border-grey: rgb(55, 65, 81);
+  --white: rgb(31, 41, 55);
+  --hover-grey: hsl(218, 33%, 23%);
+  --navigation-bg-color: rgb(31, 41, 55, 0.8);
+  --darker-grey: #f5f5f5d2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -moz-user-select: none;
+       user-select: none;
+  -webkit-user-select: none;
+}
+
+html {
+  font-size: calc(16px * var(--app-scale));
+  scrollbar-width: none;
+  -webkit-scrollbar-width: none;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 500;
+  width: 100vw;
+  height: 100vh;
+}
+
+#root, .app {
+  width: 100vw;
+  height: 100vh;
+}
+
+input,
+button,
+textarea,
+select {
+  color: inherit;
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  outline: none;
+}
+
+img,
+svg {
+  vertical-align: middle;
+  -moz-user-select: none;
+       user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+a {
+  text-decoration: none;
+  color: unset;
+  transition: 200ms;
+}
+a:visited {
+  color: unset;
+}
+a:not(.logoContainer):hover {
+  opacity: 0.7;
+}
+
+h1, h2 {
+  font-weight: 600;
+}
+
+textarea {
+  resize: none;
+}
+
+ul {
+  list-style: none;
+}
+
+::-moz-selection {
+  background-color: var(--secondary-green);
+  color: var(--white);
+}
+
+::selection {
+  background-color: var(--secondary-green);
+  color: var(--white);
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.coinStages {
+  width: 100%;
+  height: 100%;
+  background-image: url("../assets/backgroundImg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.coinStages > .backgroundSymbol {
+  position: absolute;
+  height: 100vh;
+  width: auto;
+  right: 0;
+  top: 0;
+}
+.coinStages > .container {
+  position: relative;
+  width: 56vw;
+  height: 68vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 5.5vh;
+}
+.coinStages > .container > .stagesBg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+}
+.coinStages > .container > h2 {
+  color: rgba(0, 0, 0, 0.5);
+  font-weight: 400;
+  font-family: Inter;
+}
+
+.login {
+  width: 100%;
+  height: 100%;
+  background-image: url("../assets/backgroundImg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.login > .backgroundSymbol {
+  position: absolute;
+  height: 100vh;
+  width: auto;
+  right: 0;
+  top: 0;
+}
+.login > form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px;
+  width: 32%;
+}
+.login > form > .title {
+  white-space: nowrap;
+  font-size: 110px;
+}
+.login > form > h2 {
+  font-size: 32px;
+  color: rgba(0, 0, 0, 0.8);
+  font-weight: lighter;
+}
+.login > form > div {
+  display: flex;
+  flex-direction: column;
+}
+.login > form > div > label {
+  font-size: 24px;
+  color: rgba(0, 0, 0, 0.8);
+}
+.login > form > div > input {
+  border: 2px solid rgba(0, 0, 0, 0.8);
+  background: transparent;
+  color: rgba(0, 0, 0, 0.8);
+  border-radius: 4px;
+  width: 100%;
+  height: 46px;
+  font-size: 18px;
+  padding: 8px;
+}
+.login > form > div.privacy {
+  flex-direction: row;
+  gap: 8px;
+}
+.login > form > div.privacy > label {
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.8);
+}
+.login > form > div.privacy > input {
+  width: 18%;
+  height: 24px;
+}
+.login > form > button {
+  margin-right: 24px;
+  margin-bottom: 24px;
+  background: none;
+  border: 2px solid rgba(0, 0, 0, 0.8);
+  color: rgba(0, 0, 0, 0.8);
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.coinStageInfo {
+  width: 100%;
+  height: 100%;
+  background-color: black;
+}
+.coinStageInfo > .firstGoddessVideo, .coinStageInfo > .secondGoddessVideo {
+  width: 100%;
+  height: 100%;
+}
+.coinStageInfo > .firstGoddessVideo > iframe, .coinStageInfo > .secondGoddessVideo > iframe {
+  width: 100%;
+  height: 100%;
+}
+.coinStageInfo > .firstGoddessInfo, .coinStageInfo > .secondGoddessInfo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+}
+.coinStageInfo > .firstGoddessInfo > .redLine, .coinStageInfo > .secondGoddessInfo > .redLine {
+  width: 5%;
+  height: 100%;
+  background-color: #B93D45;
+}
+.coinStageInfo > .firstGoddessInfo > .videoContainer, .coinStageInfo > .secondGoddessInfo > .videoContainer {
+  width: 45%;
+  height: 100%;
+}
+.coinStageInfo > .firstGoddessInfo > .videoContainer > iframe, .coinStageInfo > .secondGoddessInfo > .videoContainer > iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.title {
+  color: #B83D44;
+  font-size: 80px;
+  font-family: "Bradley";
+}
+.title > span {
+  font-size: 40px;
+}
+
+.coinStageItem {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.coinStageItem > h3 {
+  color: #B83D44;
+}
+.coinStageItem > .imageContainer {
+  position: relative;
+  width: 125px;
+  height: 125px;
+  z-index: 1;
+  cursor: pointer;
+}
+.coinStageItem > .imageContainer > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.coinStageItem > .textContainer {
+  background-color: rgba(217, 217, 217, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px;
+  width: 183px;
+  height: 90px;
+  border-radius: 17px;
+  transform: translateY(-24px);
+}
+.coinStageItem > .textContainer > p {
+  width: 80%;
+  text-align: center;
+  color: #6A4D27;
+  margin-top: 10px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+}
+.coinStageItem:nth-of-type(1) {
+  top: 6%;
+  left: 50%;
+}
+.coinStageItem:nth-of-type(2) {
+  top: 14%;
+  left: 76%;
+}
+.coinStageItem:nth-of-type(3) {
+  top: 38%;
+  left: 96%;
+}
+.coinStageItem:nth-of-type(4) {
+  top: 78%;
+  left: 96%;
+}
+.coinStageItem:nth-of-type(5) {
+  top: 98%;
+  left: 76%;
+}
+.coinStageItem:nth-of-type(6) {
+  top: 105%;
+  left: 50%;
+}
+.coinStageItem:nth-of-type(7) {
+  top: 98%;
+  left: 24%;
+}
+.coinStageItem:nth-of-type(8) {
+  top: 78%;
+  left: 4%;
+}
+.coinStageItem:nth-of-type(9) {
+  top: 38%;
+  left: 4%;
+}
+.coinStageItem:nth-of-type(10) {
+  top: 14%;
+  left: 24%;
+}
+
+.coinSelectionModal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: rgba(30, 20, 10, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.coinSelectionModal > .container {
+  background: oklch(98% 0.008 60deg);
+  border-radius: 14px;
+  padding: 40px 48px;
+  width: 1180px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 20px 60px;
+  position: relative;
+}
+.coinSelectionModal > .container > .nextButton {
+  border-bottom-right-radius: 14px;
+}
+.coinSelectionModal > .container > .closeButton {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  cursor: pointer;
+  font-size: 22px;
+  color: oklch(45% 0.02 60deg);
+}
+.coinSelectionModal > .container > h1 {
+  text-align: center;
+  color: oklch(42% 0.15 25deg);
+  font-size: 26px;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+.coinSelectionModal > .container > h2 {
+  text-align: center;
+  color: oklch(50% 0.02 60deg);
+  font-size: 16px;
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+.coinSelectionModal > .container > .coinsContainer {
+  display: flex;
+  gap: 36px;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 300px;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  width: 200px;
+  cursor: pointer;
+  transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem > .imageBox {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1), opacity 0.5s ease;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  border-radius: 50%;
+  box-shadow: rgba(0, 0, 0, 0.18) 0px 4px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem > .imageBox > img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: center;
+  -o-object-fit: contain;
+     object-fit: contain;
+  border-radius: 50%;
+  border: 3px solid white;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem > .imageBox > img.coinFront {
+  transform: scaleX(1);
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem > .imageBox > img.coinBack {
+  transform: scaleX(0);
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem > h3 {
+  font-size: 18px;
+  color: oklch(42% 0.15 25deg);
+  font-weight: bold;
+  text-align: center;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem > .nextText {
+  font-size: 22px;
+  color: oklch(42% 0.15 25deg);
+  text-align: center;
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem.selected {
+  z-index: 1;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem.selected > .imageBox {
+  width: 320px;
+  height: 320px;
+  margin: 16px 0;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem.selected > h3 {
+  display: none;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem.selected .coinFront {
+  animation: coinFrontFlip 0.2s ease-in forwards;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem.selected .coinBack {
+  animation: coinBackFlip 0.2s 0.2s ease-out forwards;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: none;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem.hidden .coinFront {
+  animation: coinBackFlip 0.2s 0.2s ease-out forwards;
+}
+.coinSelectionModal > .container > .coinsContainer > .coinItem.hidden .coinBack {
+  animation: coinFrontFlip 0.2s ease-in forwards;
+}
+@keyframes coinFrontFlip {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes coinBackFlip {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.nextButton {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: unset;
+  background-color: grey;
+  pointer-events: none;
+}
+.nextButton.enabled {
+  background-color: #B83D44;
+  pointer-events: all;
+  cursor: pointer;
+}
+.nextButton img {
+  width: 32px;
+  height: 32px;
+}
+
+.videoPlayer {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+.videoPlayer > video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.videoPlayer > .playIcon {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.audioDescription {
+  width: 50%;
+  height: 100%;
+  background-image: url("../assets/stageInfoBg.png");
+  background-size: cover;
+  background-position: top;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  padding: 190px 160px 100px 160px;
+}
+.audioDescription > audio {
+  display: none;
+}
+.audioDescription > .startingText {
+  font-size: 26px;
+  text-align: center;
+}
+.audioDescription > ul {
+  font-size: 22px;
+}
+.audioDescription > ul > li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+.audioDescription > ul > li::before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #000;
+  border-radius: 50%;
+  left: 0;
+  top: 23%;
+  transform: translateY(-50%);
+}
+.audioDescription > .finalText {
+  font-size: 22px;
+  font-style: italic;
+  text-align: center;
+}/*# sourceMappingURL=style.css.map */

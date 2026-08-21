@@ -1,0 +1,25 @@
+.nextButton {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: unset;
+    background-color: grey;
+    pointer-events: none;
+
+    &.enabled {
+        background-color: #B83D44;
+        pointer-events: all;
+        cursor: pointer;
+    }
+
+    img {
+        width: 32px;
+        height: 32px;
+    }
+}

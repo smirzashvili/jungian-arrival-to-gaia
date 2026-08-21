@@ -1,0 +1,51 @@
+.audioDescription {
+    width: 50%;
+    height: 100%;
+    background-image: url("../assets/stageInfoBg.png");
+    background-size: cover;
+    background-position: top;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    padding: 190px 160px 100px 160px;
+
+    & > audio {
+        display: none;
+    }
+
+    & > .startingText {
+        font-size: 26px;
+        text-align: center;
+    }
+
+    & > ul {
+        font-size: 22px;
+
+        & > li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+
+            &::before {
+                content: "";
+                position: absolute;
+                width: 6px;
+                height: 6px;
+                background: #000;
+                border-radius: 50%;
+
+                left: 0;
+                top: 23%;
+                transform: translateY(-50%);
+            }
+        }
+    }
+
+    & > .finalText {
+        font-size: 22px;
+        font-style: italic;
+        text-align: center;
+    }
+}
