@@ -3,19 +3,19 @@ import { useParams } from 'react-router-dom'
 import VideoPlayer from '../components/VideoPlayer'
 import AudioDescription from '../components/AudioDescription'
 import NextButton from '../components/NextButton';
+import goddessesData from '../data/goddesses.js';
 
 function CoinStageInfo() {
     const [isNextButtonEnabled, setNextButtonEnabled] = useState(true);
+    const [goddessData, setGoddessData] = useState(null);
 
     const { index } = useParams();
 
     const [step, setStep] = useState(1)
 
     useEffect(() => {
-        // setTimeout(() => {
-        //     setStep(step + 1)
-        // }, 2000)
-    }, [step])
+        setGoddessData(goddessesData[index - 1]);
+    }, [])
 
     const handleNextClick = () => {
         setStep(step + 1);
@@ -30,24 +30,36 @@ function CoinStageInfo() {
     <div className='coinStageInfo'>
         {
         step === 1 ? <div className='firstGoddessVideo'>
-           <VideoPlayer src={"https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/7.1%20Lakshmi.mp4"} onEnd={handleStepEnd} />
+           <VideoPlayer src={goddessData?.first.video1} onEnd={handleStepEnd} />
         </div>
         : step === 2 ? <div className='firstGoddessInfo'>
             <div className='redLine'></div>
             <div className='videoContainer'>
-                <VideoPlayer src={"https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/7.1%20Lakshmi.mp4"} />
+                <VideoPlayer src={goddessData?.first.video2} />
             </div>
-            <AudioDescription onEnd={handleStepEnd} />
+            <AudioDescription 
+                audio1={goddessData?.first.audio1}  
+                subtitles={goddessData?.first.subtitles}  
+                audio2={goddessData?.first.audio2}  
+                audio3={goddessData?.first.audio3}  
+                onEnd={handleStepEnd} 
+            />
         </div>
         : step === 3 ? <div className='secondGoddessVideo'>
-           <VideoPlayer src={"https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/7.1%20Lakshmi.mp4"} onEnd={handleStepEnd} />
+           <VideoPlayer src={goddessData?.second.video1} onEnd={handleStepEnd} />
         </div>
         : <div className='secondGoddessInfo'>
             <div className='redLine'></div>
             <div className='videoContainer'>
-                <VideoPlayer src={"https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/7.1%20Lakshmi.mp4"} />
+                <VideoPlayer src={goddessData?.second.video2} />
             </div>
-            <AudioDescription onEnd={handleStepEnd} />
+            <AudioDescription 
+                audio1={goddessData?.second.audio1}  
+                subtitles={goddessData?.second.subtitles}  
+                audio2={goddessData?.second.audio2}  
+                audio3={goddessData?.second.audio3}  
+                onEnd={handleStepEnd} 
+            />
         </div>
         }
 

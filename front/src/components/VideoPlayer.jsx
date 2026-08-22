@@ -11,11 +11,12 @@ export default function VideoPlayer({src, onEnd}) {
 
     const handleLoadedData = async () => {
       await video.play();
+      setHasPlayButtonClicked(true);
 
-      setTimeout(() => {
-        video.pause();
-        video.currentTime = 0;
-      }, 50);
+      // setTimeout(() => {
+      //   video.pause();
+      //   video.currentTime = 0;
+      // }, 50);
     };
 
     video.addEventListener("loadeddata", handleLoadedData);

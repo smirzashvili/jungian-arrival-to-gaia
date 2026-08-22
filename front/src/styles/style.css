@@ -615,4 +615,7 @@ button, a {
   font-size: 22px;
   font-style: italic;
   text-align: center;
+}
+.audioDescription h1, .audioDescription p, .audioDescription img, .audioDescription ul, .audioDescription li, .audioDescription span {
+  transition: 0.3s;
 }/*# sourceMappingURL=style.css.map */

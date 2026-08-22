@@ -1,4 +1,3 @@
-
 import OneOne from "../assets/coinStages/1.1.png"
 import TwoOne from "../assets/coinStages/2.1.png"
 import ThreeOne from "../assets/coinStages/3.1.png"
@@ -13,7 +12,7 @@ import TenOne from "../assets/coinStages/10.1.png"
 const coinStagesData = [
     {
         id: 1,
-        text: "Separation from the Feminine",
+        text: "Exile of the Inner Feminine",
         img: OneOne
     },
     {
