@@ -6,11 +6,10 @@
     & > .firstGoddessVideo, & > .secondGoddessVideo {
         width: 100%;
         height: 100%;
-
-        & > iframe {
-            width: 100%;
-            height: 100%;
-        }
+        
+        video {
+            object-fit: contain;
+        } 
     }
 
     & > .firstGoddessInfo, & > .secondGoddessInfo {
@@ -28,11 +27,6 @@
         & > .videoContainer {
             width: 45%;
             height: 100%;
-    
-            & > iframe {
-                width: 100%;
-                height: 100%;
-            }
         }
     }
 }

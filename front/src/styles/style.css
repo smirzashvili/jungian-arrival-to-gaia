@@ -255,9 +255,9 @@ button, a {
   width: 100%;
   height: 100%;
 }
-.coinStageInfo > .firstGoddessVideo > iframe, .coinStageInfo > .secondGoddessVideo > iframe {
-  width: 100%;
-  height: 100%;
+.coinStageInfo > .firstGoddessVideo video, .coinStageInfo > .secondGoddessVideo video {
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .coinStageInfo > .firstGoddessInfo, .coinStageInfo > .secondGoddessInfo {
   width: 100%;
@@ -272,10 +272,6 @@ button, a {
 }
 .coinStageInfo > .firstGoddessInfo > .videoContainer, .coinStageInfo > .secondGoddessInfo > .videoContainer {
   width: 45%;
-  height: 100%;
-}
-.coinStageInfo > .firstGoddessInfo > .videoContainer > iframe, .coinStageInfo > .secondGoddessInfo > .videoContainer > iframe {
-  width: 100%;
   height: 100%;
 }
 
@@ -618,4 +614,7 @@ button, a {
 }
 .audioDescription h1, .audioDescription p, .audioDescription img, .audioDescription ul, .audioDescription li, .audioDescription span {
   transition: 0.3s;
+}
+.audioDescription p {
+  text-align: center;
 }/*# sourceMappingURL=style.css.map */

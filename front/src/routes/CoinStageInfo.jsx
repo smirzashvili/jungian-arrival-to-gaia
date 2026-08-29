@@ -6,15 +6,14 @@ import NextButton from '../components/NextButton';
 import goddessesData from '../data/goddesses.js';
 
 function CoinStageInfo() {
-    const [isNextButtonEnabled, setNextButtonEnabled] = useState(true);
+    const [isNextButtonEnabled, setNextButtonEnabled] = useState(false);
     const [goddessData, setGoddessData] = useState(null);
+    const [step, setStep] = useState(1);
 
     const { index } = useParams();
 
-    const [step, setStep] = useState(1)
-
     useEffect(() => {
-        setGoddessData(goddessesData[index - 1]);
+        setGoddessData(goddessesData[Number(index) - 1]);
     }, [])
 
     const handleNextClick = () => {
@@ -35,7 +34,7 @@ function CoinStageInfo() {
         : step === 2 ? <div className='firstGoddessInfo'>
             <div className='redLine'></div>
             <div className='videoContainer'>
-                <VideoPlayer src={goddessData?.first.video2} />
+                <VideoPlayer src={goddessData?.first.video2} isMuted={true} />
             </div>
             <AudioDescription 
                 audio1={goddessData?.first.audio1}  
@@ -51,7 +50,7 @@ function CoinStageInfo() {
         : <div className='secondGoddessInfo'>
             <div className='redLine'></div>
             <div className='videoContainer'>
-                <VideoPlayer src={goddessData?.second.video2} />
+                <VideoPlayer src={goddessData?.second.video2} isMuted={true} />
             </div>
             <AudioDescription 
                 audio1={goddessData?.second.audio1}  

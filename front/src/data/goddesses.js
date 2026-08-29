@@ -215,9 +215,9 @@ const goddessesData = [
     // Stage 3
     {
         first: {
-            video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/3.1%20The%20Amazonian%20Warrior.mp4',
-            video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/3/The%20Amazonian%20Warrior.mp4',
-            audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/3/The%20Amazonian%20Warrior.mp3',
+            video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/3.1%20Amazon.mp4',
+            video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/3/Amazonian%20Warrior.mp4',
+            audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/3/Amazonyan%20Warrior.mp3',
             subtitles: {
                 startingText: [
                     { id: 1, start: 0.219, text: "I am strong." },
@@ -262,8 +262,8 @@ const goddessesData = [
                     text: "Will you talk with me and finally see what you could be protecting?"
                 }
             },
-            audio2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/3/The%20Amazonian%20Warrior%201.mp3',
-            audio3: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/3/The%20Amazonian%20Warrior%202.mp3'
+            audio2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/3/Amazon%201.mp3',
+            audio3: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/3/Amazon%202.mp3'
         },
 
         second: {
@@ -704,9 +704,9 @@ const goddessesData = [
     // Stage 8
     {
         first: {
-            video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/8.1%20Demeter.mp4',
-            video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/8/Demeter.mp4',
-            audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/8/Demeter.mp3',
+            video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/8.1%20Grieving%20Demetra.mp4',
+            video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/8/Demetra.mp4',
+            audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/8/Demetra.mp3',
             subtitles: {
                 startingText: [
                     { id: 1, start: 0.099, text: "I am devoted." },
@@ -750,8 +750,8 @@ const goddessesData = [
                     text: "Will you talk with me and look at what you have inherited?"
                 }
             },
-            audio2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/8/Demeter%201.mp3',
-            audio3: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/8/Demeter%202.mp3'
+            audio2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/8/Demetra%201.mp3',
+            audio3: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/8/Demetra%202.mp3'
         },
 
         second: {
