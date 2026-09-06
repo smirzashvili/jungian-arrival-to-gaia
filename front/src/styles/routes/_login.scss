@@ -5,8 +5,15 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    & > .backgroundSymbol {
+    & > .box {
+        width: 36%;
+    }
+
+    .backgroundSymbol {
         position: absolute;
         height: 100vh;
         width: auto;
@@ -14,15 +21,15 @@
         top: 0;
     }
 
-    & > form {
+    form {
 
         display: flex;
         flex-direction: column;
         gap: calc(24px * var(--app-scale));;
         padding: calc(40px * var(--app-scale));;
-        width: 36%;
 
         & > .title {
+            text-align: center;
             white-space: nowrap;
             font-size: calc(110px * var(--app-scale));
         }
@@ -57,7 +64,7 @@
                 gap: calc(8px * var(--app-scale));
 
                 & > label {
-                    font-size: calc(16px * var(--app-scale));
+                    font-size: calc(18px * var(--app-scale));
                     color: rgba(0, 0, 0, .8);
                 }
 

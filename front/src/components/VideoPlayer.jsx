@@ -5,19 +5,20 @@ import PauseIcon from "../assets/pauseIcon.png";
 import ReplayIcon from "../assets/replayIcon.png";
 import AudioIcon from "../assets/audioIcon.png";
 import AudioMutedIcon from "../assets/audioMutedIcon.png";
+import { useAudio } from "../context/AudioContext";
 
 export default function VideoPlayer({
     src,
     onEnd,
-    isMuted = false,
+    isAlwaysMuted = false,
     showPause = true,
     showReplay = true,
-    showMute = true
 }) {
     const [isPlaying, setIsPlaying] = useState(false);
     const [isFinished, setIsFinished] = useState(false);
     const [controlsVisible, setControlsVisible] = useState(true);
-    const [muted, setMuted] = useState(isMuted);
+
+    const { isMuted } = useAudio();
 
     const videoRef = useRef(null);
     const hideControlsTimeout = useRef(null);
@@ -35,7 +36,9 @@ export default function VideoPlayer({
     };
 
     useEffect(() => {
-        setMuted(isMuted);
+        if (videoRef.current) {
+            videoRef.current.muted = isAlwaysMuted ? true : isMuted;
+        }
     }, [isMuted]);
 
     useEffect(() => {
@@ -58,7 +61,7 @@ export default function VideoPlayer({
 
     const handleLoadedData = async () => {
         try {
-            videoRef.current.muted = muted;
+            videoRef.current.muted = isAlwaysMuted ? true : isMuted;
 
             await videoRef.current.play();
 
@@ -77,7 +80,7 @@ export default function VideoPlayer({
 
     const handlePlay = async () => {
         try {
-            videoRef.current.muted = muted;
+            videoRef.current.muted = isAlwaysMuted ? true : isMuted;
 
             await videoRef.current.play();
 
@@ -102,7 +105,7 @@ export default function VideoPlayer({
     const handleReplay = async () => {
         try {
             videoRef.current.currentTime = 0;
-            videoRef.current.muted = muted;
+            videoRef.current.muted = isMuted;
 
             await videoRef.current.play();
 
@@ -113,17 +116,6 @@ export default function VideoPlayer({
         } catch (err) {
             console.log("play error:", err);
         }
-    };
-
-    const handleToggleAudio = () => {
-        if (!videoRef.current) return;
-
-        const newMutedState = !muted;
-
-        videoRef.current.muted = newMutedState;
-        setMuted(newMutedState);
-
-        showControls();
     };
 
     const handleEnded = () => {
@@ -148,7 +140,7 @@ export default function VideoPlayer({
                 ref={videoRef}
                 playsInline
                 preload="auto"
-                muted={muted}
+                muted={isAlwaysMuted ? true : isMuted}
                 onLoadedData={handleLoadedData}
                 onEnded={handleEnded}
             >
@@ -184,16 +176,6 @@ export default function VideoPlayer({
                     src={ReplayIcon}
                     alt="replay"
                     onClick={handleReplay}
-                />
-            )}
-
-            {/* AUDIO */}
-            {showMute && (
-                <img
-                    className={`audioIcon`}
-                    src={muted ? AudioMutedIcon : AudioIcon}
-                    alt={muted ? "unmute" : "mute"}
-                    onClick={handleToggleAudio}
                 />
             )}
         </div>

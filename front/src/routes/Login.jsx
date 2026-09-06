@@ -33,25 +33,27 @@ function Login() {
 
   return (
     <div className='login'>
-        <img className='backgroundSymbol' src={backgroundSymbolImg}/>
-        
+        <div className='box'>
+            <img className='backgroundSymbol' src={backgroundSymbolImg}/>
+            
 
-        <form>
-            <Title />
-            <h2>Please enter the credentials below:</h2>
-            <div>
-                <label htmlFor="first-name">First Name:</label>
-                <input type="text" name='firstName' id='first-name' value={state.firstName} onChange={handleChange} />
-            </div>
-            <div>
-                <label htmlFor="last-name">Last Name:</label>
-                <input type="text" name='lastName' id='last-name' value={state.lastName} onChange={handleChange} />
-            </div>
-            <div className='privacy'>
-                <input type="radio" name='terms' id='terms' checked={state.terms || false} onChange={handleChange} />
-                <label htmlFor="terms">Everything the client shares during this session is treated as confidential. The client's reflections and dialogue are visible only to their assigned coach and are never shared with other coaches. By continuing, the client confirms that they understand and agree to this data privacy policy.</label>
-            </div>
-        </form>
+            <form>
+                <Title />
+                <h2>Please enter the credentials below:</h2>
+                <div>
+                    <label htmlFor="first-name">First Name:</label>
+                    <input type="text" name='firstName' id='first-name' value={state.firstName} onChange={handleChange} />
+                </div>
+                <div>
+                    <label htmlFor="last-name">Last Name:</label>
+                    <input type="text" name='lastName' id='last-name' value={state.lastName} onChange={handleChange} />
+                </div>
+                <div className='privacy'>
+                    <input type="radio" name='terms' id='terms' checked={state.terms || false} onChange={handleChange} />
+                    <label htmlFor="terms">Everything the client shares during this session is treated as confidential. The client's reflections and dialogue are visible only to their assigned coach and are never shared with other coaches. By continuing, the client confirms that they understand and agree to this data privacy policy.</label>
+                </div>
+            </form>
+        </div>
         <NextButton onClick={()=> handleNextClick()} isEnabled={isNextButtonEnabled}/>
     </div>
   )

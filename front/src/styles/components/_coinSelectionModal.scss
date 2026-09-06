@@ -29,7 +29,7 @@
         & > h1 {
             text-align: center;
             color: oklch(0.42 0.15 25);
-            font-size: calc(26px * var(--app-scale));
+            font-size: calc(32px * var(--app-scale));
             margin-bottom: calc(8px * var(--app-scale));
             font-weight: 400;
         }
@@ -37,7 +37,7 @@
         & > h2 {
             text-align: center;
             color: oklch(0.5 0.02 60);
-            font-size: calc(16px * var(--app-scale));
+            font-size: calc(18px * var(--app-scale));
             margin-bottom: calc(36px * var(--app-scale));
             font-weight: 400;
         }
@@ -102,7 +102,7 @@
                 }
 
                 & > h3 {
-                    font-size: calc(18px * var(--app-scale));
+                    font-size: calc(22px * var(--app-scale));
                     color: oklch(0.42 0.15 25);
                     font-weight: bold;
                     text-align: center;

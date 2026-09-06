@@ -59,7 +59,7 @@ const goddessesData = [
             image: Demetra,
             imageText: "Greek goddess of the harvest and agriculture, one of the original Olympians. She taught humanity how to cultivate grain and was worshipped as the source of the earth's fertility and seasonal abundance.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/1.2%20Demetra.mp4',
-            video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/1/Demetra.mp4',
+            video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/1/Demetra%20animated.mp4',
             audioBg: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Stage%20Info%20Backgrounds/1/2.%20demeter.png',
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/1/Demetra.mp3',
             subtitles: {

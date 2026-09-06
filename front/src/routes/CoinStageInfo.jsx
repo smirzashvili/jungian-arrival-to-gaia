@@ -6,9 +6,23 @@ import NextButton from '../components/NextButton';
 import goddessesData from '../data/goddesses.js';
 import BackButton from '../components/BackButton.jsx';
 
+const nextButtonContentsData = {
+    1: 'Discover the Shadow Goddess',
+    2: [
+        'Begin the Dialogue',
+        'Continue the Dialogue'
+    ],
+    3: 'Discover the Compensatory Goddess',
+    4: [
+        'Begin the Dialogue',
+        'Continue the Dialogue'
+    ],
+}
+
 function CoinStageInfo({setActiveGoddessIndex}) {
     const [goddessData, setGoddessData] = useState(null);
-    
+    const [nextButtonContent, setNextButtonContent] = useState(null);
+
     const { index } = useParams();
 
     const navigate = useNavigate();
@@ -17,10 +31,14 @@ function CoinStageInfo({setActiveGoddessIndex}) {
     const stepIndex = location.state?.stepIndex ?? 1;
 
     const [step, setStep] = useState(stepIndex);
+    const [audioStep, setAudioStep] = useState(1);
 
     useEffect(() => {
         setGoddessData(goddessesData[Number(index) - 1]);
         setActiveGoddessIndex([Number(index), step === 1 ? 1 : 2])
+        if(step === 1 || step === 3) {
+            handleNextAudioStep();
+        }
     }, [])
 
     useEffect(() => {
@@ -29,11 +47,19 @@ function CoinStageInfo({setActiveGoddessIndex}) {
         } else {
             setActiveGoddessIndex([Number(index), 1])
         }
+        if(step === 1 || step === 3) {
+            handleNextAudioStep();
+        }
     }, [step])
 
     const handleNextClick = () => {
-        setStep(step + 1);
-        // setNextButtonEnabled(false);
+        const shouldChangeStep = (step === 1 || step === 3) || ((step === 2 || step === 4) && (audioStep !== 1 && audioStep !== 2));
+        if(shouldChangeStep) {
+            setStep(step + 1);
+            setAudioStep(1);
+        } else {
+            setAudioStep(audioStep + 1);
+        }
     }
 
     const handleBackClick = () => {
@@ -41,11 +67,20 @@ function CoinStageInfo({setActiveGoddessIndex}) {
             navigate('../coin-stages')
         } else {
             setStep(step - 1);
+            setAudioStep(1);
         }
     }
 
     const handleStepEnd = () => {
         // setNextButtonEnabled(true);
+    }
+
+    const handleNextAudioStep = (finishedAudioStep) => {
+        if(finishedAudioStep) {
+            setNextButtonContent(nextButtonContentsData[step][finishedAudioStep - 1]);
+        } else {
+            setNextButtonContent(nextButtonContentsData[step]);
+        }
     }
 
   return (
@@ -57,7 +92,7 @@ function CoinStageInfo({setActiveGoddessIndex}) {
         : step === 2 ? <div className='firstGoddessInfo'>
             <div className='redLine'></div>
             <div className='videoContainer'>
-                <VideoPlayer src={goddessData?.first.video2} isMuted={true} showPause={false} showReplay={false} showMute={false} />
+                <VideoPlayer src={goddessData?.first.video2} isAlwaysMuted={true} showPause={false} showReplay={false} />
             </div>
             <AudioDescription 
                 audioBg={goddessData?.first.audioBg}
@@ -66,6 +101,9 @@ function CoinStageInfo({setActiveGoddessIndex}) {
                 audio2={goddessData?.first.audio2}  
                 audio3={goddessData?.first.audio3}  
                 onEnd={handleStepEnd} 
+                onNextAudioStep={handleNextAudioStep}
+                audioStep={audioStep}
+                setAudioStep={setAudioStep}
             />
         </div>
         : step === 3 ? <div className='secondGoddessVideo'>
@@ -74,7 +112,7 @@ function CoinStageInfo({setActiveGoddessIndex}) {
         : <div className='secondGoddessInfo'>
             <div className='redLine'></div>
             <div className='videoContainer'>
-                <VideoPlayer src={goddessData?.second.video2} isMuted={true} showPause={false} showReplay={false} showMute={false} />
+                <VideoPlayer src={goddessData?.second.video2} isAlwaysMuted={true} showPause={false} showReplay={false} />
             </div>
             <AudioDescription 
                 audioBg={goddessData?.second.audioBg}
@@ -83,12 +121,17 @@ function CoinStageInfo({setActiveGoddessIndex}) {
                 audio2={goddessData?.second.audio2}  
                 audio3={goddessData?.second.audio3}  
                 onEnd={handleStepEnd} 
+                onNextAudioStep={handleNextAudioStep}
+                audioStep={audioStep}
+                setAudioStep={setAudioStep}
             />
         </div>
         }
 
-        <BackButton onClick={handleBackClick} isEnabled={true}/>
-        <NextButton onClick={handleNextClick} isEnabled={true}/>
+        <div className='controlButtons'>
+            <BackButton onClick={handleBackClick} isEnabled={true} style={{position: 'static'}}/>
+            <NextButton onClick={handleNextClick} isEnabled={true} textContent={nextButtonContent} style={{position: 'static'}} />
+        </div>
     </div>
   )
 }

@@ -1,13 +1,40 @@
 import React, { useRef, useState, useEffect } from 'react';
 import StageInfoTextSeparator from '../assets/stageInfoTextSeparator.png';
-import { useLocation } from 'react-router-dom';
+import { useAudio } from '../context/AudioContext';
 
-export default function AudioDescription({audioBg, audio1, subtitles, audio2, audio3, onEnd}) {
+export default function AudioDescription({audioBg, audio1, subtitles, audio2, audio3, onNextAudioStep, audioStep, setAudioStep}) {
     const [currentTime, setCurrentTime] = useState(0);
 
     const audioRef = useRef(null);
-    const audioStepRef = useRef(0);
     const shouldUpdateTimeRef = useRef(true);
+
+    const { isMuted } = useAudio();
+
+    useEffect(() => {
+        if (audioRef.current) {
+            audioRef.current.muted = isMuted;
+        }
+    }, [isMuted]);
+
+    useEffect(() => {
+        onNextAudioStep(audioStep);
+
+        if(audioStep > 1) {
+            const audio = audioRef.current;
+            if (!audio) return;
+
+            audio.currentTime = audio.duration;
+            handleTimeUpdate();
+
+            shouldUpdateTimeRef.current = false;
+
+            if(audioStep === 2) {
+                playAudio(audio2);
+            } else if(audioStep === 3) {
+                playAudio(audio3);
+            }
+        }
+    }, [audioStep])
 
     const handleTimeUpdate = () => {
         if (audioRef.current && shouldUpdateTimeRef.current) {
@@ -17,11 +44,11 @@ export default function AudioDescription({audioBg, audio1, subtitles, audio2, au
 
     const playAudio = async (src) => {
         const audio = audioRef.current;
-
         if (!audio) return;
 
         audio.src = src;
         audio.currentTime = 0;
+        audio.muted = isMuted;
 
         try {
             await audio.play();
@@ -39,32 +66,7 @@ export default function AudioDescription({audioBg, audio1, subtitles, audio2, au
 
         shouldUpdateTimeRef.current = false;
 
-        // audio1 finished for the first time
-        if (audioStepRef.current === 0) {
-            audioStepRef.current = 1;
-
-            setTimeout(() => {
-                playAudio(audio2);
-            }, 2000);
-
-            return;
-        }
-
-        // audio2 finished for the second time
-        if (audioStepRef.current === 1) {
-            audioStepRef.current = 2;
-
-            setTimeout(() => {
-                playAudio(audio3);
-            }, 1000);
-
-            return;
-        }
-
-        // audio2 finished
-        if (audioStepRef.current === 2) {
-            onEnd?.();
-        }
+        // setAudioStep(audioStep + 1);
     }; 
 
   return (
@@ -146,6 +148,7 @@ export default function AudioDescription({audioBg, audio1, subtitles, audio2, au
 
         {/* Final Text */}
         <p
+            className='finalText'
             style={{
                 opacity: currentTime >= subtitles.finalText.start ? 1 : 0,
             }}

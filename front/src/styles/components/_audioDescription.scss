@@ -8,14 +8,14 @@
     flex-direction: column;
     align-items: center;
     gap: calc(36px * var(--app-scale));
-    padding: calc(190px * var(--app-scale)) calc(160px * var(--app-scale)) calc(100px * var(--app-scale)) calc(160px * var(--app-scale));
+    padding: calc(230px * var(--app-scale)) calc(179px * var(--app-scale)) calc(100px * var(--app-scale)) calc(179px * var(--app-scale));
 
     & > audio {
         display: none;
     }
 
     & > .startingText {
-        font-size: calc(26px * var(--app-scale));;
+        font-size: calc(32px * var(--app-scale));;
         text-align: center;
     }
 
@@ -23,8 +23,15 @@
         width: 100%;
     }
 
+    h1 {
+        letter-spacing: calc(4px * var(--app-scale));
+        font-size: calc(40px * var(--app-scale));
+        font-weight: 600;
+        margin-top: calc(20px * var(--app-scale));
+    }
+
     & > ul {
-        font-size: calc(22px * var(--app-scale));
+        font-size: calc(32px * var(--app-scale));
 
         & > li {
             position: relative;
@@ -47,9 +54,10 @@
     }
 
     & > .finalText {
-        font-size: calc(22px * var(--app-scale));
+        font-size: calc(28px * var(--app-scale));
         font-style: italic;
         text-align: center;
+        width: 85%;
     }
 
     h1, p, img, ul, li, span {

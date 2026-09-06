@@ -29,4 +29,12 @@
             height: 100%;
         }
     }
+
+
+    .controlButtons {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        display: flex;
+    }
 }

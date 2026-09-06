@@ -8,9 +8,12 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: calc(10px * var(--app-scale));;
     cursor: unset;
     background-color: grey;
     pointer-events: none;
+    color: white;
+    font-size: calc(21px * var(--app-scale));;
 
     &.enabled {
         background-color: #B83D44;
@@ -21,5 +24,10 @@
     img {
         width: calc(32px * var(--app-scale));
         height: calc(32px * var(--app-scale));
+    }
+
+    &.hasText {
+        width: auto;
+        padding: 0 calc(12px * var(--app-scale));
     }
 }

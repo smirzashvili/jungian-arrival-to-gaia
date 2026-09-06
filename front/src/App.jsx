@@ -5,6 +5,7 @@ import Login from './routes/Login';
 import CoinStageInfo from './routes/CoinStageInfo';
 import ActiveGoddess from './components/ActiveGoddess';
 import useAppScale from './hooks/useAppScale';
+import SoundIcon from './components/SoundIcon';
 
 function App() {
 
@@ -30,6 +31,7 @@ function App() {
       </Routes>
 
       {activeGoddessIndex && <ActiveGoddess activeGoddessIndex={activeGoddessIndex} />}
+      <SoundIcon />
     </div>
   )
 }

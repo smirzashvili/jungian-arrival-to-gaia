@@ -1,7 +1,7 @@
 .backButton {
-    position: absolute;
-    bottom: 0;
-    right: calc(80px * var(--app-scale));
+    // position: absolute;
+    // bottom: 0;
+    // right: calc(80px * var(--app-scale));
     width: calc(80px * var(--app-scale));
     height: calc(80px * var(--app-scale));
     border: none;
@@ -11,7 +11,7 @@
     cursor: unset;
     background-color: grey;
     pointer-events: none;
-    border-right: calc(1px * var(--app-scale)) solid grey;
+    border-right: calc(1px * var(--app-scale)) solid rgba(255, 255, 255, 0.493);
 
     &.enabled {
         background-color: #B83D44;

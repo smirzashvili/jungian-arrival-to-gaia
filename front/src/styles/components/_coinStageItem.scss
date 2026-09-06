@@ -6,6 +6,11 @@
     gap: calc(8px * var(--app-scale));
     position: absolute;
     transform: translate(-50%,-50%);
+    transition: 200ms;
+
+    &:hover {
+        transform: translate(-50%,-50%) scale(1.25);
+    }
 
     & > h3 {
         color: #B83D44;
@@ -62,14 +67,14 @@
             cursor: pointer;
             padding: calc(8px * var(--app-scale)) calc(12px * var(--app-scale));
             animation: stageButtonIn 0.4s ease-out forwards;
-            font-size: calc(14px * var(--app-scale));
-            width: calc(100px * var(--app-scale));
+            font-size: calc(16px * var(--app-scale));
+            width: calc(180px * var(--app-scale));
 
             &.shadow {
-                left: calc(-20px * var(--app-scale));
+                left: calc(-112px * var(--app-scale));
             }
             &.compensatory {
-                right: calc(-20px * var(--app-scale));
+                right: calc(-112px * var(--app-scale));
             }
         }
 
