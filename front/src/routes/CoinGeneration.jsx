@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import poloAIPromptTextData from '../data/PoloAIPrompt';
 import backgroundSymbolImg from '../assets/backgroundSymbol.png'
+import { useNavigate } from 'react-router-dom';
+import NextButton from '../components/NextButton';
 
 function CoinGeneration() {
     const [isGenerateButtonEnabled, setIsGenerateButtonEnabled] = useState(false);
@@ -8,6 +10,8 @@ function CoinGeneration() {
     
     const [image, setImage] = useState(null);
     const [loading, setLoading] = useState(false);
+
+    const navigate = useNavigate();
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -151,6 +155,9 @@ function CoinGeneration() {
                     </div>
                 )}
             </div>
+
+
+            <NextButton onClick={()=> navigate('../qa')} isEnabled={true}/>
         </div>
     );
 }
