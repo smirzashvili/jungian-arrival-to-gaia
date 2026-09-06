@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import Title from '../components/Title'
 import NextButton from '../components/NextButton';
 
-function Login() {
+function Login({setClientName}) {
     const [isNextButtonEnabled, setNextButtonEnabled] = useState(false);
     const [state, setState] = useState({});
 
@@ -29,6 +29,7 @@ function Login() {
 
     const handleNextClick = () => {
         navigate('/coin-stages')
+        setClientName(state.firstName + " " + state.lastName)
     }
 
   return (

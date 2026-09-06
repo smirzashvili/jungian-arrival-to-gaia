@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import NextButton from '../components/NextButton';
+import DoneButton  from './DoneButton';
 
 function CoinSelectionModal({keywordsData, onHide, onNextStage, onCoinSelect}) {
     const [selectedCoin, setSelectedCoin] = useState(null)
@@ -54,8 +54,7 @@ function CoinSelectionModal({keywordsData, onHide, onNextStage, onCoinSelect}) {
 
                 </div>
 
-                <button className={`doneButton ${isNextButtonEnabled ? 'enabled' : ''}`} onClick={onHide}>✓</button>
-                {/* <NextButton onClick={onNextStage} isEnabled={isNextButtonEnabled}/> */}
+                <DoneButton isEnabled={isNextButtonEnabled} onClick={onHide}>✓</DoneButton>
             </div>
         </div>
     )

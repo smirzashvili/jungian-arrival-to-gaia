@@ -159,27 +159,7 @@
         }
         
         & > .doneButton {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: calc(60px * var(--app-scale));
-            height: calc(60px * var(--app-scale));
-            border: none;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: unset;
-            background-color: grey;
-            pointer-events: none;
-            font-size: calc(24px * var(--app-scale));
-            color: white;
             border-bottom-right-radius: calc(14px * var(--app-scale));
-            
-            &.enabled {
-                background-color: #B83D44;
-                pointer-events: all;
-                cursor: pointer;
-            }
         }
     }
 

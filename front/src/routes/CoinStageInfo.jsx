@@ -5,19 +5,7 @@ import AudioDescription from '../components/AudioDescription'
 import NextButton from '../components/NextButton';
 import goddessesData from '../data/goddesses.js';
 import BackButton from '../components/BackButton.jsx';
-
-const nextButtonContentsData = {
-    1: 'Discover the Shadow Goddess',
-    2: [
-        'Begin the Dialogue',
-        'Continue the Dialogue'
-    ],
-    3: 'Discover the Compensatory Goddess',
-    4: [
-        'Begin the Dialogue',
-        'Continue the Dialogue'
-    ],
-}
+import nextButtonContentsData from '../data/nextButtonContents.js';
 
 function CoinStageInfo({setActiveGoddessIndex}) {
     const [goddessData, setGoddessData] = useState(null);
@@ -53,6 +41,11 @@ function CoinStageInfo({setActiveGoddessIndex}) {
     }, [step])
 
     const handleNextClick = () => {
+        if(step === 4 && audioStep === 3) {
+            navigate('../coin-generation')
+            return;
+        }
+
         const shouldChangeStep = (step === 1 || step === 3) || ((step === 2 || step === 4) && (audioStep !== 1 && audioStep !== 2));
         if(shouldChangeStep) {
             setStep(step + 1);

@@ -1,0 +1,27 @@
+.doneButton {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: calc(80px * var(--app-scale));
+    height: calc(80px * var(--app-scale));
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: unset;
+    background-color: grey;
+    pointer-events: none;
+    font-size: calc(24px * var(--app-scale));
+    color: white;
+
+    &.enabled {
+        background-color: #B83D44;
+        pointer-events: all;
+        cursor: pointer;
+    }
+
+    &.hasText {
+        width: auto;
+        padding: 0 calc(12px * var(--app-scale));
+    }
+}

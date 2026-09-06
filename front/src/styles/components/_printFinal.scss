@@ -1,0 +1,14 @@
+.final {
+    @media print {
+        background-image: none;
+        .controlButtons {
+            display: none;
+        }
+        .backgroundSymbol {
+            display: none;
+        }
+        .box {
+            width: 80%!important;
+        }
+    }
+}

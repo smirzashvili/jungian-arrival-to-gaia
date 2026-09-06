@@ -7,6 +7,8 @@
 @use './routes/coinStages';
 @use './routes/login';
 @use './routes/coinStageInfo';
+@use './routes/coinGeneration';
+@use './routes/final';
 
 @use './components/title';
 @use './components/coinStageItem';
@@ -17,3 +19,5 @@
 @use './components/backButton';
 @use './components/activeGoddess';
 @use './components/soundIcon';
+@use './components/doneButton';
+@use './components/printFinal';
