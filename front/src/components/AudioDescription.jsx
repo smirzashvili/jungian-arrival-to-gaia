@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import StageInfoTextSeparator from '../assets/stageInfoTextSeparator.png';
 import { useLocation } from 'react-router-dom';
 
-export default function AudioDescription({audio1, subtitles, audio2, audio3, onEnd}) {
+export default function AudioDescription({audioBg, audio1, subtitles, audio2, audio3, onEnd}) {
     const [currentTime, setCurrentTime] = useState(0);
 
     const audioRef = useRef(null);
@@ -65,10 +65,10 @@ export default function AudioDescription({audio1, subtitles, audio2, audio3, onE
         if (audioStepRef.current === 2) {
             onEnd?.();
         }
-    };
+    }; 
 
   return (
-    <div className='audioDescription'>
+    <div className='audioDescription' style={{ backgroundImage: `url("${audioBg}")` }}>
         <audio
             ref={audioRef}
             src={audio1}
@@ -102,6 +102,7 @@ export default function AudioDescription({audio1, subtitles, audio2, audio3, onE
 
         <img
             src={StageInfoTextSeparator}
+            className='separator'
             alt="separator"
             style={{
                 opacity: currentTime >= subtitles.firstSeparator.start ? 1 : 0,
@@ -136,6 +137,7 @@ export default function AudioDescription({audio1, subtitles, audio2, audio3, onE
 
         <img
             src={StageInfoTextSeparator}
+            className='separator'
             alt="separator"
             style={{
                 opacity: currentTime >= subtitles.secondSeparator.start ? 1 : 0,

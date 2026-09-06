@@ -21,5 +21,30 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
+        width: calc(138px * var(--app-scale));
+    
+        &.pauseIcon {
+            opacity: 1;
+            transition: opacity 0.3s ease;
+
+            &.hidden {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            &.visible {
+                opacity: 1;
+                pointer-events: auto;
+            }
+        }
+    }
+
+    & > .audioIcon {
+        position: absolute;
+        bottom: calc(20px * var(--app-scale));
+        left: calc(20px * var(--app-scale));
+        width: calc(40px * var(--app-scale));
+        cursor: pointer;
+        transition: opacity 0.2s ease;
     }
 }

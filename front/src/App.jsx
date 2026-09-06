@@ -3,8 +3,14 @@ import { Routes, Route } from 'react-router-dom';
 import CoinStages from './routes/CoinStages';
 import Login from './routes/Login';
 import CoinStageInfo from './routes/CoinStageInfo';
+import ActiveGoddess from './components/ActiveGoddess';
+import useAppScale from './hooks/useAppScale';
 
 function App() {
+
+  useAppScale()
+
+  const [activeGoddessIndex, setActiveGoddessIndex] = useState();
 
   return (
     <div className='app'>
@@ -19,9 +25,11 @@ function App() {
         />
         <Route
           path="/coin-stage-info/:index"
-          element={<CoinStageInfo />}
+          element={<CoinStageInfo setActiveGoddessIndex={setActiveGoddessIndex} />}
         />
       </Routes>
+
+      {activeGoddessIndex && <ActiveGoddess activeGoddessIndex={activeGoddessIndex} />}
     </div>
   )
 }

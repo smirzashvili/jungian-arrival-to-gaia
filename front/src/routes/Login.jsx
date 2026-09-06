@@ -38,7 +38,7 @@ function Login() {
 
         <form>
             <Title />
-            <h2>Before moving on, please enter these credentials below:</h2>
+            <h2>Please enter the credentials below:</h2>
             <div>
                 <label htmlFor="first-name">First Name:</label>
                 <input type="text" name='firstName' id='first-name' value={state.firstName} onChange={handleChange} />

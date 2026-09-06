@@ -1,18 +1,20 @@
 import React, { useState } from 'react'
 import NextButton from '../components/NextButton';
 
-function CoinSelectionModal({keywordsData, onHide, onNextStage}) {
+function CoinSelectionModal({keywordsData, onHide, onNextStage, onCoinSelect}) {
     const [selectedCoin, setSelectedCoin] = useState(null)
     const [isNextButtonEnabled, setNextButtonEnabled] = useState(false);
 
     const handleSelect = (id) => {
         setSelectedCoin(id)
         setNextButtonEnabled(true)
+        onCoinSelect(id);
     }
 
     const handleUnselect = (id) => {
         setSelectedCoin(null)
         setNextButtonEnabled(false)
+        onCoinSelect();
     }
 
     return (
@@ -52,7 +54,8 @@ function CoinSelectionModal({keywordsData, onHide, onNextStage}) {
 
                 </div>
 
-                <NextButton onClick={onNextStage} isEnabled={isNextButtonEnabled}/>
+                <button className={`doneButton ${isNextButtonEnabled ? 'enabled' : ''}`} onClick={onHide}>✓</button>
+                {/* <NextButton onClick={onNextStage} isEnabled={isNextButtonEnabled}/> */}
             </div>
         </div>
     )

@@ -10,19 +10,42 @@ import Title from '../components/Title'
 
 function CoinStages() {
   const [selectedStageIndex, setSelectedStageIndex] = useState(null)
-  
+  const [selectedCoins, setSelectedCoins] = useState({})
+  const [actionStageIndex, setActionStageIndex] = useState(null)
+
   const navigate = useNavigate();
 
   const handleSelect = (index) => {
+    if (selectedCoins[index]) {
+      setActionStageIndex(index);
+      return;
+    }
+
     setSelectedStageIndex(index);
   }
 
-  const handleNextStage = () => {
-    // setSelectedStageIndex(null);
-    navigate(`/coin-stage-info/${selectedStageIndex + 1}`)
+  const handleCoinSelect = (coin) => {
+    setSelectedCoins(prev => {
+      const updated = { ...prev }
+
+      if (coin === undefined) {
+        delete updated[selectedStageIndex]
+      } else {
+        updated[selectedStageIndex] = coin
+      }
+
+      return updated
+    })
   }
 
-  console.log(coinSelectionData[selectedStageIndex], selectedStageIndex)
+  const handleNextStage = (stepIndex) => {
+    // setSelectedStageIndex(null);
+    navigate(`/coin-stage-info/${actionStageIndex + 1}`, {
+      state: {
+          stepIndex
+      }
+    });
+  }
 
   return (
     <div className='coinStages'>
@@ -34,11 +57,25 @@ function CoinStages() {
         <h2>HEROINE'S QUEST:</h2>
         <Title />
 
-        {coinStagesData.map((item, i) => {
-          return <CoinStageItem key={item.id} index={item.id} text={item.text} image={item.img} onSelect={() => handleSelect(i)}/>
-        })}
+        {coinStagesData.map((item, i) => (
+          <CoinStageItem
+            key={i}
+            i={i}
+            index={item.id}
+            text={item.text}
+            image={item.img}
+            onSelect={() => handleSelect(i)}
+            actionStageIndex={actionStageIndex}
+            onNextStage={handleNextStage} 
+          />
+        ))}
       </div>
-      {selectedStageIndex !== null && <CoinSelectionModal keywordsData={coinSelectionData[selectedStageIndex]} onHide={()=> setSelectedStageIndex(null)} onNextStage={handleNextStage} />}
+      {selectedStageIndex !== null && <CoinSelectionModal 
+        keywordsData={coinSelectionData[selectedStageIndex]} 
+        onHide={()=> setSelectedStageIndex(null)} 
+        // onNextStage={handleNextStage} 
+        onCoinSelect={handleCoinSelect}
+      />}
     </div>
   )
 }

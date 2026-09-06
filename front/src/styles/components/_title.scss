@@ -1,9 +1,9 @@
 .title {
     color: #B83D44;
-    font-size: 80px;
+    font-size: calc(80px * var(--app-scale));;
     font-family: 'Bradley';
 
     & > span {
-        font-size: 40px;
+        font-size: calc(40px * var(--app-scale));
     }
 }

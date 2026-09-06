@@ -1,38 +1,41 @@
 .audioDescription {
     width: 50%;
     height: 100%;
-    background-image: url("../assets/stageInfoBg.png");
     background-size: cover;
     background-position: top;
     background-repeat: no-repeat;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 36px;
-    padding: 190px 160px 100px 160px;
+    gap: calc(36px * var(--app-scale));
+    padding: calc(190px * var(--app-scale)) calc(160px * var(--app-scale)) calc(100px * var(--app-scale)) calc(160px * var(--app-scale));
 
     & > audio {
         display: none;
     }
 
     & > .startingText {
-        font-size: 26px;
+        font-size: calc(26px * var(--app-scale));;
         text-align: center;
     }
 
+    & > .separator {
+        width: 100%;
+    }
+
     & > ul {
-        font-size: 22px;
+        font-size: calc(22px * var(--app-scale));
 
         & > li {
             position: relative;
-            padding-left: 20px;
-            margin-bottom: 10px;
+            padding-left: calc(20px * var(--app-scale));
+            margin-bottom: calc(10px * var(--app-scale));
 
             &::before {
                 content: "";
                 position: absolute;
-                width: 6px;
-                height: 6px;
+                width: calc(6px * var(--app-scale));
+                height: calc(6px * var(--app-scale));
                 background: #000;
                 border-radius: 50%;
 
@@ -44,7 +47,7 @@
     }
 
     & > .finalText {
-        font-size: 22px;
+        font-size: calc(22px * var(--app-scale));
         font-style: italic;
         text-align: center;
     }

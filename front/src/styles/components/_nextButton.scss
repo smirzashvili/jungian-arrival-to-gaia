@@ -2,8 +2,8 @@
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 80px;
-    height: 80px;
+    width: calc(80px * var(--app-scale));
+    height: calc(80px * var(--app-scale));
     border: none;
     display: flex;
     justify-content: center;
@@ -19,7 +19,7 @@
     }
 
     img {
-        width: 32px;
-        height: 32px;
+        width: calc(32px * var(--app-scale));
+        height: calc(32px * var(--app-scale));
     }
 }
