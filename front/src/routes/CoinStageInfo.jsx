@@ -6,8 +6,9 @@ import NextButton from '../components/NextButton';
 import goddessesData from '../data/goddesses.js';
 import BackButton from '../components/BackButton.jsx';
 import nextButtonContentsData from '../data/nextButtonContents.js';
+import HomeButton from '../components/HomeButton.jsx';
 
-function CoinStageInfo({setActiveGoddessIndex}) {
+function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
     const [goddessData, setGoddessData] = useState(null);
     const [nextButtonContent, setNextButtonContent] = useState(null);
 
@@ -27,6 +28,7 @@ function CoinStageInfo({setActiveGoddessIndex}) {
         if(step === 1 || step === 3) {
             handleNextAudioStep();
         }
+        // setCompletedGoddesses([]);
     }, [])
 
     useEffect(() => {
@@ -41,6 +43,16 @@ function CoinStageInfo({setActiveGoddessIndex}) {
     }, [step])
 
     const handleNextClick = () => {
+        if ((step === 2 || step === 4) && audioStep === 3) {
+            setCompletedGoddesses(prev => [
+                ...prev,
+                {
+                    name: step === 2 ? goddessData.first.name : goddessData.second.name,
+                    image: step === 2 ? goddessData.first.image : goddessData.second.image,
+                },
+            ]);
+        }
+        
         if(step === 4 && audioStep === 3) {
             navigate('../coin-generation')
             return;
@@ -122,6 +134,7 @@ function CoinStageInfo({setActiveGoddessIndex}) {
         }
 
         <div className='controlButtons'>
+            <HomeButton />
             <BackButton onClick={handleBackClick} isEnabled={true} style={{position: 'static'}}/>
             <NextButton onClick={handleNextClick} isEnabled={true} textContent={nextButtonContent} style={{position: 'static'}} />
         </div>

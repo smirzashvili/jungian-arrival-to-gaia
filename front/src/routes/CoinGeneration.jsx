@@ -3,6 +3,7 @@ import poloAIPromptTextData from '../data/PoloAIPrompt';
 import backgroundSymbolImg from '../assets/backgroundSymbol.png'
 import { useNavigate } from 'react-router-dom';
 import NextButton from '../components/NextButton';
+import HomeButton from '../components/HomeButton';
 
 function CoinGeneration() {
     const [isGenerateButtonEnabled, setIsGenerateButtonEnabled] = useState(false);
@@ -156,8 +157,10 @@ function CoinGeneration() {
                 )}
             </div>
 
-
-            <NextButton onClick={()=> navigate('../qa')} isEnabled={true}/>
+            <div className='controlButtons'>
+                <HomeButton />
+                <NextButton onClick={()=> navigate('../qa')} isEnabled={true} style={{position: 'static'}}/>
+            </div>
         </div>
     );
 }

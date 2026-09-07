@@ -1,28 +1,9 @@
-import Artemis from '../assets/goddessStages/Artemis.png'
-import Demetra from '../assets/goddessStages/Demetra.png'
-import Athena from '../assets/goddessStages/Athena.png'
-import Aphrodite from '../assets/goddessStages/Aphrodite.png'
-import Amazon from '../assets/goddessStages/Amazon.png'
-import Hestia from '../assets/goddessStages/Hestia.png'
-import Hera from '../assets/goddessStages/Hera.png'
-import Persephone from '../assets/goddessStages/Persephone.png'
-import Kali from '../assets/goddessStages/Kali.png'
-import Hecate from '../assets/goddessStages/Hecate.png'
-import Persephone2 from '../assets/goddessStages/Persephone2.png'
-import Inanna from '../assets/goddessStages/Inanna.png'
-import Lakshmi from '../assets/goddessStages/Lakshmi.png'
-import Metis from '../assets/goddessStages/Metis.png'
-import Demetra2 from '../assets/goddessStages/Demetra2.png'
-import Rhea from '../assets/goddessStages/Rhea.png'
-import Isis from '../assets/goddessStages/Isis.png'
-import Sophia from '../assets/goddessStages/Sophia.png'
-import Gaia from '../assets/goddessStages/Gaia.png'
-
 const goddessesData = [
     // Stage 1
     {
         first: {
-            image: Artemis,
+            name: "Artemis",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/1/1.%20artemis.png",
             imageText: "Greek goddess of the hunt, wilderness, and the moon, daughter of Zeus and Leto. As a child she asked her father to grant her eternal independence — no marriage, no ties — and spent her mythic life roaming the forests with her nymphs and hounds, fiercely guarding her solitude and privacy.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/1.1%20Artemis.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/1/Artemis.mp4',
@@ -56,7 +37,8 @@ const goddessesData = [
         },
 
         second: {
-            image: Demetra,
+            name: "Demeter",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/1/2.%20demetra.png",
             imageText: "Greek goddess of the harvest and agriculture, one of the original Olympians. She taught humanity how to cultivate grain and was worshipped as the source of the earth's fertility and seasonal abundance.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/1.2%20Demetra.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/1/Demetra%20animated.mp4',
@@ -94,7 +76,8 @@ const goddessesData = [
     // Stage 2
     {
         first: {
-            image: Athena,
+            name: "Athena",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/2/1.%20athena.png",
             imageText: "Greek goddess of wisdom and strategic warfare, born fully grown and armored from the forehead of Zeus. She favored intellect and cunning over brute force in battle, and served as the patron protector of Athens.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/2.1%20Athena.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/2/Athena.mp4',
@@ -126,7 +109,8 @@ const goddessesData = [
         },
 
         second: {
-            image: Aphrodite,
+            name: "Aphrodite",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/2/2.%20aphrodite.png",
             imageText: "Greek goddess of love and beauty, born from sea foam. Her myths center on the power of desire and attraction.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/2.2.%20Aphrodite.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/2/Aphrodite.mp4',
@@ -161,11 +145,12 @@ const goddessesData = [
     // Stage 3
     {
         first: {
-            image: Amazon,
+            name: "Amazonian Warrior",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/3/1.%20the%20amazonian%20warrior.png",
             imageText: "In Greek myth, the Amazons were a legendary nation of women warriors who lived at the edge of the known world, raising their daughters to fight and ride from childhood.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/3.1%20Amazon.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/3/Amazonian%20Warrior.mp4',
-            audioBg: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Stage%20Info%20Backgrounds/3/1.%20amazon.png',
+            audioBg: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Stage%20Info%20Backgrounds/3/1.%20amazonian%20warrior.png',
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/3/Amazonyan%20Warrior.mp3',
             subtitles: {
                 startingText: [
@@ -193,7 +178,8 @@ const goddessesData = [
         },
 
         second: {
-            image: Hestia,
+            name: "Hestia",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/3/2.%20hestia.png",
             imageText: "Greek goddess of the hearth (the sacred fire of the home), eldest child of Cronus and Rhea, and the most home-bound of the Olympians — her myths involve no journeys or exploits. When both Apollo and Poseidon sought to marry her, she swore an oath on Zeus's head to remain forever unwed, and in return Zeus granted her the seat of honor at the hearth of every home and temple.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/3.2%20Hestia.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/3/Hestia.mp4',
@@ -226,7 +212,8 @@ const goddessesData = [
     // Stage 4
     {
         first: {
-            image: Hera,
+            name: "Hera",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/4/1.%20hera.png",
             imageText: "Greek queen of the gods and goddess of marriage, wife of Zeus. Her myths largely center on fiercely defending her marriage and status despite Zeus's repeated infidelities.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/4.1%20Hera.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/4/Hera.mp4',
@@ -258,9 +245,10 @@ const goddessesData = [
         },
 
         second: {
-            image: Persephone,
+            name: "Persephone",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/4/2.%20persephone.png",
             imageText: "Daughter of Demeter, taken by Hades to be queen of the underworld. Under the terms later struck between the gods, she spends part of the year below and part above — making her a goddess who rules with authority in both the world of the dead and the world of the living.",
-            video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/4.2%20Persephone.mp4',
+            video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/4.2%20Persephone%20(3).mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/4/Persephone.mp4',
             audioBg: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Stage%20Info%20Backgrounds/4/2.%20persephone.png',
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/4/Persephone.mp3',
@@ -291,7 +279,8 @@ const goddessesData = [
     // Stage 5
     {
         first: {
-            image: Kali,
+            name: "Kali",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/5/1.%20kali.png",
             imageText: "Hindu goddess of time, destruction, and transformation. In her most famous myth, the demon Raktabija could spawn an exact clone of himself from every drop of blood that touched the ground, overwhelming the goddess Durga in battle — so Durga summoned Kali, who lapped up his blood before it could fall and devoured his duplicates, letting the demon finally be defeated.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/5.1%20Kali.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/5/Kali.mp4',
@@ -323,9 +312,10 @@ const goddessesData = [
         },
 
         second: {
-            image: Hecate,
+            name: "Hecate",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/5/2.%20hecate.png",
             imageText: "Greek goddess of crossroads and magic, often shown holding twin torches. Able to move freely between the upper world, earth, and underworld, she was the one who helped search for the abducted Persephone and later guided her between the two realms.",
-            video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/5.2%20Hecate.mp4',
+            video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/5.2.%20Hecate.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/5/Hecate.mp4',
             audioBg: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Stage%20Info%20Backgrounds/5/2.%20hecate.png',
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/5/Hecate.mp3',
@@ -358,7 +348,8 @@ const goddessesData = [
     // Stage 6
     {
         first: {
-            image: Persephone2,
+            name: "Persephone",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/6/1.%20persephone.png",
             imageText: "While gathering flowers, Persephone was seized by Hades and dragged into the underworld to become his wife, vanishing entirely from the world above. Having eaten pomegranate seeds while there, she became bound to return each year — the mythic origin of winter.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/6.1%20Persephone.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/6/Persephone.mp4',
@@ -388,7 +379,8 @@ const goddessesData = [
         },
 
         second: {
-            image: Inanna,
+            name: "Inanna",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/6/2.%20inanna.png",
             imageText: "Sumerian goddess of love and war, one of the oldest recorded deities in human history. In her most famous myth she deliberately descends into the underworld to see her sister Ereshkigal, passing through seven gates where she's stripped bare at each one. She dies, and is eventually restored and returned to the world above.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/6.2%20Inanna.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/6/Inanna.mp4',
@@ -422,7 +414,8 @@ const goddessesData = [
     // Stage 7
     {
         first: {
-            image: Lakshmi,
+            name: "Lakshmi",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/7/1.%20lakshmi.png",
             imageText: "Hindu goddess of wealth, fortune, and beauty. She's said to have risen from the churning of the cosmic ocean of milk, and is traditionally welcomed into homes through cleanliness and light.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/7.1%20Lakshmi.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/7/Lakshmi.mp4',
@@ -452,7 +445,8 @@ const goddessesData = [
         },
 
         second: {
-            image: Metis,
+            name: "Metis",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/7/2.%20metis.png",
             imageText: "Greek Titaness of cunning intelligence, adaptability, and transformative wisdom — whose greatest power lies in strategy rather than force. A master of shape-shifting and creative problem-solving, she embodies the ability to navigate uncertainty, outwit opponents, and reveal hidden possibilities. When a prophecy foretold that she would bear a daughter equal to Zeus in wisdom and later a son who would surpass him, Zeus attempted to outsmart fate by swallowing Metis while she was pregnant. Metis continued to advise Zeus from within, and her wisdom ultimately gave birth to Athena, who emerged fully grown and armed from his head.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/7.2%20Metis.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/7/Metis.mp4',
@@ -482,7 +476,8 @@ const goddessesData = [
     // Stage 8
     {
         first: {
-            image: Demetra2,
+            name: "Demeter",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/8/1.%20demeter.png",
             imageText: "After Persephone's abduction, Demeter searched the earth for nine days without rest, and in her sorrow and anger let all crops fail, threatening humanity with famine until her daughter was returned. Her grief became the mythic explanation for the changing seasons.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/8.1%20Grieving%20Demetra.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/8/Demetra.mp4',
@@ -513,7 +508,8 @@ const goddessesData = [
         },
 
         second: {
-            image: Rhea,
+            name: "Rhea",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/8/2.%20rhea.png",
             imageText: "Greek Titaness and mother of the first Olympian gods, married to Cronus. To save her sixth child, Zeus, from her husband's habit of swallowing each newborn to avoid a prophesied overthrow, Rhea tricked Cronus with a stone wrapped in swaddling clothes in place of the infant.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/8.2%20Rhea.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/8/Rhea.mp4',
@@ -547,7 +543,8 @@ const goddessesData = [
     // Stage 9
     {
         first: {
-            image: Isis,
+            name: "Isis",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/9/1.%20isis.png",
             imageText: "Egyptian goddess of magic and healing. When her husband Osiris was murdered and dismembered by his brother Set, Isis searched out and reassembled his scattered body, using her magic to briefly restore him — one of the most enduring acts of devotion in Egyptian mythology.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/9.1.%20Isis.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/9/Isis.mp4',
@@ -579,10 +576,11 @@ const goddessesData = [
         },
 
         second: {
-            image: Sophia,
+            name: "Sophia",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/9/2.%20sophia.png",
             imageText: "Sophia (meaning \"wisdom\" in Greek) is a personified figure appearing across Greek philosophy, Jewish Wisdom literature, and Gnostic tradition. She represents illuminating wisdom that integrates the animus and unites understanding with compassion, rather than a cold or detached intellect.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/9.2%20Sophia.mp4',
-            video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/9/Sophia.mp4',
+            video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/9/Sofia.mp4',
             audioBg: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Stage%20Info%20Backgrounds/9/2.%20sophia.png',
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/9/Sophia.mp3',
             subtitles: {
@@ -614,9 +612,10 @@ const goddessesData = [
     // Stage 10
     {
         first: {
-            image: Gaia,
+            name: "Gaia",
+            image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/10/1.%20gaia.png",
             imageText: "Greek primordial goddess of the Earth and among the first beings to emerge at the dawn of creation. Mother of the Titans, the sky, the mountains, and the sea, she is the literal ground from which the rest of the Greek pantheon descends.",
-            video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/10.1%20Gaia.mp4',
+            video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/10.1.mp4',
             video2: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Cards%20animated%20goddeses/10/Gaia.mp4',
             audioBg: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Stage%20Info%20Backgrounds/10/1.%20gaia.png',
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/10/Gaia.mp3',

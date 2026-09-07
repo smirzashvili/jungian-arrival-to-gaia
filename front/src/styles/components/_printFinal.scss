@@ -2,13 +2,19 @@
     @media print {
         background-image: none;
         .controlButtons {
-            display: none;
+            display: none!important;
         }
         .backgroundSymbol {
-            display: none;
+            display: none!important;
         }
         .box {
             width: 80%!important;
+        }
+        .goddessesContainer {
+            display: flex!important;
+        }
+        .generatedCoin {
+            display: unset!important;
         }
     }
 }

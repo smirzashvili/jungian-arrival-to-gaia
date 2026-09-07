@@ -1,0 +1,28 @@
+.homeButton {
+    width: calc(80px * var(--app-scale));
+    height: calc(80px * var(--app-scale));
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: calc(10px * var(--app-scale));;
+    cursor: unset;
+    background-color: grey;
+    pointer-events: none;
+    color: white;
+    font-size: calc(21px * var(--app-scale));;
+    background-color: #B83D44;
+    pointer-events: all;
+    cursor: pointer;
+    border-right: calc(1px * var(--app-scale)) solid rgba(255, 255, 255, 0.493);
+
+    img {
+        width: calc(28px * var(--app-scale));
+        height: calc(28px * var(--app-scale));
+    }
+
+    &.hasText {
+        width: auto;
+        padding: 0 calc(12px * var(--app-scale));
+    }
+}

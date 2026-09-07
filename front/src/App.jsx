@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Routes, Route } from 'react-router-dom';
+import { useEffect, useState } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom';
 import CoinStages from './routes/CoinStages';
 import Login from './routes/Login';
 import CoinStageInfo from './routes/CoinStageInfo';
@@ -11,17 +11,22 @@ import Final from './routes/Final';
 
 function App() {
 
-  useAppScale()
+  useAppScale();
+   
+  const location = useLocation();
 
   const [activeGoddessIndex, setActiveGoddessIndex] = useState();
-  const [clientName, setClientName] = useState();
+  const [completedGoddesses, setCompletedGoddesses] = useState([]);
+
+  const showActiveGoddess = activeGoddessIndex &&
+    (location.pathname.includes('coin-stage-info') || location.pathname.includes('coin-stages'));
 
   return (
     <div className='app'>
       <Routes>
         <Route
           path="/"
-          element={<Login setClientName={setClientName} />}
+          element={<Login />}
         />
         <Route
           path="/coin-stages"
@@ -29,7 +34,7 @@ function App() {
         />
         <Route
           path="/coin-stage-info/:index"
-          element={<CoinStageInfo setActiveGoddessIndex={setActiveGoddessIndex} />}
+          element={<CoinStageInfo setActiveGoddessIndex={setActiveGoddessIndex} setCompletedGoddesses={setCompletedGoddesses} />}
         />
         <Route
           path="/coin-generation"
@@ -37,11 +42,11 @@ function App() {
         />
         <Route
           path="/qa"
-          element={<Final clientName={clientName} />}
+          element={<Final completedGoddesses={completedGoddesses} />}
         />
       </Routes>
 
-      {activeGoddessIndex && <ActiveGoddess activeGoddessIndex={activeGoddessIndex} />}
+      {showActiveGoddess && <ActiveGoddess activeGoddessIndex={activeGoddessIndex} />}
       <SoundIcon />
     </div>
   )

@@ -7,7 +7,7 @@ function CoinStageItem({i, index, text, image, onSelect, actionStageIndex, onNex
   const navigate = useNavigate();
 
   return (
-    <div className='coinStageItem'>
+    <div className={`coinStageItem ${actionStageIndex === i ? 'noHover' : ''}`}>
       <h3>{index}</h3>
       <div className='imageContainer' onClick={onSelect}>
           <img src={stageFrame}/>

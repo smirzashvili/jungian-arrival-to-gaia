@@ -9,7 +9,11 @@
     transition: 200ms;
 
     &:hover {
-        transform: translate(-50%,-50%) scale(1.25);
+        transform: translate(-50%,-50%) scale(1.5);
+    }
+
+    &.noHover:hover {
+        transform: translate(-50%,-50%) scale(1);
     }
 
     & > h3 {

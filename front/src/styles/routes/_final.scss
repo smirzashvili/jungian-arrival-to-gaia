@@ -18,55 +18,134 @@
     }
 
     & > .box {
-        width: 30%;
+        width: 50%;
         padding: calc(40px * var(--app-scale));
         
-        .action-question {
+        .questionsContainer {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
             gap: calc(32px * var(--app-scale));
-            text-align: center;
-
-            & > h1 {
-                color: rgba(0, 0, 0, 0.8);
-                font-weight: lighter;
-                font-size: calc(32px * var(--app-scale));
-            }
-    
-            & > textarea {
-                border: calc(2px * var(--app-scale)) solid rgba(0, 0, 0, .8);
-                background: transparent;
-                color: rgba(0, 0, 0, .8);
-                border-radius: calc(4px * var(--app-scale));
+            
+            .action-question {
+                display: flex;
+                flex-direction: column;
+                gap: calc(16px * var(--app-scale));
+                // text-align: center;
                 width: 100%;
-                height: calc(86px * var(--app-scale));
-                font-size: calc(18px * var(--app-scale));
-                padding: calc(8px * var(--app-scale));
+    
+                & > h1 {
+                    color: rgba(0, 0, 0, 0.8);
+                    font-weight: lighter;
+                    font-size: calc(34px * var(--app-scale));
+                }
+        
+                & > textarea {
+                    border: calc(2px * var(--app-scale)) solid rgba(0, 0, 0, .8);
+                    background: transparent;
+                    color: rgba(0, 0, 0, .8);
+                    border-radius: calc(4px * var(--app-scale));
+                    width: 100%;
+                    height: calc(86px * var(--app-scale));
+                    font-size: calc(22px * var(--app-scale));
+                    padding: calc(8px * var(--app-scale));
+                }
             }
         }
 
         .printContainer {
             width: 100%;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: calc(64px * var(--app-scale));
+
             h1 {
                 color: rgba(0, 0, 0, 0.8);
                 font-weight: lighter;
-                font-size: calc(46px * var(--app-scale));
+                font-size: calc(58px * var(--app-scale));
                 margin-bottom: calc(32px * var(--app-scale));
             }
             h2 {
                 color: rgba(0, 0, 0, 0.8);
                 font-weight: lighter;
-                font-size: calc(32px * var(--app-scale));
+                font-size: calc(42px * var(--app-scale));
                 margin: calc(16px * var(--app-scale));
             }
-            p {
-                font-size: calc(18px * var(--app-scale));
+            p, blockquote {
+                font-size: calc(24px * var(--app-scale));
                 margin-bottom: calc(8px * var(--app-scale));
+            }
+
+            .signature {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
             }
             .signature-name {
                 margin-top: calc(16px * var(--app-scale));
                 font-style: italic;
+                font-family: Bradley;
+                font-size: calc(42px * var(--app-scale));
+                height: calc(30px * var(--app-scale));
+                line-height: calc(30px * var(--app-scale));  
+            }
+
+            .signature-input-container {
+                margin-top: calc(12px * var(--app-scale));
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: calc(8px * var(--app-scale));
+
+                h3 {
+                    color: rgba(0, 0, 0, 0.8);
+                    font-weight: lighter;
+                    font-size: calc(36px * var(--app-scale));
+                }
+
+                input {
+                    border: calc(2px * var(--app-scale)) solid rgba(0, 0, 0, .8);
+                    background: transparent;
+                    color: rgba(0, 0, 0, .8);
+                    border-radius: calc(4px * var(--app-scale));
+                    width: 100%;
+                    height: calc(46px * var(--app-scale));
+                    font-size: calc(22px * var(--app-scale));
+                    padding: calc(8px * var(--app-scale));
+                }
+            }
+
+            .goddessesContainer {
+                display: none;
+                justify-content: space-between;
+                width: 70%;
+
+                & > .item {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: calc(0px * var(--app-scale));
+
+                    & > img {
+                        width: calc(122px * var(--app-scale));
+                    }
+
+                    & > h1 {
+                        color: rgba(0, 0, 0, 0.8);
+                        font-weight: lighter;
+                        font-size: calc(36px * var(--app-scale));
+                        line-height: calc(20px * var(--app-scale));
+                    }
+                }
+            }
+            .generatedCoin {
+                display: none;
+                width: 40%;
+
+                & > img {
+                    width: 100%;
+                }
             }
         }
     }
