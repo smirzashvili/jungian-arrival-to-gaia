@@ -118,7 +118,8 @@
 
             .goddessesContainer {
                 display: none;
-                justify-content: space-between;
+                justify-content: center;
+                gap: calc(120px * var(--app-scale));
                 width: 70%;
 
                 & > .item {

@@ -502,7 +502,8 @@ button, a {
 }
 .final > .box .printContainer .goddessesContainer {
   display: none;
-  justify-content: space-between;
+  justify-content: center;
+  gap: calc(120px * var(--app-scale));
   width: 70%;
 }
 .final > .box .printContainer .goddessesContainer > .item {
@@ -1105,5 +1106,8 @@ button, a {
   }
   .final .generatedCoin {
     display: unset !important;
+  }
+  .final .signature-input-container {
+    display: none !important;
   }
 }/*# sourceMappingURL=style.css.map */
