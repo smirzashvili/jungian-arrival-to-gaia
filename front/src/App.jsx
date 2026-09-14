@@ -8,6 +8,7 @@ import useAppScale from './hooks/useAppScale';
 import SoundIcon from './components/SoundIcon';
 import CoinGeneration from './routes/CoinGeneration';
 import Final from './routes/Final';
+import FullScreenButton from './components/FullScreenButton';
 
 function App() {
 
@@ -48,6 +49,7 @@ function App() {
 
       {showActiveGoddess && <ActiveGoddess activeGoddessIndex={activeGoddessIndex} />}
       <SoundIcon />
+      <FullScreenButton />
     </div>
   )
 }

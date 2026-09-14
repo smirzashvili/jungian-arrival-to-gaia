@@ -2,7 +2,7 @@ import React from 'react'
 import stageFrame from '../assets/stageFrame.png'
 import { useNavigate } from 'react-router-dom'
 
-function CoinStageItem({i, index, text, image, onSelect, actionStageIndex, onNextStage}) {
+function CoinStageItem({i, index, text, image, onSelect, actionStageIndex, onNextStage, hoverTextTitle, hoverTextDescription}) {
 
   const navigate = useNavigate();
 
@@ -12,10 +12,17 @@ function CoinStageItem({i, index, text, image, onSelect, actionStageIndex, onNex
       <div className='imageContainer' onClick={onSelect}>
           <img src={stageFrame}/>
           <img src={image}/>
+
+        <div className="hoverText">
+          <h4>{hoverTextTitle}</h4>
+          <p>{hoverTextDescription}</p>
+        </div>
       </div>
       <div className='textContainer'>
           <p>{text}</p>
       </div>
+
+
 
       {actionStageIndex === i && (
         <div className="stageActions">

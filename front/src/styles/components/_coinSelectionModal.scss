@@ -8,6 +8,7 @@
     justify-content: center;
     width: 100%;
     height: 100%;
+    z-index: 1000;
 
     & > .container {
         background: oklch(0.98 0.008 60);

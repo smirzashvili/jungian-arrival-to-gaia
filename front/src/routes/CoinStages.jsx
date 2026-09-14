@@ -63,6 +63,8 @@ function CoinStages() {
             i={i}
             index={item.id}
             text={item.text}
+            hoverTextTitle={item.hoverTextTitle}
+            hoverTextDescription={item.hoverTextDescription}
             image={item.img}
             onSelect={() => handleSelect(i)}
             actionStageIndex={actionStageIndex}
