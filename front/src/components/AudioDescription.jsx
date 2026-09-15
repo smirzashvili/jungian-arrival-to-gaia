@@ -69,6 +69,24 @@ export default function AudioDescription({audioBg, audio1, subtitles, audio2, au
         // setAudioStep(audioStep + 1);
     }; 
 
+    const renderText = (text, bold = []) => {
+        if (!bold.length) return text;
+
+        const escaped = bold.map((phrase) =>
+            phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        );
+
+        const regex = new RegExp(`(${escaped.join('|')})`, 'g');
+
+        return text.split(regex).map((part, index) => {
+            if (bold.includes(part)) {
+            return <strong key={index}>{part}</strong>;
+            }
+
+            return part;
+        });
+    };
+
   return (
     <div className='audioDescription' style={{ backgroundImage: `url("${audioBg}")` }}>
         <audio
@@ -87,18 +105,18 @@ export default function AudioDescription({audioBg, audio1, subtitles, audio2, au
         {/* Starting Paragraph */}
         <p className='startingText'>
             {subtitles.startingText.map((segment) => {
-            const isActive = currentTime >= segment.start
+                const isActive = currentTime >= segment.start
 
-            return (
-                <span
-                    key={segment.id}
-                    style={{
-                        opacity: isActive ? 1 : 0,
-                    }}
-                    >
-                    {segment.text}{' '}
-                </span>
-            );
+                return (
+                    <span
+                        key={segment.id}
+                        style={{
+                            opacity: isActive ? 1 : 0,
+                        }}
+                        >
+                        {renderText(segment.text, segment.bold)}{' '}
+                    </span>
+                );
             })}
         </p>
 
@@ -131,7 +149,7 @@ export default function AudioDescription({audioBg, audio1, subtitles, audio2, au
                         opacity: isActive ? 1 : 0,
                     }}
                 >
-                {item.text}
+                    {renderText(item.text, item.bold)}
                 </li>
             );
             })}
@@ -153,7 +171,7 @@ export default function AudioDescription({audioBg, audio1, subtitles, audio2, au
                 opacity: currentTime >= subtitles.finalText.start ? 1 : 0,
             }}
         >
-            {subtitles.finalText.text}
+            {renderText(subtitles.finalText.text, subtitles.finalText.bold)}
         </p>
     </div>
   );

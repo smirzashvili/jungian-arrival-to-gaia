@@ -11,19 +11,19 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/1/Artemis.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.239, text: "I am self-reliant." },
+                    { id: 1, start: 0.239, text: "I am self-reliant.", bold: ["self-reliant."] },
                     { id: 2, start: 2.159, text: "I count on no one but myself." },
                     { id: 3, start: 4.859, text: "I am independent." },
-                    { id: 4, start: 6.440, text: "I keep my distance to stay safe." },
-                    { id: 5, start: 9.079, text: "I protect myself from being let down." }
+                    { id: 4, start: 6.440, text: "I keep my distance to stay safe.", bold: ["my distance"] },
+                    { id: 5, start: 9.079, text: "I protect myself from being let down.", bold: ["protect myself"] }
                 ],
                 firstSeparator: { start: 11.840 },
                 middleTexts: {
                     title: { id: 1, start: 11.840, text: "WHAT I CARRY FOR YOU" },
                     listItems: [
-                        { id: 1, start: 13.759, text: "The need to feel safe by needing no one, even when you're worn out inside." },
-                        { id: 2, start: 18.579, text: "Distance that keeps disappointment away, but keeps closeness away too." },
-                        { id: 3, start: 23.479, text: "A quiet belief that letting someone care for you is weak or risky." }
+                        { id: 1, start: 13.759, text: "The need to feel safe by needing no one, even when you're worn out inside.", bold: ["need to feel safe"] },
+                        { id: 2, start: 18.579, text: "Distance that keeps disappointment away, but keeps closeness away too.", bold: ["disappointment away,"] },
+                        { id: 3, start: 23.479, text: "A quiet belief that letting someone care for you is weak or risky.", bold: ["letting someone care"] }
                     ]
                 },
                 secondSeparator: { start: 28.539 },
@@ -46,20 +46,20 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/1/Demetra.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.099, text: "I am nourishing." },
+                    { id: 1, start: 0.099, text: "I am nourishing.", bold: ["nourishing"] },
                     { id: 2, start: 1.939, text: "I feed what is hungry inside you." },
-                    { id: 3, start: 5.480, text: "I am welcoming." },
+                    { id: 3, start: 5.480, text: "I am welcoming.", bold: ["welcoming"] },
                     { id: 4, start: 7.159, text: "You belong here without doing anything." },
-                    { id: 5, start: 10.960, text: "I am holding." },
+                    { id: 5, start: 10.960, text: "I am holding.", bold: ["holding"] },
                     { id: 6, start: 12.559, text: "I can carry you while you rest." }
                 ],
                 firstSeparator: { start: 16.680 },
                 middleTexts: {
                     title: { id: 1, start: 16.680, text: "WHAT I OFFER TO YOU" },
                     listItems: [
-                        { id: 1, start: 16.680, text: "Permission to receive without earning it." },
-                        { id: 2, start: 22.979, text: "The felt sense of safety in being held, not only in holding yourself." },
-                        { id: 3, start: 29.659, text: "Learning that needing others is human, not always a danger." }
+                        { id: 1, start: 16.680, text: "Permission to receive without earning it.", bold: ["Permission to receive"] },
+                        { id: 2, start: 22.979, text: "The felt sense of safety in being held, not only in holding yourself.", bold: ["The felt sense of safety"] },
+                        { id: 3, start: 29.659, text: "Learning that needing others is human, not always a danger.", bold: ["needing others is human,"] }
                     ]
                 },
                 secondSeparator: { start: 35.059 },
@@ -85,20 +85,20 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/2/Athena.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.079, text: "I am sharp." },
+                    { id: 1, start: 0.079, text: "I am sharp.", bold: ["sharp."] },
                     { id: 2, start: 1.100, text: "I think my way through everything." },
-                    { id: 3, start: 4.519, text: "I am capable." },
+                    { id: 3, start: 4.519, text: "I am capable.", bold: ["capable."] },
                     { id: 4, start: 5.460, text: "I earn my place by being the smart one." },
-                    { id: 5, start: 9.500, text: "I am in control." },
+                    { id: 5, start: 9.500, text: "I am in control.", bold: ["in control."] },
                     { id: 6, start: 10.699, text: "I trust my mind more than my heart." }
                 ],
                 firstSeparator: { start: 14.539 },
                 middleTexts: {
                     title: { id: 1, start: 14.539, text: "WHAT I CARRY FOR YOU" },
                     listItems: [
-                        { id: 1, start: 16.920, text: "I only really trust my mind and lean less on my sensations or heart." },
-                        { id: 2, start: 22.799, text: "Seeking self-worth by being good enough, smart enough, useful enough." },
-                        { id: 3, start: 28.219, text: "Keeping control as a way to gain safety and using distance as a form of protection." }
+                        { id: 1, start: 16.920, text: "I only really trust my mind and lean less on my sensations or heart.", bold: ["trust my mind"] },
+                        { id: 2, start: 22.799, text: "Seeking self-worth by being good enough, smart enough, useful enough.", bold: ["Seeking self-worth"] },
+                        { id: 3, start: 28.219, text: "Keeping control as a way to gain safety, and using distance as a form of protection.", bold: ["Keeping control as a way to gain safety,"] }
                     ]
                 },
                 secondSeparator: { start: 34.700 },
@@ -118,20 +118,20 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/2/Aphrodite.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.259, text: "I am alive." },
+                    { id: 1, start: 0.259, text: "I am alive.", bold: ["am alive."] },
                     { id: 2, start: 1.620, text: "I feel things fully without apology." },
                     { id: 3, start: 4.920, text: "I am sensual." },
-                    { id: 4, start: 6.259, text: "I live in my body as a place of pleasure." },
+                    { id: 4, start: 6.259, text: "I live in my body as a place of pleasure.", bold: ["place of pleasure."] },
                     { id: 5, start: 9.159, text: "I am creative." },
-                    { id: 6, start: 10.500, text: "I treat beauty as real and important work." }
+                    { id: 6, start: 10.500, text: "I treat beauty as real and important work.", bold: ["beauty"] }
                 ],
                 firstSeparator: { start: 13.399 },
                 middleTexts: {
                     title: { id: 1, start: 13.399, text: "WHAT I OFFER TO YOU" },
                     listItems: [
-                        { id: 1, start: 13.399, text: "Permission to feel, to allow myself to just be without needing to explain myself." },
-                        { id: 2, start: 21.279, text: "A new partnership with your body as a source of pleasure, positive signal, and instinctual resourcefulness." },
-                        { id: 3, start: 28.659, text: "A creative life, beauty, art, sensuality taken seriously, not as excess or luxury." }
+                        { id: 1, start: 13.399, text: "Permission to feel, to allow myself to just be without needing to explain myself.", bold: ["Permission to feel,"] },
+                        { id: 2, start: 21.279, text: "A new partnership with your body as a source of pleasure, positive signal, and instinctual resourcefulness.", bold: ["new partnership with your body"] },
+                        { id: 3, start: 28.659, text: "A creative life: beauty, art, sensuality taken seriously, not as excess or luxury.", bold: ["A creative life"] }
                     ]
                 },
                 secondSeparator: { start: 36.219 },
@@ -154,20 +154,20 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/3/Amazonyan%20Warrior.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.219, text: "I am strong." },
+                    { id: 1, start: 0.219, text: "I am strong.", bold: ["am strong."] },
                     { id: 2, start: 1.799, text: "I keep fighting no matter what." },
-                    { id: 3, start: 4.139, text: "I am proven." },
+                    { id: 3, start: 4.139, text: "I am proven.", bold: ["proven."] },
                     { id: 4, start: 5.519, text: "I expect to win." },
-                    { id: 5, start: 7.199, text: "I am armored." },
+                    { id: 5, start: 7.199, text: "I am armored.", bold: ["armored."] },
                     { id: 6, start: 8.859, text: "Softness is not tolerated." }
                 ],
                 firstSeparator: { start: 11.300 },
                 middleTexts: {
                     title: { id: 1, start: 11.300, text: "WHAT I CARRY FOR YOU" },
                     listItems: [
-                        { id: 1, start: 13.019, text: "Treating life like a battlefield where stopping feels like losing." },
-                        { id: 2, start: 18.000, text: "Building your whole identity as an everlasting combat, not knowing who you are without a fight." },
-                        { id: 3, start: 23.979, text: "An armor which fits well denying rest and pleasure." }
+                        { id: 1, start: 13.019, text: "Treating life like a battlefield, where stopping feels like losing.", bold: ["battlefield,"] },
+                        { id: 2, start: 18.000, text: "Building your whole identity as an everlasting combat - not knowing who you are without a fight.", bold: ["identity as an everlasting combat"] },
+                        { id: 3, start: 23.979, text: "An armor which fits well denying rest and pleasure.", bold: ["An armor"] }
                     ]
                 },
                 secondSeparator: { start: 27.859 },
@@ -188,17 +188,19 @@ const goddessesData = [
             subtitles: {
                 startingText: [
                     { id: 1, start: 0.259, text: "I am steady." },
-                    { id: 2, start: 2.559, text: "I am the calm fire at your center." },
-                    { id: 3, start: 7.039, text: "I am at home." },
+                    { id: 2, start: 2.559, text: "I am the calm fire at your center.", bold: ["calm fire"] },
+                    { id: 3, start: 7.039, text: "I am at home.", bold: ["am at home."] },
                     { id: 4, start: 8.939, text: "I belong here without earning it." },
-                    { id: 5, start: 11.779, text: "I am tranquility." },
+                    { id: 5, start: 11.779, text: "I am tranquility.", bold: ["am tranquility."] },
                     { id: 6, start: 15.539, text: "I rest, and my rest is sacred." }
                 ],
                 firstSeparator: { start: 19.859 },
                 middleTexts: {
                     title: { id: 1, start: 19.859, text: "WHAT I OFFER TO YOU" },
                     listItems: [
-                        { id: 1, start: 19.859, text: "A center inside yourself without defense, peacefulness as a way of being, a quiet inner flame that warms your whole life from within." }
+                        { id: 1, start: 21.859, text: "A center inside yourself without defense.", bold: ["A center inside yourself"] },
+                        { id: 2, start: 25.000, text: "Peacefulness as a way of being.", bold: ["Peacefulness"] },
+                        { id: 3, start: 30.859, text: "A quiet inner flame that warms your whole life from within.", bold: ["quiet inner flame"] }
                     ]
                 },
                 secondSeparator: { start: 34.680 },
@@ -221,20 +223,20 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/4/Hera.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.099, text: "I am dignified." },
+                    { id: 1, start: 0.099, text: "I am dignified.", bold: ["am dignified."] },
                     { id: 2, start: 1.879, text: "I keep my role with pride." },
-                    { id: 3, start: 4.159, text: "I am loyal." },
+                    { id: 3, start: 4.159, text: "I am loyal.", bold: ["loyal."] },
                     { id: 4, start: 5.400, text: "I stick to tradition and my obligations." },
-                    { id: 5, start: 8.519, text: "I am composed." },
+                    { id: 5, start: 8.519, text: "I am composed.", bold: ["composed."] },
                     { id: 6, start: 10.119, text: "I keep my composure despite any challenges." }
                 ],
                 firstSeparator: { start: 14.340 },
                 middleTexts: {
                     title: { id: 1, start: 14.340, text: "WHAT I CARRY FOR YOU" },
                     listItems: [
-                        { id: 1, start: 14.340, text: "Defending a role, a status, or relationship long after it stopped gratifying you." },
-                        { id: 2, start: 23.139, text: "I stick to an everlasting throne, ignoring the challenging reality." },
-                        { id: 3, start: 28.399, text: "Pride that keeps me away from admitting what is missing." }
+                        { id: 1, start: 14.340, text: "Defending a role, a status, or relationship long after it stopped gratifying you.", bold: ["Defending a role."] },
+                        { id: 2, start: 23.139, text: "I stick to an ever-lasting throne - ignoring the challenging reality.", bold: ["I stick to an ever-lasting throne"] },
+                        { id: 3, start: 28.399, text: "Pride that keeps me away from admitting what is missing.", bold: ["Pride"] }
                     ]
                 },
                 secondSeparator: { start: 32.180 },
@@ -254,18 +256,18 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/4/Persephone.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.179, text: "I am profound and I am oriented inward." },
-                    { id: 2, start: 3.759, text: "I am at home in darkness, and I move through domains which others avoid." },
-                    { id: 3, start: 8.619, text: "I am whole." },
+                    { id: 1, start: 0.179, text: "I am profound and I am oriented inward.", bold: ["profound"] },
+                    { id: 2, start: 3.759, text: "I am at home in darkness and I move through domains which others avoid.", bold: ["home in darkness"] },
+                    { id: 3, start: 8.619, text: "I am whole.", bold: ["whole."] },
                     { id: 4, start: 10.019, text: "I can live in both worlds, the external and internal." }
                 ],
                 firstSeparator: { start: 14.500 },
                 middleTexts: {
                     title: { id: 1, start: 14.500, text: "WHAT I OFFER TO YOU" },
                     listItems: [
-                        { id: 1, start: 16.000, text: "Honest contact with those parts of yourself you have kept hidden." },
-                        { id: 2, start: 19.840, text: "The ability to move between the outer world and your inner one without losing yourself." },
-                        { id: 3, start: 25.439, text: "Depth, which is a real source of your authority." }
+                        { id: 1, start: 16.000, text: "Honest contact with those parts of yourself you have kept hidden.", bold: ["Honest contact"] },
+                        { id: 2, start: 19.840, text: "The ability to move between the outer world and your inner one without losing yourself.", bold: ["ability to move"] },
+                        { id: 3, start: 25.439, text: "Depth which is a real source of your authority.", bold: ["Depth"] }
                     ]
                 },
                 secondSeparator: { start: 28.319 },
@@ -289,19 +291,19 @@ const goddessesData = [
             subtitles: {
                 startingText: [
                     { id: 1, start: 0.099, text: "I am outrages." },
-                    { id: 2, start: 1.559, text: "The storm within me is real." },
-                    { id: 3, start: 3.740, text: "I am honest." },
+                    { id: 2, start: 1.559, text: "The storm within me is real.", bold: ["The storm"] },
+                    { id: 3, start: 3.740, text: "I am honest.", bold: ["honest."] },
                     { id: 4, start: 4.960, text: "I refuse to continue what no longer serves me." },
                     { id: 5, start: 8.159, text: "I say no." },
-                    { id: 6, start: 9.579, text: "My anger has waited too long to be heard." }
+                    { id: 6, start: 9.579, text: "My anger has waited too long to be heard.", bold: ["My anger"] }
                 ],
                 firstSeparator: { start: 12.659 },
                 middleTexts: {
                     title: { id: 1, start: 12.659, text: "WHAT I CARRY FOR YOU" },
                     listItems: [
-                        { id: 1, start: 14.500, text: "The anger and or grief that has been suppressed for so long and now feels devastating." },
-                        { id: 2, start: 21.139, text: "The falling apart of previous structures, agreements, and identities that can't be held anymore." },
-                        { id: 3, start: 26.599, text: "The ability to let go of the need for constant control when facing new challenges." }
+                        { id: 1, start: 14.500, text: "The anger and/or grief that has been suppressed for so long and now feels devastating.", bold: ["The anger and/or grief"] },
+                        { id: 2, start: 21.139, text: "The falling-apart of previous structures, agreements, and identities that can't be held anymore.", bold: ["The falling-apart"] },
+                        { id: 3, start: 26.599, text: "The ability to let go of the need for constant control when facing new challenges.", bold: ["let go of the need for constant control"] }
                     ]
                 },
                 secondSeparator: { start: 31.519 },
@@ -321,20 +323,20 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/5/Hecate.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.179, text: "I am the guide." },
+                    { id: 1, start: 0.179, text: "I am the guide.", bold: ["the guide."] },
                     { id: 2, start: 2.579, text: "I am your compass when your way is lost." },
-                    { id: 3, start: 6.579, text: "I am patient." },
+                    { id: 3, start: 6.579, text: "I am patient.", bold: ["patient."] },
                     { id: 4, start: 8.340, text: "I never rush towards a solution." },
-                    { id: 5, start: 12.840, text: "I am the light." },
+                    { id: 5, start: 12.840, text: "I am the light.", bold: ["light."] },
                     { id: 6, start: 14.579, text: "I hold a torch when your own light fades." }
                 ],
                 firstSeparator: { start: 20.119 },
                 middleTexts: {
                     title: { id: 1, start: 20.119, text: "WHAT I OFFER TO YOU" },
                     listItems: [
-                        { id: 1, start: 22.500, text: "Discretion while you are involved in delicate matters." },
-                        { id: 2, start: 27.479, text: "The keys to the gates of transitions in order to transform along your individuation quest." },
-                        { id: 3, start: 37.079, text: "Steadiness when you feel unstable and out of your comfort zone." }
+                        { id: 1, start: 22.500, text: "Discretion while you are involved in delicate matters.", bold: ["Discretion"] },
+                        { id: 2, start: 27.479, text: "The keys to the gates of transitions in order to transform along your individuation quest.", bold: ["keys to the gates of transitions"] },
+                        { id: 3, start: 37.079, text: "Steadiness when you feel unstable and out of your comfort zone.", bold: ["Steadiness"] }
                     ]
                 },
                 secondSeparator: { start: 42.899 },
@@ -357,18 +359,20 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/6/Persephone.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.079, text: "I am tired." },
+                    { id: 1, start: 0.079, text: "I am tired.", bold: ["tired."] },
                     { id: 2, start: 1.679, text: "I have lived too long in someone else's story." },
-                    { id: 3, start: 5.559, text: "I am far away." },
+                    { id: 3, start: 5.559, text: "I am far away.", bold: ["am far away."] },
                     { id: 4, start: 7.440, text: "I barely remember the woman I used to be." },
-                    { id: 5, start: 10.899, text: "I am a captive." },
+                    { id: 5, start: 10.899, text: "I am a captive.", bold: ["am a captive."] },
                     { id: 6, start: 12.420, text: "No one notices that I am imprisoned." }
                 ],
                 firstSeparator: { start: 16.440 },
                 middleTexts: {
                     title: { id: 1, start: 16.440, text: "WHAT I CARRY FOR YOU" },
                     listItems: [
-                        { id: 1, start: 16.440, text: "The numbness that comes from living too long inside a life which is not yours, the forgetfulness of your wishes, your lost voice, your lack of aliveness, your mute captivity that no one around you notices." }
+                        { id: 1, start: 19.440, text: "The numbness that comes from living too long inside a life which is not yours.", bold: ["The numbness"] },
+                        { id: 2, start: 24.940, text: "The forgetfulness of your wishes. your lost voice, your lack of aliveness.", bold: ["The forgetfulness of your wishes."] },
+                        { id: 3, start: 32.440, text: "Your mute captivity that no one around you notices.", bold: ["Your mute captivity"] }
                     ]
                 },
                 secondSeparator: { start: 37.500 },
@@ -388,19 +392,19 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/6/Inanna.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.099, text: "I am the one who went down the abyss." },
+                    { id: 1, start: 0.099, text: "I am the one who went down the abyss.", bold: ["I am the one"] },
                     { id: 2, start: 3.139, text: "I know the seven gates, and I know the way back." },
-                    { id: 3, start: 7.500, text: "I have transformed." },
+                    { id: 3, start: 7.500, text: "I have transformed;", bold: ["I have transformed"] },
                     { id: 4, start: 9.239, text: "Therefore, I believe in the possibility of change." },
-                    { id: 5, start: 13.219, text: "I am dedicated to my quest, and I trust the unfolding of my transformation." }
+                    { id: 5, start: 13.219, text: "I am dedicated to my quest, and I trust the unfolding of my transformation.", bold: ["dedicated"] }
                 ],
                 firstSeparator: { start: 20.920 },
                 middleTexts: {
                     title: { id: 1, start: 20.920, text: "WHAT I OFFER YOU" },
                     listItems: [
-                        { id: 1, start: 20.920, text: "The right to reconsider what is no longer yours, one piece at a time." },
-                        { id: 2, start: 30.079, text: "A self that is whole and authentic." },
-                        { id: 3, start: 33.540, text: "Acceptance of ongoing transformation and change in your life." }
+                        { id: 1, start: 20.920, text: "The right to reconsider what is no longer yours, one piece at a time.", bold: ["The right to reconsider"] },
+                        { id: 2, start: 30.079, text: "A self that is whole and authentic.", bold: ["whole and authentic."] },
+                        { id: 3, start: 33.540, text: "Acceptance of ongoing transformation and change in your life.", bold: ["ongoing transformation"] }
                     ]
                 },
                 secondSeparator: { start: 39.059 },
@@ -423,18 +427,20 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/7/Lakshmi.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.099, text: "I am optimistic." },
+                    { id: 1, start: 0.099, text: "I am optimistic.", bold: ["optimistic."] },
                     { id: 2, start: 2.559, text: "Something good is always going to show up." },
-                    { id: 3, start: 6.879, text: "I am vigilant." },
+                    { id: 3, start: 6.879, text: "I am vigilant.", bold: ["vigilant."] },
                     { id: 4, start: 8.659, text: "After a long winter disappearance, I don't trust myself yet." },
-                    { id: 5, start: 14.619, text: "I am the capacity to learn." },
+                    { id: 5, start: 14.619, text: "I am the capacity to learn.", bold: ["capacity to learn."] },
                     { id: 6, start: 17.100, text: "I'm relearning how to let life be generous to me." }
                 ],
                 firstSeparator: { start: 21.959 },
                 middleTexts: {
                     title: { id: 1, start: 21.959, text: "WHAT I CARRY FOR YOU" },
                     listItems: [
-                        { id: 1, start: 21.959, text: "Hard time trusting good things after long disappearance, hesitation to accept and receive, being seen and allowing life's generosity, the ability to connect and expose beauty back as a natural trait." }
+                        { id: 1, start: 24.959, text: "Hard time to trust good things after long disappearance.", bold: ["trust good things"] },
+                        { id: 2, start: 28.959, text: "Hesitation to accept and receive, being seen and allowing life's generosity.", bold: ["allowing life's generosity."] },
+                        { id: 3, start: 35.959, text: "The ability to connect and expose beauty back as a natural trait.", bold: ["beauty back"] },
                     ]
                 },
                 secondSeparator: { start: 41.739 },
@@ -454,15 +460,17 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/7/Metis.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.239, text: "I am instinctual wisdom and have keen intuition." },
-                    { id: 2, start: 3.579, text: "I am adaptability and creative problem-solving." },
-                    { id: 3, start: 6.799, text: "I have the ability to recognize hidden opportunities." }
+                    { id: 1, start: 0.239, text: "I am instinctual wisdom and have keen intuition.", bold: ["instinctual wisdom"] },
+                    { id: 2, start: 3.579, text: "I am adaptability and creative problem-solving.", bold: ["adaptability"] },
+                    { id: 3, start: 6.799, text: "I have the ability to recognize hidden opportunities.", bold: ["recognize hidden opportunities."] }
                 ],
                 firstSeparator: { start: 10.099 },
                 middleTexts: {
                     title: { id: 1, start: 10.099, text: "WHAT I OFFER YOU" },
                     listItems: [
-                        { id: 1, start: 10.099, text: "Turning obstacles into unexpected opportunities, resourcefulness under pressure, creative strategies for navigating delicate circumstances." }
+                        { id: 1, start: 10.099, text: "Turning obstacles into unexpected opportunities.", bold: ["unexpected opportunities."] },
+                        { id: 2, start: 12.099, text: "Resourcefulness under pressure.", bold: ["Resourcefulness"] },
+                        { id: 3, start: 14.099, text: "Creative strategies for navigating delicate circumstances." },
                     ]
                 },
                 secondSeparator: { start: 20.840 },
@@ -485,19 +493,19 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/8/Demetra.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.099, text: "I am devoted." },
+                    { id: 1, start: 0.099, text: "I am devoted.", bold: ["devoted."] },
                     { id: 2, start: 1.939, text: "I love deeply and give everything, yet this holds risks." },
                     { id: 3, start: 6.779, text: "I am afraid." },
-                    { id: 4, start: 8.500, text: "My love has turned into worry and a need to hold on." },
-                    { id: 5, start: 12.840, text: "I am paralyzed and sacrifice myself for others." }
+                    { id: 4, start: 8.500, text: "My love has turned into worry and a need to hold on.", bold: ["worry and a need to hold on."] },
+                    { id: 5, start: 12.840, text: "I am paralyzed and sacrifice myself for others.", bold: ["paralyzed"] }
                 ],
                 firstSeparator: { start: 18.180 },
                 middleTexts: {
                     title: { id: 1, start: 18.180, text: "WHAT I CARRY FOR YOU" },
                     listItems: [
-                        { id: 1, start: 20.840, text: "Love that has turned into worry, control, and or silent grief over what couldn't be kept." },
-                        { id: 2, start: 27.899, text: "Inherited grief carried through generations of suppression, sacrifice, and unmet needs." },
-                        { id: 3, start: 35.419, text: "The imbalance of giving far more than you received." }
+                        { id: 1, start: 20.840, text: "Love that has turned into worry, control, and or silent grief over what couldn't be kept.", bold: ["silent grief"] },
+                        { id: 2, start: 27.899, text: "Inherited grief carried through generations of suppression, sacrifice, and unmet needs.", bold: ["Inherited grief"] },
+                        { id: 3, start: 35.419, text: "The imbalance of giving far more than you received.", bold: ["The imbalance of giving"] }
                     ]
                 },
                 secondSeparator: { start: 39.520 },
@@ -518,18 +526,18 @@ const goddessesData = [
             subtitles: {
                 startingText: [
                     { id: 1, start: 0.199, text: "I am the mother behind your mother." },
-                    { id: 2, start: 2.460, text: "I am steady, and I carry the parry the blessings and burdens of my maternal lineage." },
-                    { id: 3, start: 7.759, text: "I am vast." },
+                    { id: 2, start: 2.460, text: "I am steady, and I carry the parry the blessings and burdens of my maternal lineage.", bold: ["carry the parry the blessings and burdens of my maternal lineage."] },
+                    { id: 3, start: 7.759, text: "I am vast.", bold: ["am vast."] },
                     { id: 4, start: 9.220, text: "I hold the many expressions of motherhood across the ages." },
-                    { id: 5, start: 13.139, text: "Incarcerated, observing you from the perspective of a solid mountain." }
+                    { id: 5, start: 13.139, text: "Incarcerated, observing you from the perspective of a solid mountain.", bold: ["the perspective of a solid mountain."] }
                 ],
                 firstSeparator: { start: 18.859 },
                 middleTexts: {
                     title: { id: 1, start: 18.859, text: "WHAT I OFFER TO YOU" },
                     listItems: [
-                        { id: 1, start: 20.920, text: "Release from intergenerational burdens that were never yours to carry." },
-                        { id: 2, start: 26.279, text: "A lineage of feminine wisdom beyond your own family story." },
-                        { id: 3, start: 31.699, text: "The ability to nurture yourself with dignity, patience, and compassion." }
+                        { id: 1, start: 20.920, text: "Release from intergenerational burdens that were never yours to carry.", bold: ["Release"] },
+                        { id: 2, start: 26.279, text: "A lineage of feminine wisdom beyond your own family story.", bold: ["A lineage of feminine wisdom"] },
+                        { id: 3, start: 31.699, text: "The ability to nurture yourself with dignity, patience, and compassion.", bold: ["nurture yourself"] }
                     ]
                 },
                 secondSeparator: { start: 37.680 },
@@ -552,20 +560,20 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/9/Isis.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.099, text: "I am strong without being harsh." },
+                    { id: 1, start: 0.099, text: "I am strong without being harsh.", bold: ["strong without being harsh."] },
                     { id: 2, start: 3.139, text: "I gather what is scattered and restore it to wholeness." },
                     { id: 3, start: 6.980, text: "I am able to say no." },
-                    { id: 4, start: 9.199, text: "I set up limits without guilt." },
-                    { id: 5, start: 12.300, text: "I hold my own authority." },
+                    { id: 4, start: 9.199, text: "I set up limits without guilt.", bold: ["set up limits"] },
+                    { id: 5, start: 12.300, text: "I hold my own authority.", bold: ["my own authority."] },
                     { id: 6, start: 14.779, text: "I speak with a steady voice without needing validation." }
                 ],
                 firstSeparator: { start: 20.139 },
                 middleTexts: {
                     title: { id: 1, start: 20.139, text: "WHAT I CARRY FOR YOU" },
                     listItems: [
-                        { id: 1, start: 20.139, text: "The fantastic combination of strength integrated with kindness." },
-                        { id: 2, start: 28.399, text: "The ability to say no with grace, to set up limits without guilty feelings." },
-                        { id: 3, start: 35.099, text: "Your inner knowing voice is trusted by yourself, needing no one's permission to express." }
+                        { id: 1, start: 20.139, text: "The fantastic combination of strength integrated with kindness.", bold: ["strength integrated with kindness."] },
+                        { id: 2, start: 28.399, text: "The ability to say no with grace - to set up limits without guilty feelings.", bold: ["to say no with grace"] },
+                        { id: 3, start: 35.099, text: "Your inner-knowing voice is trusted by yourself, needing no one's permission to express.", bold: ["Your inner-knowing"] }
                     ]
                 },
                 secondSeparator: { start: 42.639 },
@@ -585,20 +593,19 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/9/Sophia.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.099, text: "I am the wisdom of the heart." },
-                    { id: 2, start: 3.720, text: "I am the inner masculine that listens." },
+                    { id: 1, start: 0.099, text: "I am the wisdom of the heart.", bold: ["wisdom"] },
+                    { id: 2, start: 3.720, text: "I am the inner masculine that listens.", bold: ["inner masculine that listens."] },
                     { id: 3, start: 8.039, text: "I serve, gather, and preserve." },
-                    { id: 4, start: 12.420, text: "I am a holistic thought." },
+                    { id: 4, start: 12.420, text: "I am a holistic thought.", bold: ["holistic thought."] },
                     { id: 5, start: 14.979, text: "Reason and reverence speak through me as one." }
                 ],
                 firstSeparator: { start: 20.039 },
                 middleTexts: {
                     title: { id: 1, start: 20.039, text: "WHAT I OFFER TO YOU" },
                     listItems: [
-                        { id: 1, start: 20.039, text: "An inner masculine energy that listens, serves, and gathers what has been dispersed." },
-                        { id: 2, start: 31.159, text: "Integrated authority." },
-                        { id: 3, start: 33.719, text: "Relational, grounded, and alive." },
-                        { id: 4, start: 37.799, text: "Thought and feeling finally speaking with one voice." }
+                        { id: 1, start: 20.039, text: "An inner masculine energy that listens, serves, and gathers what has been dispersed.", bold: ["inner masculine energy"] },
+                        { id: 2, start: 31.159, text: "Integrated authority - Relational, grounded, and alive.", bold: ["Integrated authority"] },
+                        { id: 4, start: 37.799, text: "Thought and feeling finally speaking with one voice.", bold: ["speaking with one voice."] }
                     ]
                 },
                 secondSeparator: { start: 42.719 },
@@ -621,19 +628,20 @@ const goddessesData = [
             audio1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Audio/10/Gaia.mp3',
             subtitles: {
                 startingText: [
-                    { id: 1, start: 0.179, text: "I am the living Earth." },
+                    { id: 1, start: 0.179, text: "I am the living Earth.", bold: ["the living Earth."] },
                     { id: 2, start: 3.139, text: "I am the destination toward which you have been moving." },
-                    { id: 3, start: 7.659, text: "I am home." },
+                    { id: 3, start: 7.659, text: "I am home.", bold: ["home."] },
                     { id: 4, start: 9.420, text: "The knowing that you never truly lost your way, because there is always a place of return." },
-                    { id: 5, start: 17.539, text: "I am wholeness." },
+                    { id: 5, start: 17.539, text: "I am wholeness.", bold: ["wholeness."] },
                     { id: 6, start: 19.760, text: "Body, mind, spirit, soul, and life are held together as one." }
                 ],
                 firstSeparator: { start: 27.859 },
                 middleTexts: {
                     title: { id: 1, start: 27.859, text: "WHAT I OFFER TO YOU" },
                     listItems: [
-                        { id: 1, start: 27.859, text: "Embodied wholeness, your body, mind, spirit, soul, and life held together as one living field, belonging to the larger living world as part of our collective humanity." },
-                        { id: 2, start: 47.239, text: "Arrival, not as an ending, but rather a ground where everything continues to grow." }
+                        { id: 1, start: 30.000, text: "Embodied wholeness - your body, mind, spirit, soul, and life held together as one living field.", bold: ["Embodied wholeness"] },
+                        { id: 2, start: 40.000, text: "Belonging to the larger living world, as part of our collective humanity.", bold: ["Belonging to the larger living world"] },
+                        { id: 3, start: 47.239, text: "Arrival - not as an ending, but rather a ground where everything continues to grow.", bold: ["Arrival"] }
                     ]
                 },
                 secondSeparator: { start: 55.039 },

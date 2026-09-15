@@ -3,13 +3,10 @@ import { useEffect } from "react";
 const useAppScale = () => {
     useEffect(() => {
         const handleResize = () => {
-            const scale = window.innerWidth > 1000
+            const scale = window.innerWidth >= 1000
                 ? Math.min(1, Math.min(window.innerWidth / 1920, window.innerHeight / 1080))
                 : 1;
-            
-            
-                
-            console.log(window.innerWidth > 1000, window.innerWidth/1920, window.innerHeight/1080, scale);
+                            
             const doc = document.documentElement;
             doc.style.setProperty('--app-scale', `${scale}`);
         };

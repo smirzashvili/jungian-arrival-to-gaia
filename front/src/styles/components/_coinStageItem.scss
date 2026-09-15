@@ -74,7 +74,7 @@
         align-items: center;
         padding: calc(6px * var(--app-scale));
         width: calc(183px * var(--app-scale));
-        height: calc(90px * var(--app-scale));
+        height: calc(100px * var(--app-scale));
         border-radius: calc(17px * var(--app-scale));
         transform: translateY(calc(-24px * var(--app-scale)));
         
@@ -84,7 +84,7 @@
             color: #6A4D27;
             margin-top: calc(10px * var(--app-scale));
             font-family: 'Times New Roman', Times, serif;
-            font-size: calc(18px * var(--app-scale));
+            font-size: calc(20px * var(--app-scale));
         }
     }
 
