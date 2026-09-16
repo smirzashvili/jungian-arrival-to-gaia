@@ -33,8 +33,8 @@ function Login() {
 
   return (
     <div className='login'>
+        <img className='backgroundSymbol' src={backgroundSymbolImg}/>
         <div className='box'>
-            <img className='backgroundSymbol' src={backgroundSymbolImg}/>
             
 
             <form>

@@ -69,8 +69,8 @@
         text-align: center;
     }
 
-    @media screen and (max-width: 500px) {
-        padding: 100px 24px 80px 24px;
+    @media screen and (max-width: 1000px) {
+        padding: 90px 24px 80px 24px;
         gap: 8px;
 
         & > .startingText {

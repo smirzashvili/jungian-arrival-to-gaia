@@ -11,8 +11,8 @@
     overflow-y: scroll;
 
     .backgroundSymbol {
-        position: absolute;
-        height: 100vh;
+        position: fixed;
+        height: 100dvh;
         width: auto;
         right: 0;
         top: 0;
@@ -30,7 +30,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: calc(32px * var(--app-scale));
-            
+
             .action-question {
                 display: flex;
                 flex-direction: column;
@@ -63,6 +63,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: calc(64px * var(--app-scale));
 
             h1 {
@@ -126,6 +127,7 @@
                 justify-content: center;
                 gap: calc(120px * var(--app-scale));
                 width: 70%;
+                margin: 0 auto;
 
                 & > .item {
                     display: flex;
@@ -148,6 +150,7 @@
             .generatedCoin {
                 display: none;
                 width: 40%;
+                margin: 0 auto;
 
                 & > img {
                     width: 100%;
@@ -163,14 +166,16 @@
         display: flex;
     }
 
-    @media screen and (max-width: 500px) {
+    @media screen and (max-width: 1000px) {
+        align-items: flex-start;
+
         .backgroundSymbol {
             right: -20%;
         }
         
         & > .box {
             width: 90%;
-            padding: 0;
+            padding: 64px 0;
             gap: 16px;
 
 

@@ -6,7 +6,7 @@ import backgroundSymbolImg from '../assets/backgroundSymbol.png'
 import { useNavigate } from 'react-router-dom';
 import HomeButton from '../components/HomeButton';
 
-function Final({completedGoddesses}) {
+function Final({completedGoddesses, generatedCoinSrc}) {
   const [hasDone, setHasDone] = useState(false);
   const [clientName, setClientName] = useState('');
 
@@ -149,7 +149,7 @@ function Final({completedGoddesses}) {
               </div>
 
               <div className='generatedCoin'>
-                <img src="https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Coins%20for%20stages/1/Keyword%20%231.png" alt="" />
+                <img src={generatedCoinSrc} alt="" />
               </div>
 
               <div className="contract">

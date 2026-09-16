@@ -1,7 +1,7 @@
 .videoPlayer {
     position: relative; 
     width: 100%; 
-    height: 100vh; 
+    height: 100dvh; 
     overflow: hidden;
 
     & > video {
@@ -39,7 +39,7 @@
         }
     }
 
-    @media screen and (max-width: 500px) {
+    @media screen and (max-width: 1000px) {
         .playIcon {
             width: 80px;
         }

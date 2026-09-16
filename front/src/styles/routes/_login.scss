@@ -14,8 +14,8 @@
     }
 
     .backgroundSymbol {
-        position: absolute;
-        height: 100vh;
+        position: fixed;
+        height: 100dvh;
         width: auto;
         right: 0;
         top: 0;
@@ -89,9 +89,9 @@
         }
     }
 
-    @media screen and (max-width: 500px) {
+    @media screen and (max-width: 1000px) {
         .backgroundSymbol {
-            right: -20%;
+            transform: translateX(20%);
         }
 
         & > .box {

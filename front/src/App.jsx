@@ -18,6 +18,7 @@ function App() {
 
   const [activeGoddessIndex, setActiveGoddessIndex] = useState();
   const [completedGoddesses, setCompletedGoddesses] = useState([]);
+  const [generatedCoinSrc, setGeneratedCoinSrc] = useState(null);
 
   const showActiveGoddess = activeGoddessIndex &&
     (location.pathname.includes('coin-stage-info') || location.pathname.includes('coin-stages'));
@@ -39,11 +40,11 @@ function App() {
         />
         <Route
           path="/coin-generation"
-          element={<CoinGeneration />}
+          element={<CoinGeneration setGeneratedCoinSrc={setGeneratedCoinSrc} />}
         />
         <Route
           path="/qa"
-          element={<Final completedGoddesses={completedGoddesses} />}
+          element={<Final completedGoddesses={completedGoddesses} generatedCoinSrc={generatedCoinSrc} />}
         />
       </Routes>
 

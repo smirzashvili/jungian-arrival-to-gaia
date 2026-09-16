@@ -1,6 +1,9 @@
 .final {
     @media print {
-        background-image: none;
+        overflow-y: hidden!important;
+        background-image: none!important;
+        align-items: flex-start!important;
+
         .controlButtons {
             display: none!important;
         }
@@ -18,6 +21,10 @@
         }
         .signature-input-container {
             display: none!important;
+        }
+
+        .printContainer {
+            align-items: flex-start!important;
         }
     }
 }
