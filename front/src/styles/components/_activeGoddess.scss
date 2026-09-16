@@ -38,4 +38,19 @@
         visibility: visible;
         transform: translate(0, calc(10px * var(--app-scale)));
     }
+
+    @media screen and (max-width: 500px) {
+        top: 12px;
+        left: 10px;
+        gap: 8px;
+        width: 50px;
+
+        & > p {
+            width: 600%;
+            font-size: 16px;
+            line-height: 16px;
+            padding: 8px;
+            top: 50px;
+        }
+    }
 }

@@ -65,8 +65,8 @@ function Final({completedGoddesses}) {
 
       <img className='backgroundSymbol' src={backgroundSymbolImg} />
 
-      <section className="box" 
-        style={{width: !hasDone ? '50%' : '70%'}}
+      <section className={`box ${hasDone ? 'hasDone' : ''}`} 
+        // style={{width: !hasDone ? '50%' : '70%'}}
       >
         {
           !hasDone ?

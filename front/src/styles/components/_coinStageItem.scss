@@ -189,5 +189,18 @@
                 margin-top: 0px;
             }
         }
+        & > .stageActions {
+            & > .stageActionButton {
+                font-size: 14px;
+                width: 160px;
+
+                &.shadow {
+                    left: -132px;
+                }
+                &.compensatory {
+                    right: -132px;
+                }
+            }
+        }
     }
 }

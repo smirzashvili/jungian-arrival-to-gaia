@@ -94,6 +94,35 @@
     }
 
     @media screen and (max-width: 500px) {
-        
+        .backgroundSymbol {
+            right: -20%;
+        }
+
+        & > .box {
+            width: 90%;
+            padding: 0;
+            gap: 16px;
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+
+        form {
+            gap: 16px;
+
+            & > div {
+                display: flex;
+
+                & > div {
+                    label {
+                        font-size: 18px;
+                    }
+                    input {
+                        height: 32px;
+                    }
+                }
+            }
+        }
     }
 }

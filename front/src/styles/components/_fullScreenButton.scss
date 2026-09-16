@@ -5,4 +5,10 @@
   width: calc(40px * var(--app-scale));
   height: calc(40px * var(--app-scale));
   cursor: pointer;
+
+  @media screen and (max-width: 500px) {
+    width: 24px;
+    top: 8px;
+    right: 12px;
+  }
 }

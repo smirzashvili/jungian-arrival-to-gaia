@@ -37,4 +37,31 @@
         right: 0;
         display: flex;
     }
+
+    @media screen and (max-width: 500px) {
+        & > .firstGoddessInfo, & > .secondGoddessInfo {
+            flex-direction: column;
+            overflow-y: scroll;
+
+            & > .audioDescription {
+                order: 2;
+                width: 100%;
+            }
+            & > .redLine {
+                order: 1;
+                width: 100%;
+                height: 28px;
+            }
+            & > .videoContainer {
+                order: 0;
+                width: 100%;
+                aspect-ratio: 0.875;
+
+                & > .videoPlayer {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+        }
+    }
 }

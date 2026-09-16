@@ -28,6 +28,7 @@
         font-size: calc(40px * var(--app-scale));
         font-weight: 600;
         margin-top: calc(20px * var(--app-scale));
+        text-align: center;
     }
 
     & > ul {
@@ -66,5 +67,50 @@
 
     p {
         text-align: center;
+    }
+
+    @media screen and (max-width: 500px) {
+        padding: 100px 24px 80px 24px;
+        gap: 8px;
+
+        & > .startingText {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            letter-spacing: 2px;
+            font-size: 20px;
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        & > ul {
+            font-size: 18px;
+
+            & > li {
+                position: relative;
+                padding-left: 20px;
+                margin-bottom: 10px;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    width: 6px;
+                    height: 6px;
+                    background: #000;
+                    border-radius: 50%;
+
+                    left: 0;
+                    top: 23%;
+                    transform: translateY(-50%);
+                }
+            }
+        }
+
+        & > .finalText {
+            font-size: 18px;
+            margin-top: 8px;
+        }
     }
 }

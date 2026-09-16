@@ -277,6 +277,40 @@ button, a {
   cursor: pointer;
   width: 100%;
 }
+@media screen and (max-width: 500px) {
+  .login .backgroundSymbol {
+    right: -20%;
+  }
+  .login > .box {
+    width: 90%;
+  }
+  .login form {
+    padding: 0;
+    gap: 16px;
+  }
+  .login form > .title {
+    font-size: 55px;
+    line-height: 40px;
+    text-align: left;
+    white-space: unset;
+  }
+  .login form > h2 {
+    font-size: 20px;
+  }
+  .login form > div > label {
+    font-size: 18px;
+  }
+  .login form > div > input {
+    height: 32px;
+  }
+  .login form > div.privacy {
+    gap: 4px;
+  }
+  .login form > div.privacy > label {
+    font-size: 16px;
+  }
+}
+
 .coinStageInfo {
   width: 100%;
   height: 100%;
@@ -310,6 +344,30 @@ button, a {
   bottom: 0;
   right: 0;
   display: flex;
+}
+@media screen and (max-width: 500px) {
+  .coinStageInfo > .firstGoddessInfo, .coinStageInfo > .secondGoddessInfo {
+    flex-direction: column;
+    overflow-y: scroll;
+  }
+  .coinStageInfo > .firstGoddessInfo > .audioDescription, .coinStageInfo > .secondGoddessInfo > .audioDescription {
+    order: 2;
+    width: 100%;
+  }
+  .coinStageInfo > .firstGoddessInfo > .redLine, .coinStageInfo > .secondGoddessInfo > .redLine {
+    order: 1;
+    width: 100%;
+    height: 28px;
+  }
+  .coinStageInfo > .firstGoddessInfo > .videoContainer, .coinStageInfo > .secondGoddessInfo > .videoContainer {
+    order: 0;
+    width: 100%;
+    aspect-ratio: 0.875;
+  }
+  .coinStageInfo > .firstGoddessInfo > .videoContainer > .videoPlayer, .coinStageInfo > .secondGoddessInfo > .videoContainer > .videoPlayer {
+    width: 100%;
+    height: 100%;
+  }
 }
 
 .coinGeneration {
@@ -394,6 +452,32 @@ button, a {
   right: 0;
   display: flex;
 }
+@media screen and (max-width: 500px) {
+  .coinGeneration .backgroundSymbol {
+    right: -20%;
+  }
+  .coinGeneration > .box {
+    width: 90%;
+    padding: 0;
+    gap: 16px;
+  }
+  .coinGeneration > .box h1 {
+    font-size: 24px;
+  }
+  .coinGeneration form {
+    gap: 16px;
+  }
+  .coinGeneration form > div {
+    display: flex;
+  }
+  .coinGeneration form > div > div label {
+    font-size: 18px;
+  }
+  .coinGeneration form > div > div input {
+    height: 32px;
+  }
+}
+
 .final {
   width: 100%;
   height: 100%;
@@ -416,6 +500,9 @@ button, a {
 .final > .box {
   width: 50%;
   padding: calc(40px * var(--app-scale));
+}
+.final > .box.hasDone {
+  width: 70%;
 }
 .final > .box .questionsContainer {
   display: flex;
@@ -535,6 +622,67 @@ button, a {
   bottom: 0;
   right: 0;
   display: flex;
+}
+@media screen and (max-width: 500px) {
+  .final .backgroundSymbol {
+    right: -20%;
+  }
+  .final > .box {
+    width: 90%;
+    padding: 0;
+    gap: 16px;
+  }
+  .final > .box.hasDone {
+    width: 90%;
+  }
+  .final > .box .questionsContainer {
+    gap: 16px;
+  }
+  .final > .box .questionsContainer .action-question {
+    gap: 8px;
+  }
+  .final > .box .questionsContainer .action-question > h1 {
+    font-size: 24px;
+  }
+  .final > .box .questionsContainer .action-question > textarea {
+    height: 100px;
+    font-size: 20px;
+    padding: 4px;
+  }
+  .final > .box .printContainer {
+    gap: 16px;
+  }
+  .final > .box .printContainer h1 {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .final > .box .printContainer h2 {
+    font-size: 20px;
+    margin: 16px 0 8px 0;
+    font-weight: bold;
+  }
+  .final > .box .printContainer p, .final > .box .printContainer blockquote {
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+  .final > .box .printContainer .signature {
+    margin-top: 16px;
+  }
+  .final > .box .printContainer .signature-name {
+    font-size: 28px;
+  }
+  .final > .box .printContainer .signature-input-container {
+    gap: 6px;
+    width: 80%;
+  }
+  .final > .box .printContainer .signature-input-container h3 {
+    font-size: 24px;
+  }
+  .final > .box .printContainer .signature-input-container input {
+    height: 30px;
+    font-size: 18px;
+    padding: 6px;
+  }
 }
 
 .title {
@@ -712,6 +860,16 @@ button, a {
     font-size: 2vw;
     margin-top: 0px;
   }
+  .coinStageItem > .stageActions > .stageActionButton {
+    font-size: 14px;
+    width: 160px;
+  }
+  .coinStageItem > .stageActions > .stageActionButton.shadow {
+    left: -132px;
+  }
+  .coinStageItem > .stageActions > .stageActionButton.compensatory {
+    right: -132px;
+  }
 }
 
 .coinSelectionModal {
@@ -866,6 +1024,48 @@ button, a {
     transform: scaleX(1);
   }
 }
+@media screen and (max-width: 500px) {
+  .coinSelectionModal > .container {
+    width: 90%;
+    padding: 24px 18px 60px 18px;
+  }
+  .coinSelectionModal > .container > .closeButton {
+    top: 8px;
+    right: 10px;
+    font-size: 20px;
+  }
+  .coinSelectionModal > .container > h1 {
+    font-size: 26px;
+    margin-bottom: 6px;
+  }
+  .coinSelectionModal > .container > h2 {
+    font-size: 16px;
+    width: 80%;
+    margin: 0 auto 14px auto;
+  }
+  .coinSelectionModal > .container > .coinsContainer {
+    gap: 12px;
+    min-height: unset;
+  }
+  .coinSelectionModal > .container > .coinsContainer > .coinItem {
+    gap: 4px;
+  }
+  .coinSelectionModal > .container > .coinsContainer > .coinItem > .imageBox {
+    height: 24vw;
+    width: 24vw;
+  }
+  .coinSelectionModal > .container > .coinsContainer > .coinItem > h3 {
+    font-size: 16px;
+  }
+  .coinSelectionModal > .container > .coinsContainer > .coinItem.selected {
+    width: 100%;
+  }
+  .coinSelectionModal > .container > .coinsContainer > .coinItem.selected > .imageBox {
+    height: 50vw;
+    width: 50vw;
+    margin: 12px 0;
+  }
+}
 
 .nextButton {
   position: absolute;
@@ -897,6 +1097,21 @@ button, a {
   width: auto;
   padding: 0 calc(12px * var(--app-scale));
 }
+@media screen and (max-width: 500px) {
+  .nextButton {
+    width: 50px;
+    height: 50px;
+    font-size: 16px;
+    gap: 6px;
+  }
+  .nextButton img {
+    width: 24px;
+  }
+  .nextButton p {
+    width: 120px;
+    line-height: 16px;
+  }
+}
 
 .homeButton {
   width: calc(80px * var(--app-scale));
@@ -923,6 +1138,16 @@ button, a {
 .homeButton.hasText {
   width: auto;
   padding: 0 calc(12px * var(--app-scale));
+}
+@media screen and (max-width: 500px) {
+  .homeButton {
+    width: 50px;
+    height: 50px;
+  }
+  .homeButton img {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .videoPlayer {
@@ -961,6 +1186,11 @@ button, a {
   opacity: 1;
   pointer-events: auto;
 }
+@media screen and (max-width: 500px) {
+  .videoPlayer .playIcon {
+    width: 80px;
+  }
+}
 
 .audioDescription {
   width: 50%;
@@ -989,6 +1219,7 @@ button, a {
   font-size: calc(40px * var(--app-scale));
   font-weight: 600;
   margin-top: calc(20px * var(--app-scale));
+  text-align: center;
 }
 .audioDescription > ul {
   font-size: calc(32px * var(--app-scale));
@@ -1021,6 +1252,45 @@ button, a {
 .audioDescription p {
   text-align: center;
 }
+@media screen and (max-width: 500px) {
+  .audioDescription {
+    padding: 100px 24px 80px 24px;
+    gap: 8px;
+  }
+  .audioDescription > .startingText {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .audioDescription h1 {
+    letter-spacing: 2px;
+    font-size: 20px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+  .audioDescription > ul {
+    font-size: 18px;
+  }
+  .audioDescription > ul > li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+  }
+  .audioDescription > ul > li::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #000;
+    border-radius: 50%;
+    left: 0;
+    top: 23%;
+    transform: translateY(-50%);
+  }
+  .audioDescription > .finalText {
+    font-size: 18px;
+    margin-top: 8px;
+  }
+}
 
 .backButton {
   width: calc(80px * var(--app-scale));
@@ -1043,6 +1313,15 @@ button, a {
   width: calc(32px * var(--app-scale));
   height: calc(32px * var(--app-scale));
   transform: rotate(180deg);
+}
+@media screen and (max-width: 500px) {
+  .backButton {
+    width: 50px;
+    height: 50px;
+  }
+  .backButton img {
+    width: 24px;
+  }
 }
 
 .activeGoddess {
@@ -1082,6 +1361,21 @@ button, a {
   visibility: visible;
   transform: translate(0, calc(10px * var(--app-scale)));
 }
+@media screen and (max-width: 500px) {
+  .activeGoddess {
+    top: 12px;
+    left: 10px;
+    gap: 8px;
+    width: 50px;
+  }
+  .activeGoddess > p {
+    width: 600%;
+    font-size: 16px;
+    line-height: 16px;
+    padding: 8px;
+    top: 50px;
+  }
+}
 
 .soundIcon {
   position: absolute;
@@ -1090,6 +1384,13 @@ button, a {
   width: calc(40px * var(--app-scale));
   cursor: pointer;
   transition: opacity 0.2s ease;
+}
+@media screen and (max-width: 500px) {
+  .soundIcon {
+    width: 28px;
+    bottom: 8px;
+    left: 12px;
+  }
 }
 
 .doneButton {
@@ -1116,6 +1417,15 @@ button, a {
 .doneButton.hasText {
   width: auto;
   padding: 0 calc(12px * var(--app-scale));
+}
+@media screen and (max-width: 500px) {
+  .doneButton {
+    width: 50px;
+    height: 50px;
+  }
+  .doneButton img {
+    width: 24px;
+  }
 }
 
 @media print {
@@ -1149,4 +1459,11 @@ button, a {
   width: calc(40px * var(--app-scale));
   height: calc(40px * var(--app-scale));
   cursor: pointer;
+}
+@media screen and (max-width: 500px) {
+  .fullscreenButton {
+    width: 24px;
+    top: 8px;
+    right: 12px;
+  }
 }/*# sourceMappingURL=style.css.map */

@@ -30,4 +30,20 @@
         width: auto;
         padding: 0 calc(12px * var(--app-scale));
     }
+
+    @media screen and (max-width: 500px) {
+        width: 50px;
+        height: 50px;
+        font-size: 16px;
+        gap: 6px;
+
+        img {
+            width: 24px;
+        }
+
+        p {
+            width: 120px;
+            line-height: 16px;
+        }
+    }
 }
