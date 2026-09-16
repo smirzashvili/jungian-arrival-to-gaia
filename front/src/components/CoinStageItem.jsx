@@ -2,7 +2,7 @@ import React from 'react'
 import stageFrame from '../assets/stageFrame.png'
 import { useNavigate } from 'react-router-dom'
 
-function CoinStageItem({i, index, text, image, onSelect, actionStageIndex, onNextStage, hoverTextTitle, hoverTextDescription}) {
+function CoinStageItem({i, index, text, image, onSelect, actionStageIndex, onNextStage, hoverTextTitle, hoverTextDescription, hasNotCompensatoryGoddess}) {
 
   const navigate = useNavigate();
 
@@ -33,12 +33,14 @@ function CoinStageItem({i, index, text, image, onSelect, actionStageIndex, onNex
             Meet the Shadow Goddess
           </button>
 
-          <button
-            className="stageActionButton compensatory"
-            onClick={() => onNextStage(3)}
-          >
-            Meet the Compensatory Goddess
-          </button>
+          {!hasNotCompensatoryGoddess &&
+            <button
+              className="stageActionButton compensatory"
+              onClick={() => onNextStage(3)}
+            >
+              Meet the Compensatory Goddess
+            </button>
+          }
         </div>
       )}
     </div>

@@ -263,7 +263,8 @@ const coinSelectionData = [
                 id: 30,
                 keyword: "Staying whole",
                 meaning: "I'm learning how to remain connected to my inner balance and wholeness, even when the outside world feels like it's pulling me apart.",
-                coinFront: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Coins%20for%20stages/10/Sentence%20%233.png"
+                coinFront: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Coins%20for%20stages/10/Keyword%20%233.png",
+                coinBack: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Coins%20for%20stages/10/Sentence%20%233.png"
             }
         ]
     }

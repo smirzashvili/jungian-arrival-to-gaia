@@ -22,6 +22,8 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
     const [step, setStep] = useState(stepIndex);
     const [audioStep, setAudioStep] = useState(1);
 
+    const hasNotCompensatoryGoddess = location.pathname.includes('/10');
+
     useEffect(() => {
         setGoddessData(goddessesData[Number(index) - 1]);
         setActiveGoddessIndex([Number(index), step === 1 ? 1 : 2])
@@ -60,6 +62,10 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
 
         const shouldChangeStep = (step === 1 || step === 3) || ((step === 2 || step === 4) && (audioStep !== 1 && audioStep !== 2));
         if(shouldChangeStep) {
+            if(hasNotCompensatoryGoddess && step === 2 && audioStep === 3) {
+                navigate('../coin-generation')
+                return;
+            }
             setStep(step + 1);
             setAudioStep(1);
         } else {
@@ -82,6 +88,10 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
 
     const handleNextAudioStep = (finishedAudioStep) => {
         if(finishedAudioStep) {
+            if(hasNotCompensatoryGoddess && finishedAudioStep === 3) {
+                setNextButtonContent('');
+                return;
+            }
             setNextButtonContent(nextButtonContentsData[step][finishedAudioStep - 1]);
         } else {
             setNextButtonContent(nextButtonContentsData[step]);

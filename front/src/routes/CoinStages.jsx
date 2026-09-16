@@ -57,8 +57,9 @@ function CoinStages() {
         <h2>HEROINE'S QUEST:</h2>
         <Title />
 
-        {coinStagesData.map((item, i) => (
-          <CoinStageItem
+        {coinStagesData.map((item, i) => {
+          const hasNotCompensatoryGoddess = i === coinStagesData.length - 1;
+          return (<CoinStageItem
             key={i}
             i={i}
             index={item.id}
@@ -69,8 +70,9 @@ function CoinStages() {
             onSelect={() => handleSelect(i)}
             actionStageIndex={actionStageIndex}
             onNextStage={handleNextStage} 
+            hasNotCompensatoryGoddess={hasNotCompensatoryGoddess}
           />
-        ))}
+        )})}
       </div>
       {selectedStageIndex !== null && <CoinSelectionModal 
         keywordsData={coinSelectionData[selectedStageIndex]} 
