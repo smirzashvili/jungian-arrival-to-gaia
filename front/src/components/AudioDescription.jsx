@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import StageInfoTextSeparator from '../assets/stageInfoTextSeparator.png';
 import { useAudio } from '../context/AudioContext';
 
-export default function AudioDescription({audioBg, audio1, subtitles, audio2, audio3, onNextAudioStep, audioStep, setAudioStep}) {
+export default function AudioDescription({audioBg, audio1, subtitles, audio2, audio3, onNextAudioStep, audioStep, onLoadedMetadata}) {
     const [currentTime, setCurrentTime] = useState(0);
 
     const audioRef = useRef(null);
@@ -23,6 +23,7 @@ export default function AudioDescription({audioBg, audio1, subtitles, audio2, au
             const audio = audioRef.current;
             if (!audio) return;
 
+            console.log(audio, audio.duration)
             audio.currentTime = audio.duration;
             handleTimeUpdate();
 
@@ -101,6 +102,7 @@ export default function AudioDescription({audioBg, audio1, subtitles, audio2, au
             onLoadedData={() => console.log('Audio loaded')}
             onCanPlay={() => console.log('Audio can play')}
             onError={(e) => console.error('Audio error:', e)}
+            onLoadedMetadata={onLoadedMetadata}
         />
         {/* Starting Paragraph */}
         <p className='startingText'>

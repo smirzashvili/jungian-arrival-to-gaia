@@ -11,6 +11,7 @@ import HomeButton from '../components/HomeButton.jsx';
 function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
     const [goddessData, setGoddessData] = useState(null);
     const [nextButtonContent, setNextButtonContent] = useState(null);
+    const [isNextButtonEnabled, setIsNextButtonEnabled] = useState(false);
 
     const { index } = useParams();
 
@@ -45,6 +46,8 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
     }, [step])
 
     const handleNextClick = () => {
+        setIsNextButtonEnabled(false);
+
         if ((step === 2 || step === 4) && audioStep === 3) {
             setCompletedGoddesses(prev => [
                 ...prev,
@@ -87,6 +90,7 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
     }
 
     const handleNextAudioStep = (finishedAudioStep) => {
+        setIsNextButtonEnabled(false);
         if(finishedAudioStep) {
             if(hasNotCompensatoryGoddess && finishedAudioStep === 3) {
                 setNextButtonContent('');
@@ -102,12 +106,12 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
     <div className='coinStageInfo'>
         {
         step === 1 ? <div className='firstGoddessVideo'>
-           <VideoPlayer src={goddessData?.first.video1} onEnd={handleStepEnd} />
+           <VideoPlayer src={goddessData?.first.video1} onEnd={handleStepEnd} onLoadedMetadata={() => setIsNextButtonEnabled(true)} />
         </div>
         : step === 2 ? <div className='firstGoddessInfo'>
             <div className='redLine'></div>
             <div className='videoContainer'>
-                <VideoPlayer src={goddessData?.first.video2} isAlwaysMuted={true} showPause={false} showReplay={false} />
+                <VideoPlayer src={goddessData?.first.video2} isAlwaysMuted={true} showPause={false} showReplay={false} onLoadedMetadata={() => {}} />
             </div>
             <AudioDescription 
                 audioBg={goddessData?.first.audioBg}
@@ -119,15 +123,16 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
                 onNextAudioStep={handleNextAudioStep}
                 audioStep={audioStep}
                 setAudioStep={setAudioStep}
+                onLoadedMetadata={() => setIsNextButtonEnabled(true)}
             />
         </div>
         : step === 3 ? <div className='secondGoddessVideo'>
-           <VideoPlayer src={goddessData?.second.video1} onEnd={handleStepEnd} />
+           <VideoPlayer src={goddessData?.second.video1} onEnd={handleStepEnd} onLoadedMetadata={() => setIsNextButtonEnabled(true)} />
         </div>
         : <div className='secondGoddessInfo'>
             <div className='redLine'></div>
             <div className='videoContainer'>
-                <VideoPlayer src={goddessData?.second.video2} isAlwaysMuted={true} showPause={false} showReplay={false} />
+                <VideoPlayer src={goddessData?.second.video2} isAlwaysMuted={true} showPause={false} showReplay={false} onLoadedMetadata={() => {}} />
             </div>
             <AudioDescription 
                 audioBg={goddessData?.second.audioBg}
@@ -139,6 +144,7 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
                 onNextAudioStep={handleNextAudioStep}
                 audioStep={audioStep}
                 setAudioStep={setAudioStep}
+                onLoadedMetadata={() => setIsNextButtonEnabled(true)}
             />
         </div>
         }
@@ -146,7 +152,7 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
         <div className='controlButtons'>
             <HomeButton />
             <BackButton onClick={handleBackClick} isEnabled={true} style={{position: 'static'}}/>
-            <NextButton onClick={handleNextClick} isEnabled={true} textContent={nextButtonContent} style={{position: 'static'}} />
+            <NextButton onClick={handleNextClick} isEnabled={isNextButtonEnabled} textContent={nextButtonContent} style={{position: 'static'}} />
         </div>
     </div>
   )

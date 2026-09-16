@@ -13,6 +13,7 @@ export default function VideoPlayer({
     isAlwaysMuted = false,
     showPause = true,
     showReplay = true,
+    onLoadedMetadata
 }) {
     const [isPlaying, setIsPlaying] = useState(false);
     const [isFinished, setIsFinished] = useState(false);
@@ -143,6 +144,7 @@ export default function VideoPlayer({
                 muted={isAlwaysMuted ? true : isMuted}
                 onLoadedData={handleLoadedData}
                 onEnded={handleEnded}
+                onLoadedMetadata={onLoadedMetadata}
             >
                 <source src={src} type="video/mp4" />
             </video>
