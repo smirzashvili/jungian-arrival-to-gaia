@@ -19,6 +19,7 @@
     }
 
     & > .box {
+        z-index: 1;
         width: 50%;
         padding: calc(40px * var(--app-scale));
 
@@ -164,6 +165,7 @@
         bottom: 0;
         right: 0;
         display: flex;
+        z-index: 2;
     }
 
     @media screen and (max-width: 1000px) {

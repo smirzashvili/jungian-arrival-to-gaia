@@ -98,14 +98,13 @@ function CoinGeneration({setGeneratedCoinSrc}) {
     return (
         <div className="coinGeneration">
 
+            <img
+                className="backgroundSymbol"
+                src={backgroundSymbolImg}
+                alt=""
+            />
+
             <div className="box">
-
-                <img
-                    className="backgroundSymbol"
-                    src={backgroundSymbolImg}
-                    alt=""
-                />
-
                 <h1>
                     In two words — in the spirit of the coin phrases
                     you saw earlier, what's the insight you're leaving

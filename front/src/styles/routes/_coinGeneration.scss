@@ -10,6 +10,7 @@
     align-items: center;
 
     & > .box {
+        z-index: 1;
         width: 36%;
         padding: calc(40px * var(--app-scale));
         display: flex;
@@ -99,6 +100,7 @@
         bottom: 0;
         right: 0;
         display: flex;
+        z-index: 2;
     }
 
     @media screen and (max-width: 1000px) {
