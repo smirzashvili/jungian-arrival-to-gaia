@@ -9,7 +9,7 @@
     transition: 200ms;
 
     &:hover {
-        transform: translate(-50%,-50%) scale(1.5);
+        transform: translate(-50%,-50%) scale(1.7);
         z-index: 3;
     }
 
@@ -197,7 +197,7 @@
             border-radius: 6px;
 
             & > p {
-                font-size: 2.2dvw;
+                font-size: 2dvw;
                 margin-top: 0px;
             }
         }

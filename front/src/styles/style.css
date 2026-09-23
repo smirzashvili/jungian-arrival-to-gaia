@@ -90,6 +90,7 @@ svg {
        user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -114,16 +115,6 @@ textarea {
 
 ul {
   list-style: none;
-}
-
-::-moz-selection {
-  background-color: var(--secondary-green);
-  color: var(--white);
-}
-
-::selection {
-  background-color: var(--secondary-green);
-  color: var(--white);
 }
 
 button, a {
@@ -230,10 +221,10 @@ button, a {
 .login form > .title {
   text-align: center;
   white-space: nowrap;
-  font-size: calc(110px * var(--app-scale));
+  font-size: calc(120px * var(--app-scale));
 }
 .login form > h2 {
-  font-size: calc(32px * var(--app-scale));
+  font-size: calc(36px * var(--app-scale));
   color: rgba(0, 0, 0, 0.8);
   font-weight: lighter;
 }
@@ -242,7 +233,7 @@ button, a {
   flex-direction: column;
 }
 .login form > div > label {
-  font-size: calc(24px * var(--app-scale));
+  font-size: calc(26px * var(--app-scale));
   color: rgba(0, 0, 0, 0.8);
 }
 .login form > div > input {
@@ -251,8 +242,8 @@ button, a {
   color: rgba(0, 0, 0, 0.8);
   border-radius: calc(4px * var(--app-scale));
   width: 100%;
-  height: calc(46px * var(--app-scale));
-  font-size: calc(18px * var(--app-scale));
+  height: calc(56px * var(--app-scale));
+  font-size: calc(21px * var(--app-scale));
   padding: calc(8px * var(--app-scale));
 }
 .login form > div.privacy {
@@ -260,7 +251,7 @@ button, a {
   gap: calc(8px * var(--app-scale));
 }
 .login form > div.privacy > label {
-  font-size: calc(20px * var(--app-scale));
+  font-size: calc(23px * var(--app-scale));
   color: rgba(0, 0, 0, 0.8);
 }
 .login form > div.privacy > input {
@@ -304,6 +295,7 @@ button, a {
   }
   .login form > div > input {
     height: 32px;
+    font-size: 16px;
   }
   .login form > div.privacy {
     gap: 4px;
@@ -732,7 +724,7 @@ button, a {
   transition: 200ms;
 }
 .coinStageItem:hover {
-  transform: translate(-50%, -50%) scale(1.5);
+  transform: translate(-50%, -50%) scale(1.7);
   z-index: 3;
 }
 .coinStageItem.noHover:hover {
@@ -894,7 +886,7 @@ button, a {
     border-radius: 6px;
   }
   .coinStageItem > .textContainer > p {
-    font-size: 2.2dvw;
+    font-size: 2dvw;
     margin-top: 0px;
   }
   .coinStageItem > .stageActions > .stageActionButton {
@@ -1163,8 +1155,8 @@ button, a {
   z-index: 1;
 }
 .coinSelectionModal > .container > .coinsContainer > .coinItem.selected > .imageBox {
-  width: calc(320px * var(--app-scale));
-  height: calc(320px * var(--app-scale));
+  width: calc(420px * var(--app-scale));
+  height: calc(420px * var(--app-scale));
   margin: calc(16px * var(--app-scale)) 0;
 }
 .coinSelectionModal > .container > .coinsContainer > .coinItem.selected > h3 {
@@ -1284,7 +1276,7 @@ button, a {
   .nextButton {
     width: 50px;
     height: 50px;
-    font-size: 16px;
+    font-size: 14px;
     gap: 6px;
   }
   .nextButton img {
@@ -1562,17 +1554,17 @@ button, a {
 
 .soundIcon {
   position: absolute;
-  bottom: calc(30px * var(--app-scale));
-  left: calc(30px * var(--app-scale));
+  top: calc(96px * var(--app-scale));
+  right: calc(30px * var(--app-scale));
   width: calc(40px * var(--app-scale));
   cursor: pointer;
   transition: opacity 0.2s ease;
 }
 @media screen and (max-width: 1000px) {
   .soundIcon {
-    width: 28px;
-    bottom: 8px;
-    left: 12px;
+    width: 24px;
+    top: 56px;
+    right: 12px;
   }
 }
 
@@ -1634,9 +1626,6 @@ button, a {
   }
   .final .signature-input-container {
     display: none !important;
-  }
-  .final .printContainer {
-    align-items: flex-start !important;
   }
 }
 

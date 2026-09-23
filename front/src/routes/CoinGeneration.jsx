@@ -126,6 +126,7 @@ function CoinGeneration({setGeneratedCoinSrc}) {
                                 name="x1"
                                 value={state.x1}
                                 onChange={handleChange}
+                                autoComplete="off"
                             />
                         </div>
 
@@ -140,6 +141,7 @@ function CoinGeneration({setGeneratedCoinSrc}) {
                                 name="x2"
                                 value={state.x2}
                                 onChange={handleChange}
+                                autoComplete="off"
                             />
                         </div>
 

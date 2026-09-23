@@ -49,6 +49,7 @@ svg {
     user-select: none;
     -webkit-user-select: none;
     -webkit-user-drag: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -78,8 +79,8 @@ ul {
 }
 
 ::selection {
-    background-color: var(--secondary-green);
-    color: var(--white);
+    // background-color: var(--secondary-green);
+    // color: var(--white);
 }
 
 button, a {

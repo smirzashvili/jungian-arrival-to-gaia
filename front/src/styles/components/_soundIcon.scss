@@ -1,14 +1,14 @@
 .soundIcon {
     position: absolute;
-    bottom: calc(30px * var(--app-scale));
-    left: calc(30px * var(--app-scale));
+    top: calc(96px * var(--app-scale));
+    right: calc(30px * var(--app-scale));
     width: calc(40px * var(--app-scale));
     cursor: pointer;
     transition: opacity 0.2s ease;
 
     @media screen and (max-width: 1000px) {
-        width: 28px;
-        bottom: 8px;
-        left: 12px;
+        width: 24px;
+        top: 56px;
+        right: 12px;
     }
 }

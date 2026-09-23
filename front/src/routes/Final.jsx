@@ -5,6 +5,7 @@ import DoneButton from '../components/DoneButton';
 import backgroundSymbolImg from '../assets/backgroundSymbol.png'
 import { useNavigate } from 'react-router-dom';
 import HomeButton from '../components/HomeButton';
+import sampleImg from '../assets/coinStages/3.1.png'
 
 function Final({completedGoddesses, generatedCoinSrc}) {
   const [hasDone, setHasDone] = useState(false);
@@ -54,7 +55,7 @@ function Final({completedGoddesses, generatedCoinSrc}) {
   }
 
   const handleDownloadPDF = async () => {
-    document.documentElement.style.setProperty('--app-scale', .8);
+    document.documentElement.style.setProperty('--app-scale', .45);
 
     window.print();
     window.dispatchEvent(new Event('resize'));
@@ -269,6 +270,7 @@ function Final({completedGoddesses, generatedCoinSrc}) {
                       value={clientName} 
                       onChange={(e) => setClientName(e.target.value)} 
                       placeholder="Enter Here..." 
+                      autoComplete="off"
                     /> 
                   </div>
                 </div>

@@ -42,11 +42,11 @@ function Login() {
                 <h2>Please enter the credentials below:</h2>
                 <div>
                     <label htmlFor="first-name">First Name:</label>
-                    <input type="text" name='firstName' id='first-name' value={state.firstName} onChange={handleChange} />
+                    <input type="text" name='firstName' id='first-name' value={state.firstName} onChange={handleChange} autoComplete="off" />
                 </div>
                 <div>
                     <label htmlFor="last-name">Last Name:</label>
-                    <input type="text" name='lastName' id='last-name' value={state.lastName} onChange={handleChange} />
+                    <input type="text" name='lastName' id='last-name' value={state.lastName} onChange={handleChange} autoComplete="off" />
                 </div>
                 <div className='privacy'>
                     <input type="radio" name='terms' id='terms' checked={state.terms || false} onChange={handleChange} />

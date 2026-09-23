@@ -30,7 +30,7 @@ function CoinStageItem({i, index, text, image, onSelect, actionStageIndex, onNex
             className="stageActionButton shadow"
             onClick={() => onNextStage(1)}
           >
-            Meet the Shadow Goddess
+            Meet the Mirroring Goddess
           </button>
 
           {!hasNotCompensatoryGoddess &&
@@ -38,7 +38,7 @@ function CoinStageItem({i, index, text, image, onSelect, actionStageIndex, onNex
               className="stageActionButton compensatory"
               onClick={() => onNextStage(3)}
             >
-              Meet the Compensatory Goddess
+              Meet the Guiding Goddess
             </button>
           }
         </div>

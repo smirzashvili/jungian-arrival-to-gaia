@@ -32,11 +32,11 @@
         & > .title {
             text-align: center;
             white-space: nowrap;
-            font-size: calc(110px * var(--app-scale));
+            font-size: calc(120px * var(--app-scale));
         }
 
         & > h2 {
-            font-size: calc(32px * var(--app-scale));
+            font-size: calc(36px * var(--app-scale));
             color: rgba(0, 0, 0, .8);
             font-weight: lighter;
         }
@@ -45,7 +45,7 @@
             display: flex;
             flex-direction: column;
             & > label {
-                font-size: calc(24px * var(--app-scale));
+                font-size: calc(26px * var(--app-scale));
                 color: rgba(0, 0, 0, .8);
             }
             & > input {
@@ -54,8 +54,8 @@
                 color: rgba(0, 0, 0, .8);
                 border-radius: calc(4px * var(--app-scale));
                 width: 100%;
-                height: calc(46px * var(--app-scale));
-                font-size: calc(18px * var(--app-scale));
+                height: calc(56px * var(--app-scale));
+                font-size: calc(21px * var(--app-scale));
                 padding: calc(8px * var(--app-scale));
             }
 
@@ -65,7 +65,7 @@
                 gap: calc(8px * var(--app-scale));
 
                 & > label {
-                    font-size: calc(20px * var(--app-scale));
+                    font-size: calc(23px * var(--app-scale));
                     color: rgba(0, 0, 0, .8);
                 }
 
@@ -120,6 +120,7 @@
                 }
                 & > input {
                     height: 32px;
+                    font-size: 16px;
                 }
                 &.privacy {
                     gap: 4px;
