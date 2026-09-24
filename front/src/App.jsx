@@ -9,6 +9,8 @@ import SoundIcon from './components/SoundIcon';
 import CoinGeneration from './routes/CoinGeneration';
 import Final from './routes/Final';
 import FullScreenButton from './components/FullScreenButton';
+import DashboardIcon from './components/DashboardIcon';
+import Dashboard from './routes/Dashboard';
 
 function App() {
 
@@ -22,6 +24,8 @@ function App() {
 
   const showActiveGoddess = activeGoddessIndex &&
     (location.pathname.includes('coin-stage-info') || location.pathname.includes('coin-stages'));
+
+  const showControlButtons = (!location.pathname.includes('dashboard'));
 
   return (
     <div className='app'>
@@ -46,11 +50,20 @@ function App() {
           path="/qa"
           element={<Final completedGoddesses={completedGoddesses} generatedCoinSrc={generatedCoinSrc} />}
         />
+        <Route
+          path="/dashboard"
+          element={<Dashboard />}
+        />
       </Routes>
 
       {showActiveGoddess && <ActiveGoddess activeGoddessIndex={activeGoddessIndex} />}
-      <SoundIcon />
-      <FullScreenButton />
+      {showControlButtons && 
+        <>
+          <FullScreenButton />
+          <SoundIcon />
+          <DashboardIcon />
+        </>
+      }
     </div>
   )
 }

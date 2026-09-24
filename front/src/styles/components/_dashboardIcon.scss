@@ -1,0 +1,14 @@
+.dashboardIcon {
+    position: absolute;
+    top: calc(156px * var(--app-scale));
+    right: calc(30px * var(--app-scale));
+    width: calc(40px * var(--app-scale));
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    @media screen and (max-width: 1000px) {
+        width: 24px;
+        top: 94px;
+        right: 12px;
+    }
+}

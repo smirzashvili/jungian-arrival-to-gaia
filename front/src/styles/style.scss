@@ -9,6 +9,7 @@
 @use './routes/coinStageInfo';
 @use './routes/coinGeneration';
 @use './routes/final';
+@use './routes/dashboard';
 
 @use './components/title';
 @use './components/coinStageItem';
@@ -23,3 +24,4 @@
 @use './components/doneButton';
 @use './components/printFinal';
 @use './components/fullScreenButton';
+@use './components/dashboardIcon';
