@@ -1,13 +1,27 @@
-import React from 'react'
+import React, {useState} from 'react'
 import stageFrame from '../assets/stageFrame.png'
 import { useNavigate } from 'react-router-dom'
 
 function CoinStageItem({i, index, text, image, onSelect, actionStageIndex, onNextStage, hoverTextTitle, hoverTextDescription, hasNotCompensatoryGoddess}) {
+  const [showHoverText, setShowHoverText] = useState(false);
+
+  const handleImageClick = () => {
+    const isMobile = window.matchMedia('(hover: none)').matches;
+
+    if (isMobile && !showHoverText) {
+      // First tap: only show the description
+      setShowHoverText(true);
+      return;
+    }
+
+    // Desktop click OR second mobile tap
+    onSelect();
+  };
 
   return (
     <div className={`coinStageItem ${actionStageIndex === i ? 'noHover' : ''}`}>
       <h3>{index}</h3>
-      <div className='imageContainer' onClick={onSelect}>
+      <div className='imageContainer' onClick={handleImageClick}>
           <img src={stageFrame}/>
           <img src={image}/>
 

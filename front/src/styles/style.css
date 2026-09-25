@@ -54,6 +54,7 @@ html {
   font-size: calc(16px * var(--app-scale));
   scrollbar-width: none;
   -webkit-scrollbar-width: none;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
 
 body {
@@ -165,7 +166,7 @@ button, a {
   font-family: Inter;
   text-align: center;
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .coinStages > .backgroundSymbol {
     right: -20%;
   }
@@ -270,7 +271,7 @@ button, a {
   cursor: pointer;
   width: 100%;
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .login .backgroundSymbol {
     transform: translateX(20%);
   }
@@ -340,7 +341,7 @@ button, a {
   display: flex;
   z-index: 2;
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .coinStageInfo > .firstGoddessInfo, .coinStageInfo > .secondGoddessInfo {
     flex-direction: column;
     overflow-y: scroll;
@@ -459,7 +460,7 @@ button, a {
   display: flex;
   z-index: 2;
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .coinGeneration .backgroundSymbol {
     right: -20%;
   }
@@ -639,7 +640,7 @@ button, a {
   display: flex;
   z-index: 2;
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .final {
     align-items: flex-start;
   }
@@ -841,7 +842,7 @@ button, a {
   right: 0;
   top: 0;
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .error .backgroundSymbol {
     transform: translateX(20%);
   }
@@ -1012,7 +1013,7 @@ button, a {
   bottom: 100%;
   transform: translate(-50%, 0);
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .coinStageItem > h3 {
     font-size: 12px;
     margin-bottom: -5px;
@@ -1025,6 +1026,14 @@ button, a {
     width: 140px;
     font-size: 10px;
     padding: 8px;
+  }
+  .coinStageItem > .imageContainer:hover .hoverText {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .coinStageItem > .imageContainer.showHoverText .hoverText {
+    opacity: 1;
+    visibility: visible;
   }
   .coinStageItem > .textContainer {
     width: 22dvw;
@@ -1346,7 +1355,7 @@ button, a {
     transform: scaleX(1);
   }
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .coinSelectionModal > .container {
     width: 90%;
     padding: 24px 18px 60px 18px;
@@ -1419,7 +1428,7 @@ button, a {
   width: auto;
   padding: 0 calc(12px * var(--app-scale));
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .nextButton {
     width: 50px;
     height: 50px;
@@ -1461,7 +1470,7 @@ button, a {
   width: auto;
   padding: 0 calc(12px * var(--app-scale));
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .homeButton {
     width: 50px;
     height: 50px;
@@ -1508,7 +1517,7 @@ button, a {
   opacity: 1;
   pointer-events: auto;
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .videoPlayer .playIcon {
     width: 80px;
   }
@@ -1574,7 +1583,7 @@ button, a {
 .audioDescription p {
   text-align: center;
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .audioDescription {
     padding: 90px 24px 80px 24px;
     gap: 8px;
@@ -1636,7 +1645,7 @@ button, a {
   height: calc(32px * var(--app-scale));
   transform: rotate(180deg);
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .backButton {
     width: 50px;
     height: 50px;
@@ -1683,7 +1692,7 @@ button, a {
   visibility: visible;
   transform: translate(0, calc(10px * var(--app-scale)));
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .activeGoddess {
     top: 12px;
     left: 10px;
@@ -1707,7 +1716,7 @@ button, a {
   cursor: pointer;
   transition: opacity 0.2s ease;
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .soundIcon {
     width: 24px;
     top: 56px;
@@ -1740,7 +1749,7 @@ button, a {
   width: auto;
   padding: 0 calc(12px * var(--app-scale));
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .doneButton {
     width: 50px;
     height: 50px;
@@ -1784,7 +1793,7 @@ button, a {
   height: calc(40px * var(--app-scale));
   cursor: pointer;
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .fullscreenButton {
     width: 24px;
     top: 8px;
@@ -1800,7 +1809,7 @@ button, a {
   cursor: pointer;
   transition: opacity 0.2s ease;
 }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 1000px) and (orientation: portrait) {
   .dashboardIcon {
     width: 24px;
     top: 94px;

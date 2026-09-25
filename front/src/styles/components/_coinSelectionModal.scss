@@ -185,7 +185,7 @@
         }
     }
 
-    @media screen and (max-width: 1000px) {
+    @media screen and (max-width: 1000px) and (orientation: portrait) {
         & > .container {
             width: 90%;
             padding: 24px 18px 60px 18px;

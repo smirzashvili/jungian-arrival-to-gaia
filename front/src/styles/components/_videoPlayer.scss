@@ -39,7 +39,7 @@
         }
     }
 
-    @media screen and (max-width: 1000px) {
+    @media screen and (max-width: 1000px) and (orientation: portrait) {
         .playIcon {
             width: 80px;
         }

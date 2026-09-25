@@ -156,16 +156,15 @@ function Final({completedGoddesses, generatedCoinSrc}) {
               <div className="contract">
 
                 <h1>
-                  The Sacred Commitment Contract
+                  The Commitment Contract
                 </h1>
 
                 {action.trim() !== '' && 
                 <>
-                  <h2>✦ THE VOW ✦</h2>
+                  <h2>✦ THE PROMISE ✦</h2>
 
                   <p>
-                    I, <strong>{clientName}</strong>, standing at the threshold of
-                    what I now know to be true, do solemnly commit —
+                    I, <strong>{clientName}</strong> make this firm promise -
                   </p>
 
                   <blockquote>
@@ -173,18 +172,18 @@ function Final({completedGoddesses, generatedCoinSrc}) {
                   </blockquote>
 
                   <p>
-                    This is not a wish. This is a decision already made.
+                    This is not a hope. This is a decision I have already made.
                   </p>
                 </>
                 }
 
                 {supportResources.trim() !== '' && 
                   <>
-                    <h2>✦ THE ALLIES ✦</h2>
+                    <h2>✦ THE HELPERS ✦</h2>
 
                     <p>
-                      No commitment is carried alone. These are the forces I call
-                      upon to walk beside me:
+                      No promise is kept alone. These are the people and things I
+                      will lean on:
                     </p>
 
                     <p className="contract-value">
@@ -195,32 +194,30 @@ function Final({completedGoddesses, generatedCoinSrc}) {
 
                 {obstacle.trim() !== '' && 
                   <>
-                    <h2>✦ THE THRESHOLD GUARDIAN ✦</h2>
+                    <h2>✦ THE BLOCKER ✦</h2>
 
                     <p>
-                      Every worthy path is tested. I name my guardian honestly,
-                      and I name how I will meet it:
+                      I will be honest about what might stop me, and how I will
+                      handle it:
                     </p>
 
                     <p>
-                      When <strong>{obstacle}</strong> rises to block my way,
-                      I will not retreat.
+                      When <strong>{obstacle}</strong> gets in my way, I will not
+                      give up.
                     </p>
 
                     <p>
-                      I will respond by{' '}
-                      <strong>{obstacle}</strong>.
+                      Instead, I will <strong>{obstacle}</strong>.
                     </p>
                   </>
                 }
 
                 {accountabilityMethod.trim() !== '' && 
                   <>
-                    <h2>✦ THE KEEPER OF THE FLAME ✦</h2>
+                    <h2>✦ KEEPING THE FIRE GOING ✦</h2>
 
                     <p>
-                      A commitment left unwitnessed can quietly fade.
-                      This is how I will keep the fire lit:
+                      This is how I will keep myself on track:
                     </p>
 
                     <p className="contract-value">
@@ -231,12 +228,11 @@ function Final({completedGoddesses, generatedCoinSrc}) {
 
                 {successMarker.trim() !== '' && 
                   <>
-                    <h2>✦ THE SIGN OF ARRIVAL ✦</h2>
+                    <h2>✦ SIGNS OF PROGRESS ✦</h2>
 
                     <p>
-                      I will not wait until the end to know I am on the path.
-                      This is the sign, however small, that will tell me I am
-                      already moving:
+                      Here is a small sign that will tell me I'm already moving
+                      forward:
                     </p>
 
                     <p className="contract-value">
@@ -245,18 +241,18 @@ function Final({completedGoddesses, generatedCoinSrc}) {
                   </>
                 }
                 
-                <h2>✦ THE SEAL ✦</h2>
+                <h2>✦ THE SIGNATURE ✦</h2>
 
                 <p>
-                  By my own hand, I bind this insight to this intention,
-                  and this intention to this life.
+                  I connect this insight to this intention, and this intention
+                  to my life.
                 </p>
 
 
                 <div className="signature">
 
                   <p>
-                    Signed in full presence:
+                    Signed with full awareness:
                   </p>
 
                   <div className="signature-name">
