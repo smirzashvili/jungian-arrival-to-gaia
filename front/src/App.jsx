@@ -11,6 +11,8 @@ import Final from './routes/Final';
 import FullScreenButton from './components/FullScreenButton';
 import DashboardIcon from './components/DashboardIcon';
 import Dashboard from './routes/Dashboard';
+import SessionRoute from './hoc/SessionRoute';
+import Error from './routes/Error';
 
 function App() {
 
@@ -35,25 +37,35 @@ function App() {
           element={<Login />}
         />
         <Route
-          path="/coin-stages"
-          element={<CoinStages />}
-        />
-        <Route
-          path="/coin-stage-info/:index"
-          element={<CoinStageInfo setActiveGoddessIndex={setActiveGoddessIndex} setCompletedGoddesses={setCompletedGoddesses} />}
-        />
-        <Route
-          path="/coin-generation"
-          element={<CoinGeneration setGeneratedCoinSrc={setGeneratedCoinSrc} />}
-        />
-        <Route
-          path="/qa"
-          element={<Final completedGoddesses={completedGoddesses} generatedCoinSrc={generatedCoinSrc} />}
-        />
-        <Route
           path="/dashboard"
           element={<Dashboard />}
         />
+        <Route
+          path="/error"
+          element={<Error />}
+        />
+
+        <Route 
+          path="/session/:sessionToken"
+          element={<SessionRoute />}
+        >
+          <Route
+            path="coin-stages"
+            element={<CoinStages />}
+          />
+          <Route
+            path="coin-stage-info/:index"
+            element={<CoinStageInfo setActiveGoddessIndex={setActiveGoddessIndex} setCompletedGoddesses={setCompletedGoddesses} />}
+          />
+          <Route
+            path="coin-generation"
+            element={<CoinGeneration setGeneratedCoinSrc={setGeneratedCoinSrc} />}
+          />
+          <Route
+            path="qa"
+            element={<Final completedGoddesses={completedGoddesses} generatedCoinSrc={generatedCoinSrc} />}
+          />
+        </Route>
       </Routes>
 
       {showActiveGoddess && <ActiveGoddess activeGoddessIndex={activeGoddessIndex} />}

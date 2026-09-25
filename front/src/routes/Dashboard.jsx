@@ -1,45 +1,33 @@
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
-const journeys = [
-    {
-        id: 1,
-        clientName: 'Sarah Johnson',
-        status: 'ACTIVE',
-        stage: 4,
-        currentStep: 'Unique Coin',
-        sessionLink: 'dasdas',
-        generatedCoinSrc: '',
-        generatedPDFSrc: '',
-        createdAt: 'Today, 14:30',
-    },
-    {
-        id: 2,
-        clientName: 'Emily Smith',
-        status: 'ACTIVE',
-        stage: 4,
-        currentStep: 'Action Plan',
-        sessionLink: 'dasdas',
-        generatedCoinSrc: '',
-        generatedPDFSrc: '',
-        createdAt: 'Yesterday, 18:20',
-    },
-    {
-        id: 3,
-        clientName: 'Anna Brown',
-        status: 'COMPLETED',
-        stage: 4,
-        createdAt: 'Sep 10, 2026',
-        sessionLink: 'dasdas',
-        generatedCoinSrc: 'sdasdasdasdasdsad',
-        generatedPDFSrc: 'dasdasdasd',
-        completedAt: 'Sep 20, 2026',
-    }
-];
+import * as api from '../api/api';
 
 function Dashboard() {
+    const [journeys, setJourneys] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+
     const navigate = useNavigate();
 
-    const handleCopy = async (textToCopy) => {
+    useEffect(() => {
+        const loadJourneys = async () => {
+            try {
+                const data = await api.getJourneys();
+
+                setJourneys(data);
+            } catch (error) {
+                console.error('Failed to load journeys:', error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        loadJourneys();
+    }, []);
+
+    const handleCopy = async (token) => {
+
+        const textToCopy = `${window.location.origin}/session/${token}/coin-stages`;
+
         try {
             if (navigator.clipboard && window.isSecureContext) {
                 await navigator.clipboard.writeText(textToCopy);
@@ -82,8 +70,8 @@ function Dashboard() {
                     <div>Status</div>
                     <div>Stage</div>
                     <div>Current Step</div>
-                    <div>Created</div>
-                    <div>Completed</div>
+                    <div>Created At</div>
+                    <div>Completed At</div>
                     <div>Generated Coin</div>
                     <div>Generated PDF</div>
                     <div>Session Link</div>
@@ -141,7 +129,7 @@ function Dashboard() {
 
                         <div className="actions">
                             <button
-                                onClick={() => handleCopy(journey.sessionLink)}
+                                onClick={() => handleCopy(journey.sessionToken)}
                             >
                                 Copy Link
                             </button>

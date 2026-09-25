@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 
 function HomeButton() { 
 
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
   return (
     <button className={`homeButton`} onClick={() => navigate('../coin-stages')}>

@@ -40,7 +40,7 @@ function CoinStages() {
 
   const handleNextStage = (stepIndex) => {
     // setSelectedStageIndex(null);
-    navigate(`/coin-stage-info/${actionStageIndex + 1}`, {
+    navigate(`../coin-stage-info/${actionStageIndex + 1}`, {
       state: {
           stepIndex
       }

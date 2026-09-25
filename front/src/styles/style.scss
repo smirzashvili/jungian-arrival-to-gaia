@@ -10,6 +10,7 @@
 @use './routes/coinGeneration';
 @use './routes/final';
 @use './routes/dashboard';
+@use './routes/error';
 
 @use './components/title';
 @use './components/coinStageItem';

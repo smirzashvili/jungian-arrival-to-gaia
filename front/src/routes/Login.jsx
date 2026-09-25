@@ -3,10 +3,12 @@ import backgroundSymbolImg from '../assets/backgroundSymbol.png'
 import { useNavigate } from 'react-router-dom'
 import Title from '../components/Title'
 import NextButton from '../components/NextButton';
+import * as api from "../api/api.js"
 
 function Login() {
     const [isNextButtonEnabled, setNextButtonEnabled] = useState(false);
     const [state, setState] = useState({});
+    const [isCreating, setIsCreating] = useState(false);
 
     const navigate = useNavigate();
 
@@ -27,9 +29,22 @@ function Login() {
         }
     };
 
-    const handleNextClick = () => {
-        navigate('/coin-stages')
-    }
+    const handleNextClick = async () => {
+        if (isCreating) return;
+
+        setIsCreating(true);
+
+        const reqData = JSON.stringify({
+            firstName: state.firstName,
+            lastName: state.lastName,
+        })
+        const journey = await api.createJourney(reqData);
+        console.log('Created journey:', journey);
+        
+        setIsCreating(false);
+
+        navigate(`/session/${journey.sessionToken}/coin-stages`);
+    };
 
   return (
     <div className='login'>

@@ -9,15 +9,17 @@ import { Server } from 'socket.io';
 import http from 'http';
 // import initializeSocket from './socket/socket.js';
 import { pool } from './db/index.js';
+import JourneysRouter from './routes/journeys.route.js';
+import SessionsRouter from './routes/sessions.route.js';
 
 const app = express()
 
 const server = http.createServer(app);
 const io = new Server(server, {
-  cors: {
-    origin: ["http://localhost:5173", "https://demo-melodymatch.onrender.com"], // React frontend
-    credentials: true
-  } 
+  origin: (origin, callback) => {
+    callback(null, origin || '*'); 
+  },    
+  credentials: true 
 });
 
 const limiter = rateLimit({
@@ -28,8 +30,10 @@ const limiter = rateLimit({
 app.use(limiter)
 
 app.use(cors({
-    origin: ["http://localhost:5173", "https://demo-melodymatch.onrender.com"],
-    credentials: true
+  origin: (origin, callback) => {
+    callback(null, origin || '*'); 
+  },    
+  credentials: true 
 }));
 
 app.use(helmet({
@@ -47,7 +51,9 @@ app.use(express.json())
 app.use(cookieParser());
 app.use(compression())
 
-// app.use('/api/todos', auth, TodosRouter)
+app.use('/api/journeys', JourneysRouter);
+app.use('/api/sessions', SessionsRouter)
+
 // app.use('/api/users', UsersRouter)
 
 // const __filename = fileURLToPath(import.meta.url);

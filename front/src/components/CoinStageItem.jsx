@@ -4,8 +4,6 @@ import { useNavigate } from 'react-router-dom'
 
 function CoinStageItem({i, index, text, image, onSelect, actionStageIndex, onNextStage, hoverTextTitle, hoverTextDescription, hasNotCompensatoryGoddess}) {
 
-  const navigate = useNavigate();
-
   return (
     <div className={`coinStageItem ${actionStageIndex === i ? 'noHover' : ''}`}>
       <h3>{index}</h3>

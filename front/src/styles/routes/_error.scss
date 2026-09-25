@@ -1,0 +1,42 @@
+.error {
+    width: 100%;
+    height: 100%;
+    background-image: url("../assets/backgroundImg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    & > .box {
+        z-index: 1;
+        width: 36%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: calc(12px * var(--app-scale));
+        font-size: calc(32px * var(--app-scale));
+    }
+
+    .backgroundSymbol {
+        position: fixed;
+        height: 100dvh;
+        width: auto;
+        right: 0;
+        top: 0;
+    }
+
+
+    @media screen and (max-width: 1000px) {
+        .backgroundSymbol {
+            transform: translateX(20%);
+        }
+
+        & > .box {
+            width: 90%;
+            font-size: 24px;
+        }
+    }
+}

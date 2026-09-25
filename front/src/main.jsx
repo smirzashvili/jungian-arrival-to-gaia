@@ -6,11 +6,11 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import { AudioProvider } from './context/AudioContext.jsx';
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  // <StrictMode>
     <AudioProvider>
       <Router>
         <App />
       </Router>
     </AudioProvider>
-  </StrictMode>,
+  // </StrictMode>,
 )
