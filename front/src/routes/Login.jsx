@@ -38,12 +38,13 @@ function Login() {
             firstName: state.firstName,
             lastName: state.lastName,
         })
-        const journey = await api.createJourney(reqData);
-        console.log('Created journey:', journey);
+        // const journey = await api.createJourney(reqData);
+        // console.log('Created journey:', journey);
         
         setIsCreating(false);
 
-        navigate(`/session/${journey.sessionToken}/coin-stages`);
+        navigate(`/coin-stages`);
+        // navigate(`/session/${journey.sessionToken}/coin-stages`);
     };
 
   return (

@@ -768,6 +768,9 @@ button, a {
   color: rgba(0, 0, 0, 0.55);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
+.dashboard > .table .table-header div:last-child {
+  text-align: center;
+}
 .dashboard > .table .table-row {
   min-height: calc(72px * var(--app-scale));
   font-size: calc(20px * var(--app-scale));

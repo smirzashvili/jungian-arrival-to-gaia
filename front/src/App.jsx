@@ -46,7 +46,7 @@ function App() {
         />
 
         <Route 
-          path="/session/:sessionToken"
+          path="/"
           element={<SessionRoute />}
         >
           <Route
