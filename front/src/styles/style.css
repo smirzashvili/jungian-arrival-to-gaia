@@ -311,6 +311,12 @@ button, a {
   height: 100%;
   background-color: black;
 }
+.coinStageInfo .initialStepVideo {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
 .coinStageInfo > .firstGoddessVideo, .coinStageInfo > .secondGoddessVideo {
   width: 100%;
   height: 100%;
@@ -1431,6 +1437,9 @@ button, a {
   width: auto;
   padding: 0 calc(12px * var(--app-scale));
 }
+.nextButton.initialStep {
+  border-right: calc(1px * var(--app-scale)) solid rgba(255, 255, 255, 0.493);
+}
 @media screen and (max-width: 1000px) and (orientation: portrait) {
   .nextButton {
     width: 50px;
@@ -1444,6 +1453,9 @@ button, a {
   .nextButton p {
     width: 120px;
     line-height: 16px;
+  }
+  .nextButton.initialStep p {
+    width: 32px;
   }
 }
 

@@ -22,6 +22,7 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
 
     const [step, setStep] = useState(stepIndex);
     const [audioStep, setAudioStep] = useState(1);
+    const [isInitialStep, setIsInitialStep] = useState(true);
 
     const hasNotCompensatoryGoddess = location.pathname.includes('/10');
 
@@ -46,6 +47,7 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
     }, [step])
 
     const handleNextClick = () => {
+        setIsInitialStep(false);
         setIsNextButtonEnabled(false);
 
         if ((step === 2 || step === 4) && audioStep === 3) {
@@ -56,6 +58,7 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
                     image: step === 2 ? goddessData.first.image : goddessData.second.image,
                 },
             ]);
+            setIsInitialStep(true);
         }
         
         if(step === 4 && audioStep === 3) {
@@ -77,11 +80,16 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
     }
 
     const handleBackClick = () => {
+        setIsInitialStep(false);
         if(step === 1) {
             navigate('../coin-stages')
         } else {
             setStep(step - 1);
             setAudioStep(1);
+
+            if(step - 1 === 1 || step - 1 === 3) {
+                setIsInitialStep(true);
+            }
         }
     }
 
@@ -102,10 +110,18 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
         }
     }
 
+    const handleInitialStepClick = () => {
+        setIsInitialStep(false);
+    }
+
   return (
     <div className='coinStageInfo'>
         {
-        step === 1 ? <div className='firstGoddessVideo'>
+        step === 1 ? isInitialStep ? 
+        <>
+            <video className='initialStepVideo' src={goddessData?.first.video2} alt="" onLoadedMetadata={(e) => {e.currentTarget.currentTime = 2;}} />
+        </> :
+        <div className='firstGoddessVideo'>
            <VideoPlayer src={goddessData?.first.video1} onEnd={handleStepEnd} onLoadedMetadata={() => setIsNextButtonEnabled(true)} />
         </div>
         : step === 2 ? <div className='firstGoddessInfo'>
@@ -126,7 +142,11 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
                 onLoadedMetadata={() => setIsNextButtonEnabled(true)}
             />
         </div>
-        : step === 3 ? <div className='secondGoddessVideo'>
+        : step === 3 ? isInitialStep ? 
+        <>
+            <video className='initialStepVideo' src={goddessData?.second.video2} alt="" />
+        </> :
+        <div className='secondGoddessVideo'>
            <VideoPlayer src={goddessData?.second.video1} onEnd={handleStepEnd} onLoadedMetadata={() => setIsNextButtonEnabled(true)} />
         </div>
         : <div className='secondGoddessInfo'>
@@ -152,7 +172,8 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
         <div className='controlButtons'>
             <HomeButton />
             <BackButton onClick={handleBackClick} isEnabled={true} style={{position: 'static'}}/>
-            <NextButton onClick={handleNextClick} isEnabled={isNextButtonEnabled} textContent={nextButtonContent} style={{position: 'static'}} />
+            {isInitialStep && <NextButton onClick={handleInitialStepClick} isEnabled={true} textContent={"Play Video"} style={{position: 'static'}} additionalClassName={'initialStep'} /> }
+            <NextButton onClick={handleNextClick} isEnabled={isInitialStep ? true : isNextButtonEnabled} textContent={nextButtonContent} style={{position: 'static'}} />
         </div>
     </div>
   )

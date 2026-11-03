@@ -3,6 +3,12 @@
     height: 100%;
     background-color: black;
 
+    .initialStepVideo {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
     & > .firstGoddessVideo, & > .secondGoddessVideo {
         width: 100%;
         height: 100%;
