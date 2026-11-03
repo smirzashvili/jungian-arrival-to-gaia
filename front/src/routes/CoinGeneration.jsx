@@ -59,7 +59,7 @@ function CoinGeneration({setGeneratedCoinSrc}) {
                 model: 'gpt-image-1.5',
                 prompt,
                 size: '1024x1024',
-                quality: 'medium',
+                quality: 'high',
                 output_format: 'png',
                 background: 'transparent'
             });
