@@ -119,6 +119,7 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
         {
         step === 1 ? isInitialStep ? 
         <>
+            <h1 className='initialStepTitle'>{goddessData?.first.name}</h1>
             <video className='initialStepVideo' src={goddessData?.first.video2} alt="" onLoadedMetadata={(e) => {e.currentTarget.currentTime = 2;}} />
         </> :
         <div className='firstGoddessVideo'>
@@ -144,7 +145,8 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
         </div>
         : step === 3 ? isInitialStep ? 
         <>
-            <video className='initialStepVideo' src={goddessData?.second.video2} alt="" />
+            <h1 className='initialStepTitle'>{goddessData?.second.name}</h1>
+            <video className='initialStepVideo' src={goddessData?.second.video2} alt="" onLoadedMetadata={(e) => {e.currentTarget.currentTime = 2;}} />
         </> :
         <div className='secondGoddessVideo'>
            <VideoPlayer src={goddessData?.second.video1} onEnd={handleStepEnd} onLoadedMetadata={() => setIsNextButtonEnabled(true)} />

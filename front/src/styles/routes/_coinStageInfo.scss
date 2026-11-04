@@ -9,6 +9,14 @@
         object-fit: contain;
     }
 
+    .initialStepTitle {
+        position: absolute;
+        top: calc(30px * var(--app-scale));
+        left: calc(160px * var(--app-scale));
+        font-size: calc(100px * var(--app-scale));
+        color: white;
+    }
+
     & > .firstGoddessVideo, & > .secondGoddessVideo {
         width: 100%;
         height: 100%;
@@ -46,6 +54,12 @@
     }
 
     @media screen and (max-width: 1000px) and (orientation: portrait) {
+        .initialStepTitle {
+            top: 12px;
+            left: 70px;
+            transform: translateY(50%);
+            font-size: 22px;
+        }
         & > .firstGoddessInfo, & > .secondGoddessInfo {
             flex-direction: column;
             overflow-y: scroll;

@@ -37,7 +37,7 @@ const goddessesData = [
         },
 
         second: {
-            name: "Demeter",
+            name: "Demetra",
             image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/1/2.%20demetra.png",
             imageText: "Greek goddess of the harvest and agriculture, one of the original Olympians. She taught humanity how to cultivate grain and was worshipped as the source of the earth's fertility and seasonal abundance.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/1.2%20Demetra.mp4',
@@ -145,7 +145,7 @@ const goddessesData = [
     // Stage 3
     {
         first: {
-            name: "Amazonian Warrior",
+            name: "Amazon",
             image: "https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/Goddess%20Round%20Images/3/1.%20the%20amazonian%20warrior.png",
             imageText: "In Greek myth, the Amazons were a legendary nation of women warriors who lived at the edge of the known world, raising their daughters to fight and ride from childhood.",
             video1: 'https://pub-f340306e87924927975e783469fc85ce.r2.dev/gaya/With%20Names%20and%20Subtitles/3.1%20Amazon.mp4',
