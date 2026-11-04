@@ -12,10 +12,10 @@ const goddessesData = [
             subtitles: {
                 startingText: [
                     { id: 1, start: 0.239, text: "I am self-reliant.", bold: ["self-reliant."] },
-                    { id: 2, start: 2.159, text: "I count on no one but myself." },
-                    { id: 3, start: 4.859, text: "I am independent." },
+                    { id: 2, start: 2.0, text: "I count on no one but myself." },
+                    { id: 3, start: 4.3, text: "I am independent." },
                     { id: 4, start: 6.440, text: "I keep my distance to stay safe.", bold: ["my distance"] },
-                    { id: 5, start: 9.079, text: "I protect myself from being let down.", bold: ["protect myself"] }
+                    { id: 5, start: 8.79, text: "I protect myself from being let down.", bold: ["protect myself"] }
                 ],
                 firstSeparator: { start: 11.840 },
                 middleTexts: {
@@ -23,7 +23,7 @@ const goddessesData = [
                     listItems: [
                         { id: 1, start: 13.759, text: "The need to feel safe by needing no one, even when you're worn out inside.", bold: ["need to feel safe"] },
                         { id: 2, start: 18.579, text: "Distance that keeps disappointment away, but keeps closeness away too.", bold: ["disappointment away,"] },
-                        { id: 3, start: 23.479, text: "A quiet belief that letting someone care for you is weak or risky.", bold: ["letting someone care"] }
+                        { id: 3, start: 23.0, text: "A quiet belief that letting someone care for you is weak or risky.", bold: ["letting someone care"] }
                     ]
                 },
                 secondSeparator: { start: 28.539 },
@@ -47,19 +47,19 @@ const goddessesData = [
             subtitles: {
                 startingText: [
                     { id: 1, start: 0.099, text: "I am nourishing.", bold: ["nourishing"] },
-                    { id: 2, start: 1.939, text: "I feed what is hungry inside you." },
-                    { id: 3, start: 5.480, text: "I am welcoming.", bold: ["welcoming"] },
+                    { id: 2, start: 1.9, text: "I feed what is hungry inside you." },
+                    { id: 3, start: 5.080, text: "I am welcoming.", bold: ["welcoming"] },
                     { id: 4, start: 7.159, text: "You belong here without doing anything." },
-                    { id: 5, start: 10.960, text: "I am holding.", bold: ["holding"] },
-                    { id: 6, start: 12.559, text: "I can carry you while you rest." }
+                    { id: 5, start: 10.560, text: "I am holding.", bold: ["holding"] },
+                    { id: 6, start: 12.259, text: "I can carry you while you rest." }
                 ],
                 firstSeparator: { start: 16.680 },
                 middleTexts: {
                     title: { id: 1, start: 16.680, text: "WHAT I OFFER TO YOU" },
                     listItems: [
-                        { id: 1, start: 16.680, text: "Permission to receive without earning it.", bold: ["Permission to receive"] },
+                        { id: 1, start: 18.680, text: "Permission to receive without earning it.", bold: ["Permission to receive"] },
                         { id: 2, start: 22.979, text: "The felt sense of safety in being held, not only in holding yourself.", bold: ["The felt sense of safety"] },
-                        { id: 3, start: 29.659, text: "Learning that needing others is human, not always a danger.", bold: ["needing others is human,"] }
+                        { id: 3, start: 29.559, text: "Learning that needing others is human, not always a danger.", bold: ["needing others is human,"] }
                     ]
                 },
                 secondSeparator: { start: 35.059 },
@@ -156,18 +156,18 @@ const goddessesData = [
                 startingText: [
                     { id: 1, start: 0.219, text: "I am strong.", bold: ["am strong."] },
                     { id: 2, start: 1.799, text: "I keep fighting no matter what." },
-                    { id: 3, start: 4.139, text: "I am proven.", bold: ["proven."] },
-                    { id: 4, start: 5.519, text: "I expect to win." },
-                    { id: 5, start: 7.199, text: "I am armored.", bold: ["armored."] },
-                    { id: 6, start: 8.859, text: "Softness is not tolerated." }
+                    { id: 3, start: 4.039, text: "I am proven.", bold: ["proven."] },
+                    { id: 4, start: 5.319, text: "I expect to win." },
+                    { id: 5, start: 7.099, text: "I am armored.", bold: ["armored."] },
+                    { id: 6, start: 8.759, text: "Softness is not tolerated." }
                 ],
                 firstSeparator: { start: 11.300 },
                 middleTexts: {
                     title: { id: 1, start: 11.300, text: "WHAT I CARRY FOR YOU" },
                     listItems: [
-                        { id: 1, start: 13.019, text: "Treating life like a battlefield, where stopping feels like losing.", bold: ["battlefield,"] },
+                        { id: 1, start: 12.919, text: "Treating life like a battlefield, where stopping feels like losing.", bold: ["battlefield,"] },
                         { id: 2, start: 18.000, text: "Building your whole identity as an everlasting combat - not knowing who you are without a fight.", bold: ["identity as an everlasting combat"] },
-                        { id: 3, start: 23.979, text: "An armor which fits well denying rest and pleasure.", bold: ["An armor"] }
+                        { id: 3, start: 23.879, text: "An armor which fits well denying rest and pleasure.", bold: ["An armor"] }
                     ]
                 },
                 secondSeparator: { start: 27.859 },
@@ -188,10 +188,10 @@ const goddessesData = [
             subtitles: {
                 startingText: [
                     { id: 1, start: 0.259, text: "I am steady." },
-                    { id: 2, start: 2.559, text: "I am the calm fire at your center.", bold: ["calm fire"] },
-                    { id: 3, start: 7.039, text: "I am at home.", bold: ["am at home."] },
+                    { id: 2, start: 2.459, text: "I am the calm fire at your center.", bold: ["calm fire"] },
+                    { id: 3, start: 6.939, text: "I am at home.", bold: ["am at home."] },
                     { id: 4, start: 8.939, text: "I belong here without earning it." },
-                    { id: 5, start: 11.779, text: "I am tranquility.", bold: ["am tranquility."] },
+                    { id: 5, start: 11.679, text: "I am tranquility.", bold: ["am tranquility."] },
                     { id: 6, start: 15.539, text: "I rest, and my rest is sacred." }
                 ],
                 firstSeparator: { start: 19.859 },
@@ -199,8 +199,8 @@ const goddessesData = [
                     title: { id: 1, start: 19.859, text: "WHAT I OFFER TO YOU" },
                     listItems: [
                         { id: 1, start: 21.859, text: "A center inside yourself without defense.", bold: ["A center inside yourself"] },
-                        { id: 2, start: 25.000, text: "Peacefulness as a way of being.", bold: ["Peacefulness"] },
-                        { id: 3, start: 30.859, text: "A quiet inner flame that warms your whole life from within.", bold: ["quiet inner flame"] }
+                        { id: 2, start: 26.000, text: "Peacefulness as a way of being.", bold: ["Peacefulness"] },
+                        { id: 3, start: 29.859, text: "A quiet inner flame that warms your whole life from within.", bold: ["quiet inner flame"] }
                     ]
                 },
                 secondSeparator: { start: 34.680 },
@@ -257,7 +257,7 @@ const goddessesData = [
             subtitles: {
                 startingText: [
                     { id: 1, start: 0.179, text: "I am profound and I am oriented inward.", bold: ["profound"] },
-                    { id: 2, start: 3.759, text: "I am at home in darkness and I move through domains which others avoid.", bold: ["home in darkness"] },
+                    { id: 2, start: 3.459, text: "I am at home in darkness and I move through domains which others avoid.", bold: ["home in darkness"] },
                     { id: 3, start: 8.619, text: "I am whole.", bold: ["whole."] },
                     { id: 4, start: 10.019, text: "I can live in both worlds, the external and internal." }
                 ],
@@ -265,9 +265,9 @@ const goddessesData = [
                 middleTexts: {
                     title: { id: 1, start: 14.500, text: "WHAT I OFFER TO YOU" },
                     listItems: [
-                        { id: 1, start: 16.000, text: "Honest contact with those parts of yourself you have kept hidden.", bold: ["Honest contact"] },
+                        { id: 1, start: 15.500, text: "Honest contact with those parts of yourself you have kept hidden.", bold: ["Honest contact"] },
                         { id: 2, start: 19.840, text: "The ability to move between the outer world and your inner one without losing yourself.", bold: ["ability to move"] },
-                        { id: 3, start: 25.439, text: "Depth which is a real source of your authority.", bold: ["Depth"] }
+                        { id: 3, start: 25.339, text: "Depth which is a real source of your authority.", bold: ["Depth"] }
                     ]
                 },
                 secondSeparator: { start: 28.319 },
@@ -360,19 +360,19 @@ const goddessesData = [
             subtitles: {
                 startingText: [
                     { id: 1, start: 0.079, text: "I am tired.", bold: ["tired."] },
-                    { id: 2, start: 1.679, text: "I have lived too long in someone else's story." },
-                    { id: 3, start: 5.559, text: "I am far away.", bold: ["am far away."] },
-                    { id: 4, start: 7.440, text: "I barely remember the woman I used to be." },
-                    { id: 5, start: 10.899, text: "I am a captive.", bold: ["am a captive."] },
+                    { id: 2, start: 1.579, text: "I have lived too long in someone else's story." },
+                    { id: 3, start: 5.359, text: "I am far away.", bold: ["am far away."] },
+                    { id: 4, start: 7.340, text: "I barely remember the woman I used to be." },
+                    { id: 5, start: 10.599, text: "I am a captive.", bold: ["am a captive."] },
                     { id: 6, start: 12.420, text: "No one notices that I am imprisoned." }
                 ],
                 firstSeparator: { start: 16.440 },
                 middleTexts: {
                     title: { id: 1, start: 16.440, text: "WHAT I CARRY FOR YOU" },
                     listItems: [
-                        { id: 1, start: 19.440, text: "The numbness that comes from living too long inside a life which is not yours.", bold: ["The numbness"] },
-                        { id: 2, start: 24.940, text: "The forgetfulness of your wishes. your lost voice, your lack of aliveness.", bold: ["The forgetfulness of your wishes."] },
-                        { id: 3, start: 32.440, text: "Your mute captivity that no one around you notices.", bold: ["Your mute captivity"] }
+                        { id: 1, start: 19.240, text: "The numbness that comes from living too long inside a life which is not yours.", bold: ["The numbness"] },
+                        { id: 2, start: 24.840, text: "The forgetfulness of your wishes. your lost voice, your lack of aliveness.", bold: ["The forgetfulness of your wishes."] },
+                        { id: 3, start: 32.340, text: "Your mute captivity that no one around you notices.", bold: ["Your mute captivity"] }
                     ]
                 },
                 secondSeparator: { start: 37.500 },
