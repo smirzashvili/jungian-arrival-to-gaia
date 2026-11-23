@@ -7,18 +7,18 @@ function SessionRoute({ children }) {
 
     const [sessionValid, setSessionValid] = useState(null);
 
-    // useEffect(() => {
-    //     const validateSession = async () => {
-    //         setSessionValid(null);
+    useEffect(() => {
+        const validateSession = async () => {
+            setSessionValid(null);
 
-    //         const data = await api.validateSessionToken(sessionToken);
+            const data = await api.validateSessionToken(sessionToken);
 
-    //         console.log(data)
-    //         setSessionValid(data.valid);
-    //     };
+            console.log(data)
+            setSessionValid(data.valid);
+        };
 
-    //     validateSession();
-    // }, [sessionToken]);
+        validateSession();
+    }, [sessionToken]);
 
     // if (sessionValid === null) {
     //     return (
@@ -28,9 +28,9 @@ function SessionRoute({ children }) {
     //     );
     // }
 
-    // if (sessionValid === false) {
-    //     return <Navigate to="/error" replace />;
-    // }
+    if (sessionValid === false) {
+        return <Navigate to="/error" replace />;
+    }
 
     return <Outlet />;
 }
