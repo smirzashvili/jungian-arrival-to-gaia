@@ -43,8 +43,8 @@ function Login() {
         
         setIsCreating(false);
 
-        // navigate(`/coin-stages`);
-        navigate(`/session/${journey.sessionToken}/coin-stages`);
+        navigate(`/coin-stages`);
+        // navigate(`/session/${journey.sessionToken}/coin-stages`);
     };
 
   return (
