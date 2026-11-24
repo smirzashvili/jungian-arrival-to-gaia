@@ -1,38 +1,40 @@
-import { useEffect, useState } from "react";
+
 import { Navigate, Outlet, useParams } from "react-router-dom";
-import * as api from '../api/api'
+import {
+    SessionProvider,
+    useSession,
+} from "../context/SessionContext";
+import { SocketProvider } from "../context/SocketContext";
 
-function SessionRoute({ children }) {
-    const { sessionToken } = useParams();
+function SessionContent() {
+    const { loading, sessionValid, error } = useSession();
 
-    const [sessionValid, setSessionValid] = useState(null);
+    if (loading) {
+        return <></>;
+    }
 
-    // useEffect(() => {
-    //     const validateSession = async () => {
-    //         setSessionValid(null);
+    if (!sessionValid) {
+        alert('error')
+        // return <Navigate to="/error" replace />;
+    }
 
-    //         const data = await api.validateSessionToken(sessionToken);
-
-    //         console.log(data)
-    //         setSessionValid(data.valid);
-    //     };
-
-    //     validateSession();
-    // }, [sessionToken]);
-
-    // if (sessionValid === null) {
-    //     return (
-    //         <div className="app">
-    //             Loading...
-    //         </div>
-    //     );
-    // }
-
-    // if (sessionValid === false) {
-    //     return <Navigate to="/error" replace />;
-    // }
+    if (error) {
+        return <div className="app">{error}</div>;
+    }
 
     return <Outlet />;
+}
+
+function SessionRoute() {
+    const { sessionToken } = useParams();
+
+    return (
+        <SessionProvider sessionToken={sessionToken}>
+            <SocketProvider sessionToken={sessionToken}>
+                <SessionContent />
+            </SocketProvider>
+        </SessionProvider>
+    );
 }
 
 export default SessionRoute;

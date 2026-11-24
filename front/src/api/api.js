@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const baseUrl = 'http://localhost:3001' // ""
+// const baseUrl = 'http://localhost:3001' // ""
+const baseUrl = 'http://192.168.0.100:3001'
 
 export const createJourney = async (data) => {
     try {
@@ -68,5 +69,77 @@ export const validateSessionToken = async (sessionToken) => {
         return {
             valid: false,
         };
+    }
+};
+
+
+export const getSessionState = async (sessionToken) => {
+    try {
+        const response = await axios.get(
+            `${baseUrl}/api/sessions/${sessionToken}/state`,
+            {
+                withCredentials: true,
+            }
+        );
+
+        return response.data;
+    } catch (error) {
+        const message =
+            error.response?.data?.message ||
+            error.response?.data?.err ||
+            'Something went wrong';
+
+        const err = new Error(message);
+        err.status = error.response?.status;
+
+        throw err;
+    }
+};
+
+export const completeStage = async (sessionToken, stageNumber) => {
+    try {
+        const response = await axios.post(
+            `${baseUrl}/api/sessions/${sessionToken}/stages/${stageNumber}/complete`,
+            null,
+            {
+                withCredentials: true,
+            }
+        );
+
+        return response.data;
+    } catch (error) {
+        const message =
+            error.response?.data?.message ||
+            error.response?.data?.err ||
+            'Something went wrong';
+
+        const err = new Error(message);
+        err.status = error.response?.status;
+
+        throw err;
+    }
+};
+
+export const saveProgress = async (sessionToken, currentStep) => {
+    try {
+        const response = await axios.patch(
+            `${baseUrl}/api/sessions/${sessionToken}/progress`,
+            { currentStep },
+            {
+                withCredentials: true,
+            }
+        );
+
+        return response.data;
+    } catch (error) {
+        const message =
+            error.response?.data?.message ||
+            error.response?.data?.err ||
+            'Something went wrong';
+
+        const err = new Error(message);
+        err.status = error.response?.status;
+
+        throw err;
     }
 };

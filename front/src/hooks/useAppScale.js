@@ -12,10 +12,6 @@ const useAppScale = () => {
             // Desktop OR mobile landscape → use desktop scaling
             const shouldScale = isDesktop || isLandscape;
 
-            // alert(`${innerWidth} ${isLandscape}`)
-
-            console.log(isDesktop, isLandscape)
-
             const scale = shouldScale
                 ? Math.min(
                       1,

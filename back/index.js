@@ -11,16 +11,26 @@ import http from 'http';
 import { pool } from './db/index.js';
 import JourneysRouter from './routes/journeys.route.js';
 import SessionsRouter from './routes/sessions.route.js';
+import initializeSocket from './socket/socket.js';
 
 const app = express()
 
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://192.168.0.100:5173',
+  'http://192.168.0.100:5174',
+];
+
 const server = http.createServer(app);
 const io = new Server(server, {
-  origin: (origin, callback) => {
-    callback(null, origin || '*'); 
-  },    
-  credentials: true 
+  cors: {
+    origin: allowedOrigins,
+    methods: ['GET', 'POST'],
+    credentials: true,
+  },
 });
+app.set('io', io);
 
 const limiter = rateLimit({
     windowMs: 5 * 60 * 1000,
@@ -30,9 +40,7 @@ const limiter = rateLimit({
 app.use(limiter)
 
 app.use(cors({
-  origin: (origin, callback) => {
-    callback(null, origin || '*'); 
-  },    
+  origin: allowedOrigins,    
   credentials: true 
 }));
 
@@ -64,7 +72,7 @@ app.use('/api/sessions', SessionsRouter)
 //   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 // });
 
-// initializeSocket(io); 
+initializeSocket(io);
 
 async function startServer() {
     try {
