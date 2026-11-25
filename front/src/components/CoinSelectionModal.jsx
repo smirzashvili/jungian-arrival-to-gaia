@@ -1,19 +1,13 @@
 import React, { useState } from 'react'
 import DoneButton  from './DoneButton';
 
-function CoinSelectionModal({keywordsData, onHide, onNextStage, onCoinSelect}) {
-    const [selectedCoin, setSelectedCoin] = useState(null)
-    const [isNextButtonEnabled, setNextButtonEnabled] = useState(false);
+function CoinSelectionModal({keywordsData, onHide, onNextStage, selectedCoin, onCoinSelect}) {
 
     const handleSelect = (id) => {
-        setSelectedCoin(id)
-        setNextButtonEnabled(true)
         onCoinSelect(id);
     }
 
     const handleUnselect = (id) => {
-        setSelectedCoin(null)
-        setNextButtonEnabled(false)
         onCoinSelect();
     }
 
@@ -54,7 +48,7 @@ function CoinSelectionModal({keywordsData, onHide, onNextStage, onCoinSelect}) {
 
                 </div>
 
-                <DoneButton isEnabled={isNextButtonEnabled} onClick={onHide}>✓</DoneButton>
+                <DoneButton isEnabled={Boolean(selectedCoin)} onClick={onHide}>✓</DoneButton>
             </div>
         </div>
     )

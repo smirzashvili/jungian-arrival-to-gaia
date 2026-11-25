@@ -41,7 +41,7 @@ export const createJourney = async (req, res) => {
                 current_stage,
                 current_step
             )
-            VALUES ($1, 'ACTIVE', 1, 'COIN_SELECTION')
+            VALUES ($1, 'ACTIVE', 0, 'COIN_SELECTION')
             RETURNING *
             `,
             [createdClient.id]
@@ -50,7 +50,7 @@ export const createJourney = async (req, res) => {
         const journey = journeyResult.rows[0];
 
         // Create 10 stages
-        for (let stageNumber = 1; stageNumber <= 10; stageNumber++) {
+        for (let stageNumber = 0; stageNumber <= 9; stageNumber++) {
             await client.query(
                 `
                 INSERT INTO journey_stages (
@@ -64,9 +64,7 @@ export const createJourney = async (req, res) => {
                 [
                     journey.id,
                     stageNumber,
-                    stageNumber === 1
-                        ? 'AVAILABLE'
-                        : 'LOCKED',
+                    'LOCKED',
                     'COIN_SELECTION',
                 ]
             );

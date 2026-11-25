@@ -54,7 +54,7 @@ const loadState = async (db, journeyId) => {
     )).rows[0];
 
     const stages = (await db.query(
-        `SELECT stage_number, status, current_step
+        `SELECT stage_number, status, current_step, selected_coin_id
          FROM journey_stages
          WHERE journey_id = $1
          ORDER BY stage_number`,
@@ -84,6 +84,7 @@ const loadState = async (db, journeyId) => {
             stageNumber: s.stage_number,
             status: s.status,
             currentStep: s.current_step,
+            selectedCoinId: s.selected_coin_id,
         })),
         completedStages: stages
             .filter((s) => s.status === 'COMPLETED')

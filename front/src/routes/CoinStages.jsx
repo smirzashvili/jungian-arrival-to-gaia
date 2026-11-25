@@ -21,7 +21,7 @@ function CoinStages() {
     if (!socket) return;
 
     const handleModalOpen = ({ stageNumber }) => {
-        setSelectedStageIndex(stageNumber - 1);
+      setSelectedStageIndex(stageNumber);
     };
 
     const handleModalClose = () => {
@@ -29,61 +29,58 @@ function CoinStages() {
     };
 
     const handleCoinSelected = ({ stageNumber, coinId }) => {
-      setSelectedCoins((prev) => ({
-          ...prev,
-          [stageNumber]: coinId,
-      }));
+      coinId = Number(coinId)
+      setSelectedCoins(prev => {
+        const updated = { ...prev }
+
+        if (coinId === undefined) {
+          delete updated[stageNumber]
+        } else {
+          updated[stageNumber] = coinId
+        }
+
+        return updated
+      })
+    };
+
+    const handleActionOpen = ({ stageNumber }) => {
+      setActionStageIndex(stageNumber);
     };
 
     socket.on('stage:modal:open', handleModalOpen);
     socket.on('stage:modal:close', handleModalClose);
     socket.on('stage:coin:selected', handleCoinSelected);
+    socket.on('stage:action:open', handleActionOpen);
 
     return () => {
       socket.off('stage:modal:open', handleModalOpen);
       socket.off('stage:modal:close', handleModalClose);
       socket.off('stage:coin:selected', handleCoinSelected);
+      socket.off('stage:action:open', handleActionOpen);
     };
-  }, [socket]);
+  }, [socket, selectedCoins]);
 
   const handleSelect = (index) => {
-    if (selectedCoins[index]) {
-      setActionStageIndex(index);
-      return;
-    }
-
-    setSelectedStageIndex(index);
-
     socket?.emit('stage:modal:open', {
-      stageNumber: index + 1,
+      stageNumber: index,
     });
   }
 
   const handleCoinSelect = (coin) => {
-    setSelectedCoins(prev => {
-      const updated = { ...prev }
-
-      if (coin === undefined) {
-        delete updated[selectedStageIndex]
-      } else {
-        updated[selectedStageIndex] = coin
-      }
-
-      return updated
-    })
+    if (selectedStageIndex === null) return;
 
     socket?.emit('stage:coin:selected', {
-      stageNumber: selectedStageIndex + 1,
+      stageNumber: selectedStageIndex,
       coinId: coin ?? null,
     });
   }
 
   const handleHideModal = () => {
-    setSelectedStageIndex(null);
     socket?.emit('stage:modal:close');
   };
 
   const handleNextStage = (stepIndex) => {
+    if (actionStageIndex === null) return;
     // setSelectedStageIndex(null);
     navigate(`../coin-stage-info/${actionStageIndex + 1}`, {
       state: {
@@ -120,7 +117,10 @@ function CoinStages() {
         )})}
       </div>
       {selectedStageIndex !== null && <CoinSelectionModal 
-        keywordsData={coinSelectionData[selectedStageIndex]} 
+        keywordsData={coinSelectionData[selectedStageIndex]}
+        selectedCoin={
+          selectedCoins[selectedStageIndex] ?? null
+        }
         onHide={handleHideModal} 
         // onNextStage={handleNextStage} 
         onCoinSelect={handleCoinSelect}

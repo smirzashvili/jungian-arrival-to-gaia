@@ -46,14 +46,69 @@ const initializeSocket = (io) => {
         console.log(`Socket connected to ${room}`);
 
         // Open the coin selection modal on both devices.
-        socket.on('stage:modal:open', ({ stageNumber } = {}) => {
-            if (!Number.isInteger(stageNumber) ||
-                stageNumber < 1 ||
-                stageNumber > 10) {
-                return;
-            }
+        socket.on('stage:modal:open', async ({ stageNumber } = {}, callback) => {
+            try {
+                if (stageNumber < 0 && stageNumber > 9) {
+                    return callback?.({
+                        success: false,
+                        message: 'Invalid stage number',
+                    });
+                }
 
-            io.to(room).emit('stage:modal:open', { stageNumber });
+                const result = await pool.query(
+                    `
+                    SELECT selected_coin_id, status
+                    FROM journey_stages
+                    WHERE journey_id = $1
+                    AND stage_number = $2
+                    `,
+                    [journeyId, stageNumber]
+                );
+
+                console.log(result.rows)
+
+                if (!result.rowCount) {
+                    return callback?.({
+                        success: false,
+                        message: 'Stage not found',
+                    });
+                }
+
+                const stage = result.rows[0];
+
+                // if (stage.status === 'LOCKED') {
+                //     return callback?.({
+                //         success: false,
+                //         message: 'Stage is locked',
+                //     });
+                // }
+
+                // No coin selected: open coin selection modal
+                if (stage.selected_coin_id === null) {
+                    io.to(room).emit('stage:modal:open', {
+                        stageNumber,
+                    });
+                } else {
+                    // Coin already selected: show stage action
+                    io.to(room).emit('stage:action:open', {
+                        stageNumber,
+                    });
+                }
+
+                callback?.({
+                    success: true,
+                    stageNumber,
+                    selectedCoinId: stage.selected_coin_id,
+                });
+
+            } catch (error) {
+                console.error('Failed to check selected coin:', error);
+
+                callback?.({
+                    success: false,
+                    message: 'Failed to check stage',
+                });
+            }
         });
 
         // Close the modal on both devices.
@@ -62,22 +117,68 @@ const initializeSocket = (io) => {
         });
 
         // Synchronize a selected or deselected coin.
-        socket.on('stage:coin:selected', ({ stageNumber, coinId } = {}) => {
-            if (
-                !Number.isInteger(stageNumber) ||
-                stageNumber < 1 ||
-                stageNumber > 10 ||
-                (coinId !== null &&
-                    (typeof coinId !== 'string' || !coinId.trim()))
-            ) {
-                return;
-            }
+        socket.on(
+            'stage:coin:selected',
+            async ({ stageNumber, coinId } = {}, callback) => {
+                try {
+                    if (
+                        (stageNumber < 0 &&
+                            stageNumber > 9) &&
+                            (
+                                coinId !== null &&
+                                (
+                                    typeof coinId !== 'string' ||
+                                    !coinId.trim()
+                                )
+                            )
+                    ) {
+                        return callback?.({
+                            success: false,
+                            message: 'Invalid stage number or coin ID',
+                        });
+                    }
+                        
+                    const result = await pool.query(
+                        `UPDATE journey_stages
+                        SET selected_coin_id = $3
+                        WHERE journey_id = $1
+                        AND stage_number = $2
+                        AND status = 'LOCKED'
+                        RETURNING selected_coin_id`,
+                        [journeyId, stageNumber, coinId]
+                    );
+                    
+                    if (!result.rowCount) {
+                        return callback?.({
+                            success: false,
+                            message: 'Stage not found or is locked',
+                        });
+                    }
 
-            io.to(room).emit('stage:coin:selected', {
-                stageNumber,
-                coinId,
-            });
-        });
+                    const selectedCoinId = result.rows[0].selected_coin_id;
+
+                    // Broadcast only after successful database update
+                    io.to(room).emit('stage:coin:selected', {
+                        stageNumber,
+                        coinId: selectedCoinId,
+                    });
+
+                    callback?.({
+                        success: true,
+                        stageNumber,
+                        coinId: selectedCoinId,
+                    });
+
+                } catch (error) {
+                    console.error('Failed to save selected coin:', error);
+
+                    callback?.({
+                        success: false,
+                        message: 'Failed to save selected coin',
+                    });
+                }
+            }
+        );
 
         socket.on('disconnect', () => {
             console.log(`Socket disconnected from ${room}`);
