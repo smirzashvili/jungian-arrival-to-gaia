@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import OpenAI from 'openai';
 import AIPromptTextData from '../data/AIPromptText';
 import backgroundSymbolImg from '../assets/backgroundSymbol.png';
 import { useNavigate } from 'react-router-dom';
 import NextButton from '../components/NextButton';
 import HomeButton from '../components/HomeButton';
+import { useSocket } from '../context/SocketContext';
 
 function CoinGeneration({setGeneratedCoinSrc}) {
     const [isGenerateButtonEnabled, setIsGenerateButtonEnabled] = useState(false);
@@ -18,6 +19,9 @@ function CoinGeneration({setGeneratedCoinSrc}) {
     const [loading, setLoading] = useState(false);
 
     const navigate = useNavigate();
+    const { socket } = useSocket();
+
+    const applyingRemoteUpdate = useRef(false);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -33,7 +37,64 @@ function CoinGeneration({setGeneratedCoinSrc}) {
             newState.x1.trim() !== '' &&
             newState.x2.trim() !== ''
         );
+
+        if (!applyingRemoteUpdate.current) {
+            socket?.emit('coin:generation:input', newState);
+        }
     };
+
+    useEffect(() => {
+        if (!socket) return;
+
+        const handleRemoteInput = (newState) => {
+            applyingRemoteUpdate.current = true;
+
+            setState(newState);
+
+            setIsGenerateButtonEnabled(
+                newState.x1.trim() !== '' &&
+                newState.x2.trim() !== ''
+            );
+
+            applyingRemoteUpdate.current = false;
+        };
+
+        socket.on('coin:generation:input', handleRemoteInput);
+
+        return () => {
+            socket.off('coin:generation:input', handleRemoteInput);
+        };
+    }, [socket]);
+
+    useEffect(() => {
+        debugger
+        if (!socket) return;
+
+        const handleGenerationStarted = () => {
+            setLoading(true);
+            setImage(null);
+        };
+
+        const handleGenerationCompleted = ({ imageUrl }) => {
+            setImage(imageUrl);
+            setGeneratedCoinSrc(imageUrl);
+            setLoading(false);
+        };
+
+        const handleGenerationFailed = () => {
+            setLoading(false);
+        };
+
+        socket.on('coin:generation:started', handleGenerationStarted);
+        socket.on('coin:generation:completed', handleGenerationCompleted);
+        socket.on('coin:generation:failed', handleGenerationFailed);
+
+        return () => {
+            socket.off('coin:generation:started', handleGenerationStarted);
+            socket.off('coin:generation:completed', handleGenerationCompleted);
+            socket.off('coin:generation:failed', handleGenerationFailed);
+        };
+    }, [socket, setGeneratedCoinSrc]);
 
     const handleGenerate = async (e) => {
         e.preventDefault();
@@ -44,6 +105,8 @@ function CoinGeneration({setGeneratedCoinSrc}) {
 
         setLoading(true);
         setImage(null);
+
+        socket?.emit('coin:generation:started');
 
         const prompt = AIPromptTextData
             .replaceAll('X1', state.x1.trim())
@@ -70,18 +133,22 @@ function CoinGeneration({setGeneratedCoinSrc}) {
                 throw new Error('No image was returned from OpenAI.');
             }
 
+            let imageSrc;
+
             if (generatedImage.b64_json) {
-                console.log(`data:image/png;base64,${generatedImage.b64_json}`)
-                setImage(
-                    `data:image/png;base64,${generatedImage.b64_json}`
-                );
-                setGeneratedCoinSrc(`data:image/png;base64,${generatedImage.b64_json}`);
+                imageSrc = `data:image/png;base64,${generatedImage.b64_json}`;
             } else if (generatedImage.url) {
-                setImage(generatedImage.url);
-                setGeneratedCoinSrc(generatedImage.url);
+                imageSrc = generatedImage.url;
             } else {
                 throw new Error('Unknown image response format.');
             }
+
+            setImage(imageSrc);
+            setGeneratedCoinSrc(imageSrc);
+            // Synchronize generated image with the other device
+            socket?.emit('coin:generation:completed', {
+                imageUrl: imageSrc,
+            });
 
         } catch (error) {
             console.error('OpenAI image generation error:', error);

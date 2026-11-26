@@ -296,6 +296,26 @@ const initializeSocket = (io) => {
             }
         });
 
+        socket.on('coin:generation:input', ({ x1, x2 } = {}) => {
+            socket.to(room).emit('coin:generation:input', { x1, x2 });
+        });
+
+        socket.on('coin:generation:started', () => {
+            socket.to(room).emit('coin:generation:started');
+        });
+
+        socket.on('coin:generation:completed', ({ imageUrl } = {}) => {
+            if (typeof imageUrl !== 'string') {
+                return;
+            }
+
+            socket.to(room).emit('coin:generation:completed', { imageUrl });
+        });
+
+        socket.on('coin:generation:failed', () => {
+            socket.to(room).emit('coin:generation:failed');
+        });
+
         socket.on('disconnect', () => {
             console.log(`Socket disconnected from ${room}`);
         });

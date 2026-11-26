@@ -24,6 +24,7 @@ const allowedOrigins = [
 
 const server = http.createServer(app);
 const io = new Server(server, {
+  maxHttpBufferSize: 10 * 1024 * 1024,
   cors: {
     origin: allowedOrigins,
     methods: ['GET', 'POST'],
