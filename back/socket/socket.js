@@ -48,7 +48,7 @@ const initializeSocket = (io) => {
         // Open the coin selection modal on both devices.
         socket.on('stage:modal:open', async ({ stageNumber } = {}, callback) => {
             try {
-                if (stageNumber < 0 && stageNumber > 9) {
+                if (stageNumber < 0 || stageNumber > 9) {
                     return callback?.({
                         success: false,
                         message: 'Invalid stage number',
@@ -64,8 +64,6 @@ const initializeSocket = (io) => {
                     `,
                     [journeyId, stageNumber]
                 );
-
-                console.log(result.rows)
 
                 if (!result.rowCount) {
                     return callback?.({
@@ -117,12 +115,11 @@ const initializeSocket = (io) => {
         });
 
         // Synchronize a selected or deselected coin.
-        socket.on(
-            'stage:coin:selected',
+        socket.on('stage:coin:selected',
             async ({ stageNumber, coinId } = {}, callback) => {
                 try {
                     if (
-                        (stageNumber < 0 &&
+                        (stageNumber < 0 ||
                             stageNumber > 9) &&
                             (
                                 coinId !== null &&
@@ -179,6 +176,84 @@ const initializeSocket = (io) => {
                 }
             }
         );
+
+        socket.on('journey:navigate', async ({ currentStep, route, state } = {}, callback) => {
+            try {
+                await pool.query(
+                    `UPDATE journeys
+                    SET current_step = $2
+                    WHERE id = $1`,
+                    [journeyId, currentStep]
+                );
+
+                io.to(room).emit('journey:navigate', {
+                    currentStep,
+                    route,
+                    state
+                });
+            } catch (error) {
+                console.error('Navigation sync failed:', error);
+            }
+        });
+
+        socket.on('journey:progress', async ({
+            stageNumber,
+            stepIndex,
+            audioStepIndex,
+        } = {}, callback) => {
+            try {
+                if (
+                    !Number.isInteger(stageNumber) ||
+                    stageNumber < 0 ||
+                    stageNumber > 9 ||
+                    !Number.isInteger(stepIndex) ||
+                    stepIndex < 1 ||
+                    stepIndex > 4 ||
+                    !Number.isInteger(audioStepIndex) ||
+                    audioStepIndex < 1 ||
+                    audioStepIndex > 3
+                ) {
+                    return callback?.({
+                        success: false,
+                        message: 'Invalid progress data',
+                    });
+                }
+
+                const result = await pool.query(
+                    `UPDATE journey_stages
+                    SET step_index = $3,
+                        audio_step_index = $4
+                    WHERE journey_id = $1
+                    AND stage_number = $2
+                    RETURNING step_index, audio_step_index`,
+                    [journeyId, stageNumber, stepIndex, audioStepIndex]
+                );
+
+                if (!result.rowCount) {
+                    return callback?.({
+                        success: false,
+                        message: 'Stage not found or locked',
+                    });
+                }
+
+                socket.to(room).emit('journey:progress', {
+                    stageNumber,
+                    stepIndex,
+                    audioStepIndex,
+                });
+
+                callback?.({ success: true });
+
+            } catch (error) {
+                console.error('Failed to save journey progress:', error);
+
+                callback?.({
+                    success: false,
+                    message: 'Failed to save progress',
+                });
+            }
+        });
+
 
         socket.on('disconnect', () => {
             console.log(`Socket disconnected from ${room}`);

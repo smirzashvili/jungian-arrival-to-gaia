@@ -1,13 +1,23 @@
 import React from 'react'
 import HomeButtonImg from '../assets/homeIcon.png'
 import { useNavigate } from 'react-router-dom'
+import { useSocket } from '../context/SocketContext';
 
 function HomeButton() { 
 
-  const navigate = useNavigate();
+  const { socket } = useSocket();
+
+  const handleHomeClick = () => {
+    debugger
+      socket?.emit('journey:navigate', {
+          currentStep: 'COIN_SELECTION',
+          route: '../coin-stages',
+          state: {},
+      });
+  };
 
   return (
-    <button className={`homeButton`} onClick={() => navigate('../coin-stages')}>
+    <button className={`homeButton`} onClick={handleHomeClick}>
       <img src={HomeButtonImg} />
     </button>
   )

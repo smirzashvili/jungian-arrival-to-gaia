@@ -7,6 +7,7 @@ import goddessesData from '../data/goddesses.js';
 import BackButton from '../components/BackButton.jsx';
 import nextButtonContentsData from '../data/nextButtonContents.js';
 import HomeButton from '../components/HomeButton.jsx';
+import { useSocket } from '../context/SocketContext';
 
 function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
     const [goddessData, setGoddessData] = useState(null);
@@ -17,11 +18,13 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
 
     const navigate = useNavigate();
     const location = useLocation();
-    
+    const { socket } = useSocket();
+
     const stepIndex = location.state?.stepIndex ?? 1;
+    const initialAudioStepIndex = location.state?.audioStep ?? 1;
 
     const [step, setStep] = useState(stepIndex);
-    const [audioStep, setAudioStep] = useState(1);
+    const [audioStep, setAudioStep] = useState(initialAudioStepIndex);
     const [isInitialStep, setIsInitialStep] = useState(true);
 
     const hasNotCompensatoryGoddess = location.pathname.includes('/10');
@@ -46,6 +49,59 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
         }
     }, [step])
 
+    useEffect(() => {
+        if (!socket) return;
+
+        const handleNavigate = ({ route, state }) => {
+            navigate(route, { state });
+        };
+
+        const handleProgress = ({
+            stageNumber,
+            stepIndex,
+            audioStepIndex,
+        }) => {
+            // Ignore progress belonging to another goddess stage.
+            if (stageNumber !== Number(index) - 1) return;
+
+            if(stepIndex === 1 || stepIndex === 3) {
+                setIsInitialStep(true);
+            } else {
+                setIsInitialStep(false);
+            }
+
+            setStep(stepIndex);
+            setAudioStep(audioStepIndex);
+            setIsNextButtonEnabled(false);
+        };
+
+        socket.on('journey:navigate', handleNavigate);
+        socket.on('journey:progress', handleProgress);
+
+        return () => {
+            socket.off('journey:navigate', handleNavigate);
+            socket.off('journey:progress', handleProgress);
+        };
+    }, [socket, navigate]);
+
+    const syncNavigate = (route, state = {}) => {
+        if (!socket) return;
+
+        socket.emit('journey:navigate', {
+            currentStep: state.stepIndex ?? step,
+            route,
+            state,
+        });
+    };
+
+    const syncProgress = (stepIndex, audioStepIndex) => {
+        socket?.emit('journey:progress', {
+            stageNumber: Number(index) - 1,
+            stepIndex,
+            audioStepIndex,
+        });
+    };
+
     const handleNextClick = () => {
         setIsInitialStep(false);
         setIsNextButtonEnabled(false);
@@ -62,19 +118,25 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
         }
         
         if(step === 4 && audioStep === 3) {
-            navigate('../coin-generation')
+            syncProgress(step, audioStep);
+            syncNavigate('../coin-generation');
             return;
         }
 
         const shouldChangeStep = (step === 1 || step === 3) || ((step === 2 || step === 4) && (audioStep !== 1 && audioStep !== 2));
         if(shouldChangeStep) {
             if(hasNotCompensatoryGoddess && step === 2 && audioStep === 3) {
-                navigate('../coin-generation')
+                syncProgress(step, audioStep);
+                syncNavigate('../coin-generation');
                 return;
             }
+            syncProgress(step + 1, 1);
+
             setStep(step + 1);
             setAudioStep(1);
         } else {
+            syncProgress(step, audioStep + 1);
+
             setAudioStep(audioStep + 1);
         }
     }
@@ -82,8 +144,11 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
     const handleBackClick = () => {
         setIsInitialStep(false);
         if(step === 1) {
-            navigate('../coin-stages')
+            syncProgress(1, 1);
+            syncNavigate('../coin-stages');
         } else {
+            syncProgress(step - 1, 1);
+
             setStep(step - 1);
             setAudioStep(1);
 

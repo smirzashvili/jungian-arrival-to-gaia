@@ -47,18 +47,30 @@ function CoinStages() {
       setActionStageIndex(stageNumber);
     };
 
+    const handleNavigate = ({ route, currentStep }) => {
+      if (!route) return
+
+      navigate(route, {
+          state: {
+              stepIndex: currentStep
+          }
+      })
+    }
+
     socket.on('stage:modal:open', handleModalOpen);
     socket.on('stage:modal:close', handleModalClose);
     socket.on('stage:coin:selected', handleCoinSelected);
     socket.on('stage:action:open', handleActionOpen);
+    socket.on('journey:navigate', handleNavigate);
 
     return () => {
       socket.off('stage:modal:open', handleModalOpen);
       socket.off('stage:modal:close', handleModalClose);
       socket.off('stage:coin:selected', handleCoinSelected);
       socket.off('stage:action:open', handleActionOpen);
+      socket.off('journey:navigate', handleNavigate);
     };
-  }, [socket, selectedCoins]);
+  }, [socket, selectedCoins, navigate]);
 
   const handleSelect = (index) => {
     socket?.emit('stage:modal:open', {
@@ -82,10 +94,9 @@ function CoinStages() {
   const handleNextStage = (stepIndex) => {
     if (actionStageIndex === null) return;
     // setSelectedStageIndex(null);
-    navigate(`../coin-stage-info/${actionStageIndex + 1}`, {
-      state: {
-          stepIndex
-      }
+    socket?.emit('journey:navigate', {
+      currentStep: stepIndex,
+      route: `../coin-stage-info/${actionStageIndex + 1}`,
     });
   }
 
