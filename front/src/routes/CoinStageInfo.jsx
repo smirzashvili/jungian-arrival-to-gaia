@@ -75,12 +75,21 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
             setIsNextButtonEnabled(false);
         };
 
+        const handleVideoScreen = ({ stageNumber, stepIndex }) => {
+            if (stageNumber !== Number(index) - 1) return;
+            if (stepIndex !== step) return;
+
+            setIsInitialStep(false);
+        };
+
         socket.on('journey:navigate', handleNavigate);
         socket.on('journey:progress', handleProgress);
+        socket.on('video:screen', handleVideoScreen);
 
         return () => {
             socket.off('journey:navigate', handleNavigate);
             socket.off('journey:progress', handleProgress);
+            socket.off('video:screen', handleVideoScreen);
         };
     }, [socket, navigate]);
 
@@ -176,8 +185,13 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
     }
 
     const handleInitialStepClick = () => {
+        socket?.emit('video:screen', {
+            stageNumber: Number(index) - 1,
+            stepIndex: step,
+        });
+
         setIsInitialStep(false);
-    }
+    };
 
   return (
     <div className='coinStageInfo'>
@@ -188,12 +202,12 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
             <video className='initialStepVideo' src={goddessData?.first.video2} alt="" onLoadedMetadata={(e) => {e.currentTarget.currentTime = 2;}} />
         </> :
         <div className='firstGoddessVideo'>
-           <VideoPlayer src={goddessData?.first.video1} onEnd={handleStepEnd} onLoadedMetadata={() => setIsNextButtonEnabled(true)} />
+           <VideoPlayer src={goddessData?.first.video1} onEnd={handleStepEnd} onLoadedMetadata={() => setIsNextButtonEnabled(true)} syncId={`stage-${index}-first-main`} />
         </div>
         : step === 2 ? <div className='firstGoddessInfo'>
             <div className='redLine'></div>
             <div className='videoContainer'>
-                <VideoPlayer src={goddessData?.first.video2} isAlwaysMuted={true} showPause={false} showReplay={false} onLoadedMetadata={() => {}} />
+                <VideoPlayer src={goddessData?.first.video2} isAlwaysMuted={true} showPause={false} showReplay={false} onLoadedMetadata={() => {}} syncId={`stage-${index}-first-background`} />
             </div>
             <AudioDescription 
                 audioBg={goddessData?.first.audioBg}
@@ -214,12 +228,12 @@ function CoinStageInfo({setActiveGoddessIndex, setCompletedGoddesses}) {
             <video className='initialStepVideo' src={goddessData?.second.video2} alt="" onLoadedMetadata={(e) => {e.currentTarget.currentTime = 2;}} />
         </> :
         <div className='secondGoddessVideo'>
-           <VideoPlayer src={goddessData?.second.video1} onEnd={handleStepEnd} onLoadedMetadata={() => setIsNextButtonEnabled(true)} />
+           <VideoPlayer src={goddessData?.second.video1} onEnd={handleStepEnd} onLoadedMetadata={() => setIsNextButtonEnabled(true)} syncId={`stage-${index}-second-main`} />
         </div>
         : <div className='secondGoddessInfo'>
             <div className='redLine'></div>
             <div className='videoContainer'>
-                <VideoPlayer src={goddessData?.second.video2} isAlwaysMuted={true} showPause={false} showReplay={false} onLoadedMetadata={() => {}} />
+                <VideoPlayer src={goddessData?.second.video2} isAlwaysMuted={true} showPause={false} showReplay={false} onLoadedMetadata={() => {}} syncId={`stage-${index}-second-background`} />
             </div>
             <AudioDescription 
                 audioBg={goddessData?.second.audioBg}

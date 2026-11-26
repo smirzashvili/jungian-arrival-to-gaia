@@ -6,6 +6,7 @@ import ReplayIcon from "../assets/replayIcon.png";
 import AudioIcon from "../assets/audioIcon.png";
 import AudioMutedIcon from "../assets/audioMutedIcon.png";
 import { useAudio } from "../context/AudioContext";
+import { useSocket } from "../context/SocketContext";
 
 export default function VideoPlayer({
     src,
@@ -13,6 +14,7 @@ export default function VideoPlayer({
     isAlwaysMuted = false,
     showPause = true,
     showReplay = true,
+    syncId,
     onLoadedMetadata
 }) {
     const [isPlaying, setIsPlaying] = useState(false);
@@ -20,9 +22,22 @@ export default function VideoPlayer({
     const [controlsVisible, setControlsVisible] = useState(true);
 
     const { isMuted } = useAudio();
+    const { socket } = useSocket();
 
     const videoRef = useRef(null);
     const hideControlsTimeout = useRef(null);
+    const applyingRemoteAction = useRef(false);
+
+    const emitVideoControl = (action) => {
+        if (!socket || !syncId || applyingRemoteAction.current) return;
+
+
+        socket.emit('video:control', {
+            videoId: syncId,
+            action,
+            currentTime: videoRef.current?.currentTime ?? 0,
+        });
+    };
 
     const showControls = () => {
         setControlsVisible(true);
@@ -40,7 +55,7 @@ export default function VideoPlayer({
         if (videoRef.current) {
             videoRef.current.muted = isAlwaysMuted ? true : isMuted;
         }
-    }, [isMuted]);
+    }, [isMuted, isAlwaysMuted]);
 
     useEffect(() => {
         if (!src || !videoRef.current) return;
@@ -53,6 +68,59 @@ export default function VideoPlayer({
 
         videoRef.current.load();
     }, [src]);
+
+    // Listen for playback actions from the other device.
+    useEffect(() => {
+        if (!socket || !syncId) return;
+        const handleRemoteControl = async ({
+            videoId,
+            action,
+            currentTime,
+        }) => {
+            if (videoId !== syncId || !videoRef.current) return;
+
+            const video = videoRef.current;
+
+            applyingRemoteAction.current = true;
+
+            try {
+                if (action === 'replay') {
+                    video.currentTime = 0;
+                    await video.play();
+                    setIsFinished(false);
+                    setIsPlaying(true);
+                }
+
+                if (action === 'play') {
+                    video.currentTime = currentTime;
+                    await video.play();
+                    setIsFinished(false);
+                    setIsPlaying(true);
+                }
+
+                if (action === 'pause') {
+                    video.currentTime = currentTime;
+                    video.pause();
+                    setIsPlaying(false);
+                    setControlsVisible(true);
+                }
+
+                if (action === 'seek') {
+                    video.currentTime = currentTime;
+                }
+            } catch (error) {
+                console.error('Remote video control failed:', error);
+            } finally {
+                applyingRemoteAction.current = false;
+            }
+        };
+
+        socket.on('video:control', handleRemoteControl);
+
+        return () => {
+            socket.off('video:control', handleRemoteControl);
+        };
+    }, [socket, syncId]);
 
     useEffect(() => {
         return () => {
@@ -68,6 +136,10 @@ export default function VideoPlayer({
 
             setIsPlaying(true);
             setIsFinished(false);
+
+            // if (!applyingRemoteAction.current) {
+            //     emitVideoControl('play');
+            // }
 
             clearTimeout(hideControlsTimeout.current);
 
@@ -89,6 +161,7 @@ export default function VideoPlayer({
             setIsFinished(false);
 
             showControls();
+            emitVideoControl('play');
         } catch (err) {
             console.log("play error:", err);
         }
@@ -101,6 +174,7 @@ export default function VideoPlayer({
         setControlsVisible(true);
 
         clearTimeout(hideControlsTimeout.current);
+        emitVideoControl('pause');
     };
 
     const handleReplay = async () => {
@@ -114,6 +188,7 @@ export default function VideoPlayer({
             setIsPlaying(true);
 
             showControls();
+            emitVideoControl('replay');
         } catch (err) {
             console.log("play error:", err);
         }

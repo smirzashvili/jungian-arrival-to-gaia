@@ -254,6 +254,47 @@ const initializeSocket = (io) => {
             }
         });
 
+        socket.on('video:screen', ({ stageNumber, stepIndex } = {}) => {
+            if (
+                !Number.isInteger(stageNumber) ||
+                stageNumber < 0 ||
+                stageNumber > 9 ||
+                ![1, 3].includes(stepIndex)
+            ) {
+                return;
+            }
+
+            socket.to(room).emit('video:screen', {
+                stageNumber,
+                stepIndex,
+            });
+        });
+
+        socket.on('video:control', ({ videoId, action, currentTime } = {}) => {
+            try {
+                console.log('heres')
+                const validActions = ['play', 'pause', 'replay', 'seek'];
+
+                if (
+                    typeof videoId !== 'string' ||
+                    !validActions.includes(action) ||
+                    !Number.isFinite(currentTime) ||
+                    currentTime < 0
+                ) {
+                    return;
+                }
+                console.log('heresa')
+
+                // Synchronize with the other device only.
+                socket.to(room).emit('video:control', {
+                    videoId,
+                    action,
+                    currentTime,
+                });
+            } catch (error) {
+                console.error('Video synchronization failed:', error);
+            }
+        });
 
         socket.on('disconnect', () => {
             console.log(`Socket disconnected from ${room}`);
