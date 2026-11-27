@@ -319,6 +319,19 @@ const initializeSocket = (io) => {
         socket.on('disconnect', () => {
             console.log(`Socket disconnected from ${room}`);
         });
+
+        socket.on('final:input', ({ formData, clientName } = {}) => {
+            socket.to(room).emit('final:input', {
+                formData,
+                clientName,
+            });
+        });
+
+        socket.on('final:screen', ({ hasDone } = {}) => {
+            if (typeof hasDone !== 'boolean') return;
+
+            socket.to(room).emit('final:screen', { hasDone });
+        });
     });
 };
 

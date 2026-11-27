@@ -7,13 +7,15 @@ function HomeButton() {
 
   const { socket } = useSocket();
 
+    const navigate = useNavigate();
+  
   const handleHomeClick = () => {
-    debugger
-      socket?.emit('journey:navigate', {
-          currentStep: 'COIN_SELECTION',
-          route: '../coin-stages',
-          state: {},
-      });
+    navigate('../coin-stages');
+    socket?.emit('journey:navigate', {
+        currentStep: 'COIN_SELECTION',
+        route: '../coin-stages',
+        state: {},
+    });
   };
 
   return (

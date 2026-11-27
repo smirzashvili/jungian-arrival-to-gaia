@@ -59,15 +59,22 @@ function CoinGeneration({setGeneratedCoinSrc}) {
             applyingRemoteUpdate.current = false;
         };
 
+        const handleJourneyNavigate = ({ route, state } = {}) => {
+            if (!route) return;
+
+            navigate(route, { state });
+        };
+
         socket.on('coin:generation:input', handleRemoteInput);
+        socket.on('journey:navigate', handleJourneyNavigate);
 
         return () => {
             socket.off('coin:generation:input', handleRemoteInput);
+            socket.off('journey:navigate', handleJourneyNavigate);
         };
     }, [socket]);
 
     useEffect(() => {
-        debugger
         if (!socket) return;
 
         const handleGenerationStarted = () => {
@@ -247,7 +254,13 @@ function CoinGeneration({setGeneratedCoinSrc}) {
                 <HomeButton />
 
                 <NextButton
-                    onClick={() => navigate('../qa')}
+                    onClick={() => {
+                        socket?.emit('journey:navigate', {
+                            currentStep: 'QA',
+                            route: '../qa',
+                            state: {},
+                        });
+                    }}
                     isEnabled={image ? true : false}
                     style={{ position: 'static' }}
                 />

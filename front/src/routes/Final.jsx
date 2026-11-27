@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import BackButton from '../components/BackButton';
 import NextButton from '../components/NextButton';
 import DoneButton from '../components/DoneButton';
@@ -6,6 +6,7 @@ import backgroundSymbolImg from '../assets/backgroundSymbol.png'
 import { useNavigate } from 'react-router-dom';
 import HomeButton from '../components/HomeButton';
 import sampleImg from '../assets/coinStages/3.1.png'
+import { useSocket } from '../context/SocketContext';
 
 function Final({completedGoddesses, generatedCoinSrc}) {
   const [hasDone, setHasDone] = useState(false);
@@ -20,15 +21,61 @@ function Final({completedGoddesses, generatedCoinSrc}) {
   });
 
   const navigate = useNavigate();
+  const { socket } = useSocket();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    const updatedFormData = {
+        ...formData,
+        [name]: value,
+    };
+
+    setFormData(updatedFormData);
+
+    socket?.emit('final:input', {
+        formData: updatedFormData,
+        clientName,
+    });
   };
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleRemoteInput = ({ formData, clientName } = {}) => {
+      if (formData) setFormData(formData);
+      if (typeof clientName === 'string') setClientName(clientName);
+    };
+
+    const handleRemoteScreen = ({ hasDone } = {}) => {
+      if (typeof hasDone === 'boolean') {
+        setHasDone(hasDone);
+      }
+    };
+
+    socket.on('final:input', handleRemoteInput);
+    socket.on('final:screen', handleRemoteScreen);
+
+    return () => {
+      socket.off('final:input', handleRemoteInput);
+      socket.off('final:screen', handleRemoteScreen);
+    };
+  }, [socket]);
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleJourneyNavigate = ({ route, state } = {}) => {
+        if (!route) return;
+        navigate(route, { state });
+    };
+
+    socket.on('journey:navigate', handleJourneyNavigate);
+
+    return () => {
+        socket.off('journey:navigate', handleJourneyNavigate);
+    };
+  }, [socket, navigate]);
 
   const {
     action,
@@ -40,18 +87,22 @@ function Final({completedGoddesses, generatedCoinSrc}) {
 
   const handleBackClick = () => {
     if(!hasDone) {
-      navigate('../coinGeneration');
+      const route = '../coin-generation';
+
+      socket?.emit('journey:navigate', {
+          currentStep: 'COIN_GENERATION',
+          route,
+          state: {},
+      });
     } else {
       setHasDone(false);
+      socket?.emit('final:screen', { hasDone: false });
     }
-  };
-
-  const handleNextClick = () => {
-    setHasDone(true);
   };
 
   const handleDoneClick = () => {
     setHasDone(true);
+    socket?.emit('final:screen', { hasDone: true });
   }
 
   const handleDownloadPDF = async () => {
@@ -264,7 +315,15 @@ function Final({completedGoddesses, generatedCoinSrc}) {
                     <input 
                       type="text" 
                       value={clientName} 
-                      onChange={(e) => setClientName(e.target.value)} 
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        setClientName(value);
+
+                        socket?.emit('final:input', {
+                            formData,
+                            clientName: value,
+                        });
+                      }} 
                       placeholder="Enter Here..." 
                       autoComplete="off"
                     /> 
