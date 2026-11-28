@@ -1788,30 +1788,28 @@ button, a {
   }
 }
 
-@media print {
-  .final {
-    overflow-y: hidden !important;
-    background-image: none !important;
-    align-items: flex-start !important;
-  }
-  .final .controlButtons {
-    display: none !important;
-  }
-  .final .backgroundSymbol {
-    display: none !important;
-  }
-  .final .box {
-    width: 80% !important;
-  }
-  .final .goddessesContainer {
-    display: flex !important;
-  }
-  .final .generatedCoin {
-    display: unset !important;
-  }
-  .final .signature-input-container {
-    display: none !important;
-  }
+.final.pdf-export {
+  overflow-y: hidden !important;
+  background-image: none !important;
+  align-items: flex-start !important;
+}
+.final.pdf-export .controlButtons {
+  display: none !important;
+}
+.final.pdf-export .backgroundSymbol {
+  display: none !important;
+}
+.final.pdf-export .box {
+  width: 80% !important;
+}
+.final.pdf-export .goddessesContainer {
+  display: flex !important;
+}
+.final.pdf-export .generatedCoin {
+  display: unset !important;
+}
+.final.pdf-export .signature-input-container {
+  display: none !important;
 }
 
 .fullscreenButton {

@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { pool } from '../db/index.js';
+import { uploadCoinToR2, uploadPdfToR2 } from '../utils/r2.js';
 
 const initializeSocket = (io) => {
     io.use(async (socket, next) => {
@@ -304,12 +305,34 @@ const initializeSocket = (io) => {
             socket.to(room).emit('coin:generation:started');
         });
 
-        socket.on('coin:generation:completed', ({ imageUrl } = {}) => {
+        socket.on('coin:generation:completed', async ({ imageUrl } = {}, callback) => {
             if (typeof imageUrl !== 'string') {
                 return;
             }
 
-            socket.to(room).emit('coin:generation:completed', { imageUrl });
+            const permanentImageUrl = await uploadCoinToR2(imageUrl);
+
+            await pool.query(
+                `INSERT INTO generated_coins (journey_id, file_url)
+                VALUES ($1, $2)
+                ON CONFLICT (journey_id)
+                DO UPDATE SET
+                    file_url = EXCLUDED.file_url,
+                    created_at = NOW()`,
+                [journeyId, permanentImageUrl]
+            );
+
+            // Send permanent URL to the other device
+            socket.to(room).emit('coin:generation:completed', {
+                imageUrl: permanentImageUrl,
+            });
+
+            socket.to(room).emit('coin:generation:completed', { imageUrl: permanentImageUrl });
+
+            callback?.({
+                success: true,
+                imageUrl: permanentImageUrl,
+            });
         });
 
         socket.on('coin:generation:failed', () => {
@@ -331,6 +354,49 @@ const initializeSocket = (io) => {
             if (typeof hasDone !== 'boolean') return;
 
             socket.to(room).emit('final:screen', { hasDone });
+        });
+
+        socket.on('final:pdf:save', async ({ pdfBase64 } = {}, callback) => {
+            try {
+                console.log('heeeeeeeeeeeeeeeere')
+                if (typeof pdfBase64 !== 'string') {
+                    throw new Error('Invalid PDF data');
+                }
+
+                const pdfUrl = await uploadPdfToR2(pdfBase64);
+
+                await pool.query(
+                    `INSERT INTO generated_pdfs (journey_id, file_url)
+                    VALUES ($1, $2)
+                    ON CONFLICT (journey_id)
+                    DO UPDATE SET
+                        file_url = EXCLUDED.file_url,
+                        created_at = NOW()`,
+                    [journeyId, pdfUrl]
+                );
+
+                console.log(pdfUrl)
+                // Notify the other connected device.
+                socket.to(room).emit('pdf:generation:completed', {
+                    pdfUrl,
+                });
+
+                // Return the permanent URL to the device that requested the upload.
+                callback?.({
+                    success: true,
+                    pdfUrl,
+                });
+
+            } catch (error) {
+                console.error('PDF upload failed:', error);
+
+                socket.to(room).emit('pdf:generation:failed');
+
+                callback?.({
+                    success: false,
+                    message: 'Failed to generate or save PDF.',
+                });
+            }
         });
     });
 };

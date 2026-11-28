@@ -22,7 +22,7 @@ export const SocketProvider = ({ children, sessionToken }) => {
     useEffect(() => {
         if (!sessionToken) return;
 
-        const newSocket = io('http://192.168.0.100:3001', {
+        const newSocket = io('http://localhost:3001', {
         // const newSocket = io('http://localhost:3001', {
             auth: {
                 sessionToken,

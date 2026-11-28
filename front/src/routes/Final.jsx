@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import BackButton from '../components/BackButton';
 import NextButton from '../components/NextButton';
 import DoneButton from '../components/DoneButton';
@@ -7,10 +7,14 @@ import { useNavigate } from 'react-router-dom';
 import HomeButton from '../components/HomeButton';
 import sampleImg from '../assets/coinStages/3.1.png'
 import { useSocket } from '../context/SocketContext';
+import html2pdf from 'html2pdf.js';
 
 function Final({completedGoddesses, generatedCoinSrc}) {
   const [hasDone, setHasDone] = useState(false);
   const [clientName, setClientName] = useState('');
+
+  const printRef = useRef(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   const [formData, setFormData] = useState({
     action: '',
@@ -105,15 +109,59 @@ function Final({completedGoddesses, generatedCoinSrc}) {
     socket?.emit('final:screen', { hasDone: true });
   }
 
-  const handleDownloadPDF = async () => {
-    document.documentElement.style.setProperty('--app-scale', .45);
+  const generatePdfBase64 = async () => {
+    const blob = await html2pdf()
+      .set({
+        margin: 0,
+        filename: 'commitment-contract.pdf',
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      })
+      .from(printRef.current)
+      .outputPdf('blob');
 
-    window.print();
-    window.dispatchEvent(new Event('resize'));
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result.split(',')[1]); // strip "data:application/pdf;base64,"
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  };
+
+  const handleDownloadPDF = async () => {
+    if (!socket || isSaving) return;
+
+    try {
+      setIsSaving(true);
+
+      // 2. Wait for React to commit and the browser to paint the new styles
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve))
+      );
+
+      const pdfBase64 = await generatePdfBase64();
+
+      // .timeout() makes the callback's first arg an error if the server never acks
+      socket.timeout(60000).emit('final:pdf:save', { pdfBase64 }, (err, response) => {
+        setIsSaving(false);
+
+        if (err || !response?.success) {
+          console.error('PDF save failed', err || response?.message);
+          return;
+        }
+
+        // Optionally open/download it:
+        window.open(response.pdfUrl, '_blank');
+      });
+    } catch (error) {
+      console.error('PDF generation failed:', error);
+      setIsSaving(false);
+    }
   };
 
   return (
-    <div className="final">
+    <div className={`final ${isSaving ? 'pdf-export' : ''}`} ref={printRef}>
 
       <img className='backgroundSymbol' src={backgroundSymbolImg} />
 
@@ -354,7 +402,7 @@ function Final({completedGoddesses, generatedCoinSrc}) {
           <DoneButton
             onClick={handleDownloadPDF}
             isEnabled={clientName.trim().length > 0}
-            textContent={'DOWNLOAD PDF'}
+            textContent={isSaving ? 'SAVING...' : 'DOWNLOAD PDF'}
             style={{ position: 'static' }}
           />
         )}

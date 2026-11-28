@@ -114,7 +114,7 @@ function Dashboard() {
                         <div className="actions">
                             {journey.generatedCoinSrc ? 
                                 <button>
-                                    <a href={journey.generatedCoinSrc}>Open</a>
+                                    <a href={journey.generatedCoinSrc} target='_blank'>Open</a>
                                 </button> 
                             : "—"}
                         </div>
@@ -122,7 +122,7 @@ function Dashboard() {
                         <div className="actions">
                             {journey.generatedPDFSrc ? 
                                 <button>
-                                    <a href={journey.generatedPDFSrc}>Open</a>
+                                    <a href={journey.generatedPDFSrc} target='_blank'>Open</a>
                                 </button> 
                             : "—"}
                         </div>

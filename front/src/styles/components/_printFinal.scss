@@ -1,5 +1,5 @@
 .final {
-    @media print {
+    &.pdf-export {
         overflow-y: hidden!important;
         background-image: none!important;
         align-items: flex-start!important;

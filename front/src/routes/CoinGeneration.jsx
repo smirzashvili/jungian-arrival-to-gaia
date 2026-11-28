@@ -150,12 +150,19 @@ function CoinGeneration({setGeneratedCoinSrc}) {
                 throw new Error('Unknown image response format.');
             }
 
-            setImage(imageSrc);
-            setGeneratedCoinSrc(imageSrc);
-            // Synchronize generated image with the other device
-            socket?.emit('coin:generation:completed', {
-                imageUrl: imageSrc,
-            });
+            socket?.emit(
+                'coin:generation:completed',
+                { imageUrl: imageSrc },
+                (response) => {
+                    if (!response?.success) {
+                        alert(response?.message || 'Failed to save generated coin.');
+                        return;
+                    }
+
+                    setImage(response.imageUrl);
+                    setGeneratedCoinSrc(response.imageUrl);
+                }
+            );
 
         } catch (error) {
             console.error('OpenAI image generation error:', error);

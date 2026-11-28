@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-// const baseUrl = 'http://localhost:3001' // ""
-const baseUrl = 'http://192.168.0.100:3001'
+const baseUrl = 'http://localhost:3001' // ""
+// const baseUrl = 'http://192.168.0.100:3001'
 
 export const createJourney = async (data) => {
     try {
