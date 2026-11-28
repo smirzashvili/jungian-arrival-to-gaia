@@ -42,6 +42,56 @@ const initializeSocket = (io) => {
         const journeyId = socket.data.journeyId;
         const room = `journey:${journeyId}`;
 
+        const routeStepMap = [
+            {
+                path: '/coin-stages',
+                step: 'COIN_SELECTION',
+            },
+            {
+                path: '/coin-stage-info/',
+                step: 'INTRODUCING_GODDESES',
+            },
+            {
+                path: '/coin-generation',
+                step: 'COIN_GENERATION',
+            },
+            {
+                path: '/qa',
+                step: 'FINAL_FORM',
+            },
+        ];
+
+        const updateJourneyStep = async (route) => {
+            console.log(route);
+
+            const normalizedRoute = route.startsWith('../')
+                ? route.replace('../', '/')
+                : route;
+
+            const matchedRoute = routeStepMap.find(({ path }) =>
+                normalizedRoute === path ||
+                normalizedRoute.startsWith(path)
+            );
+
+            if (!matchedRoute) {
+                throw new Error(`Invalid journey route: ${route}`);
+            }
+
+            console.log({
+                route,
+                matchedRoute,
+                valueToSave: matchedRoute?.step,
+            });
+
+            await pool.query(
+                `UPDATE journeys
+                SET current_step = $2,
+                    updated_at = NOW()
+                WHERE id = $1`,
+                [journeyId, matchedRoute.step]
+            );
+        };
+
         socket.join(room);
 
         console.log(`Socket connected to ${room}`);
@@ -180,12 +230,7 @@ const initializeSocket = (io) => {
 
         socket.on('journey:navigate', async ({ currentStep, route, state } = {}, callback) => {
             try {
-                await pool.query(
-                    `UPDATE journeys
-                    SET current_step = $2
-                    WHERE id = $1`,
-                    [journeyId, currentStep]
-                );
+                await updateJourneyStep(route);
 
                 io.to(room).emit('journey:navigate', {
                     currentStep,
@@ -255,7 +300,7 @@ const initializeSocket = (io) => {
             }
         });
 
-        socket.on('video:screen', ({ stageNumber, stepIndex } = {}) => {
+        socket.on('video:screen', async ({ stageNumber, stepIndex } = {}) => {
             if (
                 !Number.isInteger(stageNumber) ||
                 stageNumber < 0 ||
@@ -273,7 +318,6 @@ const initializeSocket = (io) => {
 
         socket.on('video:control', ({ videoId, action, currentTime } = {}) => {
             try {
-                console.log('heres')
                 const validActions = ['play', 'pause', 'replay', 'seek'];
 
                 if (
@@ -284,7 +328,6 @@ const initializeSocket = (io) => {
                 ) {
                     return;
                 }
-                console.log('heresa')
 
                 // Synchronize with the other device only.
                 socket.to(room).emit('video:control', {
@@ -358,12 +401,13 @@ const initializeSocket = (io) => {
 
         socket.on('final:pdf:save', async ({ pdfBase64 } = {}, callback) => {
             try {
-                console.log('heeeeeeeeeeeeeeeere')
-                if (typeof pdfBase64 !== 'string') {
+                if (!pdfBase64 || typeof pdfBase64 !== 'string') {
                     throw new Error('Invalid PDF data');
                 }
 
-                const pdfUrl = await uploadPdfToR2(pdfBase64);
+                const pdfBuffer = Buffer.from(pdfBase64, 'base64');
+
+                const pdfUrl = await uploadPdfToR2(pdfBuffer);
 
                 await pool.query(
                     `INSERT INTO generated_pdfs (journey_id, file_url)
@@ -375,26 +419,28 @@ const initializeSocket = (io) => {
                     [journeyId, pdfUrl]
                 );
 
-                console.log(pdfUrl)
-                // Notify the other connected device.
-                socket.to(room).emit('pdf:generation:completed', {
-                    pdfUrl,
-                });
+                // Mark the journey as completed.
+                await pool.query(
+                    `UPDATE journeys
+                    SET status = 'COMPLETED',
+                        completed_at = NOW()
+                    WHERE id = $1`,
+                    [journeyId]
+                );
 
-                // Return the permanent URL to the device that requested the upload.
+                socket.to(room).emit('final:pdf:completed', { pdfUrl });
+
                 callback?.({
                     success: true,
                     pdfUrl,
                 });
 
             } catch (error) {
-                console.error('PDF upload failed:', error);
-
-                socket.to(room).emit('pdf:generation:failed');
+                console.error('PDF saving failed:', error);
 
                 callback?.({
                     success: false,
-                    message: 'Failed to generate or save PDF.',
+                    message: 'Failed to save PDF.',
                 });
             }
         });

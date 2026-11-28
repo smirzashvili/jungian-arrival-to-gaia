@@ -101,8 +101,6 @@ const loadState = async (db, journeyId) => {
 
 export const getSessionState = async (req, res) => {
     try {
-        let a =await loadState(pool, req.journeyId)
-        console.log(a)
         res.json(await loadState(pool, req.journeyId));
     } catch (error) {
         console.error(error);
@@ -193,6 +191,8 @@ export const saveProgress = async (req, res) => {
     if (!VALID_STEPS.includes(currentStep)) {
         return res.status(400).json({ message: 'Invalid step' });
     }
+
+    console.log('erherherhehrer')
 
     try {
         await pool.query(

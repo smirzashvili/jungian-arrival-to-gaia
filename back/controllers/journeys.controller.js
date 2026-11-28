@@ -4,8 +4,6 @@ import { pool } from '../db/index.js';
 export const createJourney = async (req, res) => {
     const { firstName, lastName } = req.body;
 
-    console.log(firstName, lastName)
-
     if (!firstName || !lastName) {
         return res.status(400).json({
             message: 'First name and last name are required',
@@ -116,42 +114,24 @@ export const createJourney = async (req, res) => {
 export const getJourneys = async (req, res) => {
     try {
         const result = await pool.query(`
-            SELECT
+           SELECT
                 j.id,
-
-                CONCAT(c.first_name, ' ', c.last_name) AS "clientName",
-
+                j.client_id AS "clientId",
+                CONCAT_WS(' ', c.first_name, c.last_name) AS "clientName",
                 j.status,
-
-                j.current_stage AS stage,
-
+                j.current_stage AS "stage",
                 j.current_step AS "currentStep",
-
                 j.created_at AS "createdAt",
-
                 j.completed_at AS "completedAt",
-
-                sat.token_hash AS "sessionToken",
-
                 gc.file_url AS "generatedCoinSrc",
-
                 gp.file_url AS "generatedPDFSrc"
-
             FROM journeys j
-
-            JOIN clients c
+            LEFT JOIN clients c
                 ON c.id = j.client_id
-
-            LEFT JOIN session_access_tokens sat
-                ON sat.journey_id = j.id
-                AND sat.revoked_at IS NULL
-
             LEFT JOIN generated_coins gc
                 ON gc.journey_id = j.id
-
             LEFT JOIN generated_pdfs gp
                 ON gp.journey_id = j.id
-
             ORDER BY j.created_at DESC
         `);
 

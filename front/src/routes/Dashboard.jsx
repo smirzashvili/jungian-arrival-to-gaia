@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import * as api from '../api/api';
@@ -12,7 +13,6 @@ function Dashboard() {
         const loadJourneys = async () => {
             try {
                 const data = await api.getJourneys();
-
                 setJourneys(data);
             } catch (error) {
                 console.error('Failed to load journeys:', error);
@@ -24,29 +24,40 @@ function Dashboard() {
         loadJourneys();
     }, []);
 
-    const handleCopy = async (token) => {
+    const formatDate = (date) => {
+        if (!date) return '—';
 
-        const textToCopy = `${window.location.origin}/session/${token}/coin-stages`;
+        return new Intl.DateTimeFormat('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+        }).format(new Date(date));
+    };
+
+    const handleCopy = async (token) => {
+        const textToCopy =
+            `${window.location.origin}/session/${token}/coin-stages`;
 
         try {
             if (navigator.clipboard && window.isSecureContext) {
                 await navigator.clipboard.writeText(textToCopy);
             } else {
-                // Fallback for insecure contexts (http over LAN IP, etc.)
                 const textarea = document.createElement('textarea');
                 textarea.value = textToCopy;
                 textarea.style.position = 'fixed';
                 textarea.style.opacity = '0';
+
                 document.body.appendChild(textarea);
-                textarea.focus();
                 textarea.select();
                 document.execCommand('copy');
                 document.body.removeChild(textarea);
             }
-        } catch (err) {
-            console.error('Failed to copy:', err);
+        } catch (error) {
+            console.error('Failed to copy:', error);
         }
-    }
+    };
 
     return (
         <div className="dashboard">
@@ -56,16 +67,14 @@ function Dashboard() {
                     <p>Manage your coaching journeys</p>
                 </div>
 
-                <button
-                    onClick={() => navigate(-1)}
-                >
+                <button onClick={() => navigate(-1)}>
                     <span>{`<`}</span>
                     Go Back
                 </button>
             </header>
 
             <main className="table">
-                <div className='table-header'>
+                <div className="table-header">
                     <div>Client</div>
                     <div>Status</div>
                     <div>Stage</div>
@@ -76,40 +85,53 @@ function Dashboard() {
                     <div>Generated PDF</div>
                     <div>Session Link</div>
                 </div>
-                {journeys.map((journey) => (
-                    <div
-                        className="table-row"
-                        key={journey.id}
-                    >
-                        <div className="client">
-                            {journey.clientName}
-                        </div>
 
-                        <div>
-                            <span
-                                className={`status status--${journey.status.toLowerCase()}`}
-                            >
-                                {journey.status}
-                            </span>
-                        </div>
+                {isLoading ? (
+                    <div className="empty-state">
+                        Loading journeys...
+                    </div>
+                ) : journeys.length === 0 ? (
+                    <div className="empty-state">
+                        No journeys found.
+                    </div>
+                ) : (
+                    journeys.map((journey) => (
+                        <div
+                            className="table-row"
+                            key={journey.id}
+                        >
+                            <div className="client">
+                                {journey.clientName || '—'}
+                            </div>
 
-                        <div>
-                            {journey.stage
-                                ? `Stage ${journey.stage}`
-                                : '—'}
-                        </div>
+                            <div>
+                                <span
+                                    className={`status status--${(
+                                        journey.status || 'unknown'
+                                    ).toLowerCase()}`}
+                                >
+                                    {journey.status || 'Unknown'}
+                                </span>
+                            </div>
 
-                        <div>
-                            {journey.currentStep || '—'}
-                        </div>
+                            <div>
+                                {journey.stage !== null &&
+                                journey.stage !== undefined
+                                    ? `Stage ${Number(journey.stage) + 1}`
+                                    : '—'}
+                            </div>
 
-                        <div>
-                            {journey.createdAt}
-                        </div>
+                            <div>
+                                {journey.currentStep || '—'}
+                            </div>
 
-                        <div>
-                            {journey.completedAt || '—'}
-                        </div>
+                            <div>
+                                {formatDate(journey.createdAt)}
+                            </div>
+
+                            <div>
+                                {formatDate(journey.completedAt)}
+                            </div>
 
                         <div className="actions">
                             {journey.generatedCoinSrc ? 
@@ -127,15 +149,19 @@ function Dashboard() {
                             : "—"}
                         </div>
 
-                        <div className="actions">
-                            <button
-                                onClick={() => handleCopy(journey.sessionToken)}
-                            >
-                                Copy Link
-                            </button>
+                            <div className="actions">
+                                <button
+                                    onClick={() =>
+                                        handleCopy(journey.sessionToken)
+                                    }
+                                    disabled={!journey.sessionToken}
+                                >
+                                    Copy Link
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    ))
+                )}
             </main>
         </div>
     );
