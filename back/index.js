@@ -12,6 +12,11 @@ import { pool } from './db/index.js';
 import JourneysRouter from './routes/journeys.route.js';
 import SessionsRouter from './routes/sessions.route.js';
 import initializeSocket from './socket/socket.js';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express()
 
@@ -60,6 +65,11 @@ app.use(express.json())
 app.use(cookieParser());
 app.use(compression())
 
+app.use('/static', express.static(path.join(__dirname, '/build/static')));
+app.use(express.static(path.join(__dirname, '/build/static')));
+app.use(express.static(path.join(__dirname, '/build/static/css')));
+app.use(express.static(path.join(__dirname, '/build/static/js')));
+
 app.use('/api/journeys', JourneysRouter);
 app.use('/api/sessions', SessionsRouter)
 
@@ -74,6 +84,14 @@ app.use('/api/sessions', SessionsRouter)
 // });
 
 initializeSocket(io);
+
+const buildPath = path.join(__dirname, 'build');
+
+app.use(express.static(buildPath));
+
+app.get('/{*splat}', (req, res) => {
+    res.sendFile(path.join(buildPath, 'index.html'));
+});
 
 async function startServer() {
     try {

@@ -121,7 +121,7 @@ function CoinGeneration({setGeneratedCoinSrc}) {
 
         try {
             const openai = new OpenAI({
-                apiKey: import.meta.env.VITE_OPENAI_API_KEY,
+                apiKey: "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",
                 dangerouslyAllowBrowser: true,
             });
 

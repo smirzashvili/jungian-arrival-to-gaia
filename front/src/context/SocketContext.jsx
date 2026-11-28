@@ -22,7 +22,7 @@ export const SocketProvider = ({ children, sessionToken }) => {
     useEffect(() => {
         if (!sessionToken) return;
 
-        const newSocket = io('http://localhost:3001', {
+        const newSocket = io(import.meta.env.VITE_API_URL || window.location.origin, {
         // const newSocket = io('http://localhost:3001', {
             auth: {
                 sessionToken,
