@@ -65,10 +65,10 @@ app.use(express.json())
 app.use(cookieParser());
 app.use(compression())
 
-app.use('/static', express.static(path.join(__dirname, '/build/static')));
-app.use(express.static(path.join(__dirname, '/build/static')));
-app.use(express.static(path.join(__dirname, '/build/static/css')));
-app.use(express.static(path.join(__dirname, '/build/static/js')));
+app.use('/static', express.static(path.join(__dirname, '/dist/static')));
+app.use(express.static(path.join(__dirname, '/dist/static')));
+app.use(express.static(path.join(__dirname, '/dist/static/css')));
+app.use(express.static(path.join(__dirname, '/dist/static/js')));
 
 app.use('/api/journeys', JourneysRouter);
 app.use('/api/sessions', SessionsRouter)
@@ -85,7 +85,7 @@ app.use('/api/sessions', SessionsRouter)
 
 initializeSocket(io);
 
-const buildPath = path.join(__dirname, 'build');
+const buildPath = path.join(__dirname, 'dist');
 
 app.use(express.static(buildPath));
 
