@@ -11,6 +11,7 @@ import http from 'http';
 import { pool } from './db/index.js';
 import JourneysRouter from './routes/journeys.route.js';
 import SessionsRouter from './routes/sessions.route.js';
+import CoinsRouter from './routes/coins.route.js';
 import initializeSocket from './socket/socket.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -22,9 +23,9 @@ const app = express()
 
 const allowedOrigins = [
   'http://localhost:5173',
-  'http://localhost:5174',
+  'http://localhost:3001',
   'http://192.168.0.100:5173',
-  'http://192.168.0.100:5174',
+  'http://192.168.0.100:3001',
 ];
 
 const server = http.createServer(app);
@@ -65,27 +66,28 @@ app.use(express.json())
 app.use(cookieParser());
 app.use(compression())
 
-app.use('/static', express.static(path.join(__dirname, '/dist/static')));
-app.use(express.static(path.join(__dirname, '/dist/static')));
-app.use(express.static(path.join(__dirname, '/dist/static/css')));
-app.use(express.static(path.join(__dirname, '/dist/static/js')));
+app.use('/static', express.static(path.join(__dirname, '/build/static')));
+app.use(express.static(path.join(__dirname, '/build/static')));
+app.use(express.static(path.join(__dirname, '/build/static/css')));
+app.use(express.static(path.join(__dirname, '/build/static/js')));
 
 app.use('/api/journeys', JourneysRouter);
 app.use('/api/sessions', SessionsRouter)
+app.use('/api/coins', CoinsRouter);
 
 // app.use('/api/users', UsersRouter)
 
 // const __filename = fileURLToPath(import.meta.url);
 // const __dirname = path.dirname(__filename);
-// app.use(express.static(path.join(__dirname, 'dist')));
+// app.use(express.static(path.join(__dirname, 'build')));
 
 // app.get('/*', (req, res) => {
-//   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+//   res.sendFile(path.join(__dirname, 'build', 'index.html'));
 // });
 
 initializeSocket(io);
 
-const buildPath = path.join(__dirname, 'dist');
+const buildPath = path.join(__dirname, 'build');
 
 app.use(express.static(buildPath));
 

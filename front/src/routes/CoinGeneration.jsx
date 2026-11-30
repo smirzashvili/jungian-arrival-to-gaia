@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import OpenAI from 'openai';
 import AIPromptTextData from '../data/AIPromptText';
 import backgroundSymbolImg from '../assets/backgroundSymbol.png';
 import { useNavigate } from 'react-router-dom';
 import NextButton from '../components/NextButton';
 import HomeButton from '../components/HomeButton';
 import { useSocket } from '../context/SocketContext';
+import * as api from '../api/api.js'
 
 function CoinGeneration({setGeneratedCoinSrc}) {
     const [isGenerateButtonEnabled, setIsGenerateButtonEnabled] = useState(false);
@@ -120,34 +120,12 @@ function CoinGeneration({setGeneratedCoinSrc}) {
             .replaceAll('X2', state.x2.trim());
 
         try {
-            const openai = new OpenAI({
-                apiKey: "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",
-                dangerouslyAllowBrowser: true,
-            });
+            const result = await api.generateCoin(prompt);
 
-            const result = await openai.images.generate({
-                model: 'gpt-image-1.5',
-                prompt,
-                size: '1024x1024',
-                quality: 'high',
-                output_format: 'png',
-                background: 'transparent'
-            });
+            const imageSrc = result.image;
 
-            const generatedImage = result.data?.[0];
-
-            if (!generatedImage) {
+            if (!imageSrc) {
                 throw new Error('No image was returned from OpenAI.');
-            }
-
-            let imageSrc;
-
-            if (generatedImage.b64_json) {
-                imageSrc = `data:image/png;base64,${generatedImage.b64_json}`;
-            } else if (generatedImage.url) {
-                imageSrc = generatedImage.url;
-            } else {
-                throw new Error('Unknown image response format.');
             }
 
             socket?.emit(
@@ -166,6 +144,8 @@ function CoinGeneration({setGeneratedCoinSrc}) {
 
         } catch (error) {
             console.error('OpenAI image generation error:', error);
+        
+            socket?.emit('coin:generation:failed');
 
             alert(
                 error?.message ||

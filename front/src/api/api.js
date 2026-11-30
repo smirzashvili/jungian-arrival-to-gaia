@@ -144,3 +144,28 @@ export const saveProgress = async (sessionToken, currentStep) => {
         throw err;
     }
 };
+
+
+export const generateCoin = async (prompt) => {
+    try {
+        const response = await axios.post(
+            `${baseUrl}/api/coins/generate`,
+            { prompt },
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                withCredentials: true,
+            }
+        );
+
+        return response.data;
+    } catch (error) {
+        const message =
+            error.response?.data?.message ||
+            error.response?.data?.error ||
+            'Image generation failed';
+
+        throw new Error(message);
+    }
+};
