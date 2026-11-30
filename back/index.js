@@ -26,6 +26,7 @@ const allowedOrigins = [
   'http://localhost:3001',
   'http://192.168.0.100:5173',
   'http://192.168.0.100:3001',
+  'https://jungian-arrival-to-gaia.onrender.com',
 ];
 
 const server = http.createServer(app);
