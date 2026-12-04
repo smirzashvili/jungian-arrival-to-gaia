@@ -30,19 +30,24 @@ export const createJourney = async (req, res) => {
 
         const createdClient = clientResult.rows[0];
 
+        const coachId = req.user.role === 'COACH'
+            ? req.user.userId
+            : null;
+
         // Create journey
         const journeyResult = await client.query(
             `
             INSERT INTO journeys (
                 client_id,
+                coach_id,
                 status,
                 current_stage,
                 current_step
             )
-            VALUES ($1, 'ACTIVE', 0, 'COIN_SELECTION')
+            VALUES ($1, $2, 'ACTIVE', 0, 'COIN_SELECTION')
             RETURNING *
             `,
-            [createdClient.id]
+            [createdClient.id, coachId]
         );
 
         const journey = journeyResult.rows[0];
@@ -111,13 +116,17 @@ export const createJourney = async (req, res) => {
     }
 };
 
+
 export const getJourneys = async (req, res) => {
     try {
-        const result = await pool.query(`
-           SELECT
+        const { role, userId } = req.user;
+
+        let query = `
+            SELECT
                 j.id,
                 j.client_id AS "clientId",
                 CONCAT_WS(' ', c.first_name, c.last_name) AS "clientName",
+                j.coach_id AS "coachId",
                 j.status,
                 j.current_stage AS "stage",
                 j.current_step AS "currentStep",
@@ -132,8 +141,18 @@ export const getJourneys = async (req, res) => {
                 ON gc.journey_id = j.id
             LEFT JOIN generated_pdfs gp
                 ON gp.journey_id = j.id
-            ORDER BY j.created_at DESC
-        `);
+        `;
+
+        const params = [];
+
+        if (role === 'COACH') {
+            query += ` WHERE j.coach_id = $1`;
+            params.push(userId);
+        }
+
+        query += ` ORDER BY j.created_at DESC`;
+
+        const result = await pool.query(query, params);
 
         res.json(result.rows);
     } catch (error) {

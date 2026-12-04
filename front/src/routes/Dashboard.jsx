@@ -13,6 +13,7 @@ function Dashboard() {
         const loadJourneys = async () => {
             try {
                 const data = await api.getJourneys();
+                console.log(data)
                 setJourneys(data);
             } catch (error) {
                 console.error('Failed to load journeys:', error);
@@ -36,9 +37,39 @@ function Dashboard() {
         }).format(new Date(date));
     };
 
-    const handleCopy = async (token) => {
+    const getUrlFromStep = (step) => {
+        const routeStepMap = [
+            {
+                path: '/coin-stages',
+                step: 'COIN_SELECTION',
+            },
+            {
+                path: '/coin-stage-info/1',
+                step: 'INTRODUCING_GODDESES',
+            },
+            {
+                path: '/coin-generation',
+                step: 'COIN_GENERATION',
+            },
+            {
+                path: '/qa',
+                step: 'FINAL_FORM',
+            },
+        ];
+
+        const matchedRoute = routeStepMap.find(
+            (item) => item.step === step
+        );
+
+        return matchedRoute?.path || '/';
+    }
+
+    const handleCopy = async (token, step) => {
+
+        const stepUrl = getUrlFromStep(step);
+
         const textToCopy =
-            `${window.location.origin}/session/${token}/coin-stages`;
+            `${window.location.origin}/session/${token}${stepUrl}`;
 
         try {
             if (navigator.clipboard && window.isSecureContext) {
@@ -152,9 +183,9 @@ function Dashboard() {
                             <div className="actions">
                                 <button
                                     onClick={() =>
-                                        handleCopy(journey.sessionToken)
+                                        handleCopy(journey.sessionToken, journey.currentStep)
                                     }
-                                    disabled={!journey.sessionToken}
+                                    // disabled={!journey.sessionToken}
                                 >
                                     Copy Link
                                 </button>

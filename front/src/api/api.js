@@ -4,7 +4,7 @@ const baseUrl = '' // ""
 // const baseUrl = 'http://192.168.0.100:3001'\
 
 
-export const createJourney = async (data) => {
+export const createJourney = async (data, accessToken = "local-coach-token-123") => {
     try {
         const response = await axios.post(
             `${baseUrl}/api/journeys`,
@@ -12,6 +12,7 @@ export const createJourney = async (data) => {
             {
                 headers: {
                     'Content-Type': 'application/json',
+                    Authorization: `Bearer ${accessToken}`,
                 },
                 withCredentials: true,
             }
@@ -24,16 +25,19 @@ export const createJourney = async (data) => {
             error.response?.data?.message ||
             'Something went wrong';
 
-        console.log(error)
+        console.error(error);
         throw new Error(message);
     }
 };
 
-export const getJourneys = async () => {
+export const getJourneys = async (accessToken = "local-coach-token-123") => {
     try {
         const response = await axios.get(
             `${baseUrl}/api/journeys`,
             {
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                },
                 withCredentials: true,
             }
         );
@@ -45,6 +49,7 @@ export const getJourneys = async () => {
             error.response?.data?.err ||
             'Something went wrong';
 
+        console.error(error);
         throw new Error(message);
     }
 };

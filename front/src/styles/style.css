@@ -776,7 +776,7 @@ button, a {
 .dashboard > .table .table-header,
 .dashboard > .table .table-row {
   display: grid;
-  grid-template-columns: 0.6fr 0.5fr 0.5fr 0.5fr 0.5fr 0.5fr 0.3fr 0.3fr 0.2fr;
+  grid-template-columns: 0.8fr 0.4fr 0.4fr 0.8fr 0.5fr 0.5fr 0.3fr 0.3fr 0.2fr;
   align-items: center;
   padding: calc(18px * var(--app-scale)) calc(24px * var(--app-scale));
   gap: calc(16px * var(--app-scale));

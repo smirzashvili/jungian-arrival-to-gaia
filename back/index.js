@@ -15,6 +15,7 @@ import CoinsRouter from './routes/coins.route.js';
 import initializeSocket from './socket/socket.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { authenticateSocket } from './socket/socketAuth.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,6 +39,7 @@ const io = new Server(server, {
     credentials: true,
   },
 });
+io.use(authenticateSocket);
 app.set('io', io);
 
 const limiter = rateLimit({
