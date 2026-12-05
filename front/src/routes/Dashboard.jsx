@@ -1,13 +1,17 @@
 
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
 import * as api from '../api/api';
+import { useAuth } from '../context/AuthContext';
 
 function Dashboard() {
     const [journeys, setJourneys] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
 
     const navigate = useNavigate();
+    const { user } = useAuth();
+
+    const isAdmin = user?.role === 'ADMIN';
 
     useEffect(() => {
         const loadJourneys = async () => {
@@ -90,6 +94,10 @@ function Dashboard() {
         }
     };
 
+    if(user?.role === 'CLIENT') {
+        return <Navigate to="/error" replace />;
+    }
+
     return (
         <div className="dashboard">
             <header className="header">
@@ -105,7 +113,8 @@ function Dashboard() {
             </header>
 
             <main className="table">
-                <div className="table-header">
+                <div className={`table-header ${isAdmin ? 'admin' : ''}`}>
+                    {isAdmin && <div>Coach</div>}
                     <div>Client</div>
                     <div>Status</div>
                     <div>Stage</div>
@@ -128,9 +137,14 @@ function Dashboard() {
                 ) : (
                     journeys.map((journey) => (
                         <div
-                            className="table-row"
+                            className={`table-row ${isAdmin ? 'admin' : ''}`}
                             key={journey.id}
                         >
+                            {isAdmin && (
+                                <div className="coach">
+                                    {journey.coachName || journey.coachId || 'Unassigned'}
+                                </div>
+                            )}
                             <div className="client">
                                 {journey.clientName || '—'}
                             </div>

@@ -3,6 +3,8 @@ export const verifyPlatformUser = async (token) => {
         return null;
     }
 
+    console.log(token)
+
     // Mock authentication is only allowed in local development.
     if (
         // process.env.NODE_ENV !== 'production' &&
@@ -18,7 +20,7 @@ export const verifyPlatformUser = async (token) => {
 
         if (token === "local-coach-token-123") {
             return {
-                userId: process.env.DEV_COACH_ID,
+                userId: "local-coach-001",
                 role: 'COACH',
             };
         }
@@ -44,7 +46,7 @@ export const authenticatePlatformUser = async (req, res, next) => {
         
         const user = await verifyPlatformUser(token);
         
-        console.log(token)
+        console.log(user)
         if (!user) {
             return res.status(401).json({
                 message: 'Invalid authentication token',

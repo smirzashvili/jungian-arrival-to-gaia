@@ -781,6 +781,10 @@ button, a {
   padding: calc(18px * var(--app-scale)) calc(24px * var(--app-scale));
   gap: calc(16px * var(--app-scale));
 }
+.dashboard > .table .table-header.admin,
+.dashboard > .table .table-row.admin {
+  grid-template-columns: 0.8fr 0.8fr 0.4fr 0.4fr 0.8fr 0.5fr 0.5fr 0.3fr 0.3fr 0.2fr;
+}
 .dashboard > .table .table-header {
   font-size: calc(18px * var(--app-scale));
   font-weight: 600;
@@ -834,6 +838,90 @@ button, a {
 }
 .dashboard > .table .actions button:hover {
   background: rgba(0, 0, 0, 0.13);
+}
+@media screen and (max-width: 1000px) and (orientation: portrait) {
+  .dashboard {
+    padding: 16px;
+    gap: 16px;
+  }
+  .dashboard > .header h1 {
+    font-size: 32px;
+  }
+  .dashboard > .header p {
+    font-size: 13px;
+  }
+  .dashboard > .header button {
+    padding: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .dashboard > .table {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dashboard > .table .table-header,
+  .dashboard > .table .table-row {
+    width: -moz-max-content;
+    width: max-content;
+    min-width: 1100px;
+    padding: 12px;
+    gap: 10px;
+    grid-template-columns: 140px 110px 90px 160px 140px 140px 110px 110px 110px;
+  }
+  .dashboard > .table .table-header.admin,
+  .dashboard > .table .table-row.admin {
+    grid-template-columns: 140px 140px 110px 90px 160px 140px 140px 110px 110px 110px;
+  }
+  .dashboard > .table .table-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+  }
+  .dashboard > .table .table-row {
+    min-height: 58px;
+    font-size: 13px;
+  }
+  .dashboard > .table .status {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+  .dashboard > .table .actions button {
+    padding: 7px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+@media screen and (max-width: 600px) and (orientation: portrait) {
+  .dashboard {
+    padding: 12px;
+    gap: 12px;
+  }
+  .dashboard > .header h1 {
+    font-size: 26px;
+  }
+  .dashboard > .header p {
+    font-size: 12px;
+  }
+  .dashboard > .header button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .dashboard > .table .table-header,
+  .dashboard > .table .table-row {
+    padding: 10px;
+    gap: 8px;
+  }
+  .dashboard > .table .table-header {
+    font-size: 11px;
+  }
+  .dashboard > .table .table-row {
+    font-size: 12px;
+  }
 }
 
 .error {

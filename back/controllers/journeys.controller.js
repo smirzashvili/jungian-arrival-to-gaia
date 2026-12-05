@@ -34,6 +34,8 @@ export const createJourney = async (req, res) => {
             ? req.user.userId
             : null;
 
+        console.log('here', req.user.role, req.user.userId)
+
         // Create journey
         const journeyResult = await client.query(
             `
@@ -127,6 +129,7 @@ export const getJourneys = async (req, res) => {
                 j.client_id AS "clientId",
                 CONCAT_WS(' ', c.first_name, c.last_name) AS "clientName",
                 j.coach_id AS "coachId",
+                NULL AS "coachName",
                 j.status,
                 j.current_stage AS "stage",
                 j.current_step AS "currentStep",
@@ -144,6 +147,8 @@ export const getJourneys = async (req, res) => {
         `;
 
         const params = [];
+
+        console.log(role, userId)
 
         if (role === 'COACH') {
             query += ` WHERE j.coach_id = $1`;

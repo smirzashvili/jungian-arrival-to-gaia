@@ -13,11 +13,15 @@ import DashboardIcon from './components/DashboardIcon';
 import Dashboard from './routes/Dashboard';
 import SessionRoute from './hoc/SessionRoute';
 import Error from './routes/Error';
+import { useAuth } from './context/AuthContext';
 
 function App() {
 
   useAppScale();
-   
+  
+  const { user } = useAuth();
+  const isAdminOrCoach = user?.role === 'ADMIN' || user?.role === 'COACH';
+
   const location = useLocation();
 
   const [activeGoddessIndex, setActiveGoddessIndex] = useState();
@@ -73,7 +77,7 @@ function App() {
         <>
           <FullScreenButton />
           <SoundIcon />
-          <DashboardIcon />
+          {isAdminOrCoach &&  <DashboardIcon /> }
         </>
       }
     </div>

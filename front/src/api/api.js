@@ -4,7 +4,7 @@ const baseUrl = '' // ""
 // const baseUrl = 'http://192.168.0.100:3001'\
 
 
-export const createJourney = async (data, accessToken = "local-coach-token-123") => {
+export const createJourney = async (data, accessToken = "local-admin-token-123") => {
     try {
         const response = await axios.post(
             `${baseUrl}/api/journeys`,
@@ -30,7 +30,7 @@ export const createJourney = async (data, accessToken = "local-coach-token-123")
     }
 };
 
-export const getJourneys = async (accessToken = "local-coach-token-123") => {
+export const getJourneys = async (accessToken = "local-admin-token-123") => {
     try {
         const response = await axios.get(
             `${baseUrl}/api/journeys`,
@@ -101,55 +101,6 @@ export const getSessionState = async (sessionToken) => {
         throw err;
     }
 };
-
-export const completeStage = async (sessionToken, stageNumber) => {
-    try {
-        const response = await axios.post(
-            `${baseUrl}/api/sessions/${sessionToken}/stages/${stageNumber}/complete`,
-            null,
-            {
-                withCredentials: true,
-            }
-        );
-
-        return response.data;
-    } catch (error) {
-        const message =
-            error.response?.data?.message ||
-            error.response?.data?.err ||
-            'Something went wrong';
-
-        const err = new Error(message);
-        err.status = error.response?.status;
-
-        throw err;
-    }
-};
-
-export const saveProgress = async (sessionToken, currentStep) => {
-    try {
-        const response = await axios.patch(
-            `${baseUrl}/api/sessions/${sessionToken}/progress`,
-            { currentStep },
-            {
-                withCredentials: true,
-            }
-        );
-
-        return response.data;
-    } catch (error) {
-        const message =
-            error.response?.data?.message ||
-            error.response?.data?.err ||
-            'Something went wrong';
-
-        const err = new Error(message);
-        err.status = error.response?.status;
-
-        throw err;
-    }
-};
-
 
 export const generateCoin = async (prompt) => {
     try {

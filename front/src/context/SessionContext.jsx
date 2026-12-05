@@ -5,9 +5,9 @@ import {
     useContext,
     useEffect,
     useState,
-} from "react";
+} from 'react';
 
-import * as api from "../api/api.js";
+import * as api from '../api/api.js';
 
 const SessionContext = createContext(null);
 
@@ -19,13 +19,13 @@ export const SessionProvider = ({ children, sessionToken }) => {
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState(null);
 
-    // Validate session token
+    // Validate client session
     const validateSession = useCallback(async () => {
         if (!sessionToken) {
             setSessionValid(false);
             return false;
         }
-        
+
         try {
             const data = await api.validateSessionToken(sessionToken);
 
@@ -33,16 +33,16 @@ export const SessionProvider = ({ children, sessionToken }) => {
 
             return data.valid;
         } catch (err) {
-            console.error("Session validation failed:", err);
+            console.error('Session validation failed:', err);
 
             setSessionValid(false);
-            setError(err.message || "Failed to validate session");
+            setError(err.message || 'Failed to validate session');
 
             return false;
         }
     }, [sessionToken]);
 
-    // Load session state
+    // Load journey state
     const getSession = useCallback(async () => {
         if (!sessionToken) return null;
 
@@ -51,13 +51,11 @@ export const SessionProvider = ({ children, sessionToken }) => {
 
             const data = await api.getSessionState(sessionToken);
 
-            console.log("session:", data)
-
             setSessionState(data);
 
             return data;
         } catch (err) {
-            setError(err.message || "Failed to load session");
+            setError(err.message || 'Failed to load session');
             throw err;
         }
     }, [sessionToken]);
@@ -87,17 +85,16 @@ export const SessionProvider = ({ children, sessionToken }) => {
                 if (!validation.valid) return;
 
                 const data = await api.getSessionState(sessionToken);
-            console.log("session:", data)
 
                 if (isMounted) {
                     setSessionState(data);
                 }
             } catch (err) {
-                console.error("Session initialization failed:", err);
+                console.error('Session initialization failed:', err);
 
                 if (isMounted) {
                     setSessionValid(false);
-                    setError(err.message || "Failed to initialize session");
+                    setError(err.message || 'Failed to initialize session');
                 }
             } finally {
                 if (isMounted) {
@@ -113,52 +110,16 @@ export const SessionProvider = ({ children, sessionToken }) => {
         };
     }, [sessionToken]);
 
-    // Save current step
-    const saveProgress = useCallback(async (step) => {
-        if (!sessionToken) return;
-
-        try {
-            setSaving(true);
-            setError(null);
-
-            const data = await api.saveProgress(sessionToken, step);
-
-            setSessionState(data);
-
-            return data;
-        } catch (err) {
-            setError(err.message || "Failed to save progress");
-            throw err;
-        } finally {
-            setSaving(false);
+    // A CLIENT is identified only after successful session validation
+    const user = sessionValid
+        ? {
+            userId: sessionState?.clientId ?? null,
+            role: 'CLIENT',
         }
-    }, [sessionToken]);
-
-    // Complete stage
-    const completeStage = useCallback(async (stageNumber) => {
-        if (!sessionToken) return;
-
-        try {
-            setSaving(true);
-            setError(null);
-
-            const data = await api.completeStage(
-                sessionToken,
-                stageNumber
-            );
-
-            setSessionState(data);
-
-            return data;
-        } catch (err) {
-            setError(err.message || "Failed to complete stage");
-            throw err;
-        } finally {
-            setSaving(false);
-        }
-    }, [sessionToken]);
+        : null;
 
     const value = {
+        user,
         sessionToken,
         sessionValid,
         sessionState,
@@ -168,15 +129,13 @@ export const SessionProvider = ({ children, sessionToken }) => {
         error,
 
         currentStage: sessionState?.currentStage ?? 1,
-        currentStep: sessionState?.currentStep ?? "COIN_SELECTION",
+        currentStep: sessionState?.currentStep ?? 'COIN_SELECTION',
         completedStages: sessionState?.completedStages ?? [],
         stages: sessionState?.stages ?? [],
         generatedCoinSrc: sessionState?.generatedCoinSrc ?? null,
 
         validateSession,
         getSession,
-        saveProgress,
-        completeStage,
     };
 
     return (
@@ -190,9 +149,7 @@ export const useSession = () => {
     const context = useContext(SessionContext);
 
     if (!context) {
-        throw new Error(
-            "useSession must be used inside SessionProvider"
-        );
+        throw new Error('useSession must be used inside SessionProvider');
     }
 
     return context;
