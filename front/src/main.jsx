@@ -9,12 +9,12 @@ import { AuthProvider } from './context/AuthContext.jsx';
 createRoot(document.getElementById('root')).render(
   // <StrictMode>
 
-    <AudioProvider>
+    <AuthProvider>
+      <AudioProvider>
       <Router>
-        <AuthProvider>
           <App />
-        </AuthProvider>
       </Router>
-    </AudioProvider>
+      </AudioProvider>
+    </AuthProvider>
   // </StrictMode>,
 )

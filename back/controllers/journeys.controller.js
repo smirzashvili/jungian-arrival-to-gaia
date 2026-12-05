@@ -136,7 +136,8 @@ export const getJourneys = async (req, res) => {
                 j.created_at AS "createdAt",
                 j.completed_at AS "completedAt",
                 gc.file_url AS "generatedCoinSrc",
-                gp.file_url AS "generatedPDFSrc"
+                gp.file_url AS "generatedPDFSrc",
+                sat.token_hash AS "sessionToken"
             FROM journeys j
             LEFT JOIN clients c
                 ON c.id = j.client_id
@@ -144,11 +145,11 @@ export const getJourneys = async (req, res) => {
                 ON gc.journey_id = j.id
             LEFT JOIN generated_pdfs gp
                 ON gp.journey_id = j.id
+            LEFT JOIN session_access_tokens sat
+                ON sat.journey_id = j.id
         `;
 
         const params = [];
-
-        console.log(role, userId)
 
         if (role === 'COACH') {
             query += ` WHERE j.coach_id = $1`;
