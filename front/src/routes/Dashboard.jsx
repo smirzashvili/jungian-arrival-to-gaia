@@ -9,15 +9,16 @@ function Dashboard() {
     const [isLoading, setIsLoading] = useState(true);
 
     const navigate = useNavigate();
-    const { user } = useAuth();
+    const { user, loading } = useAuth();
 
     const isAdmin = user?.role === 'ADMIN';
 
     useEffect(() => {
+        if (loading || !user?.token) return;
+
         const loadJourneys = async () => {
             try {
                 const data = await api.getJourneys();
-                console.log(data)
                 setJourneys(data);
             } catch (error) {
                 console.error('Failed to load journeys:', error);
@@ -27,7 +28,7 @@ function Dashboard() {
         };
 
         loadJourneys();
-    }, []);
+    }, [loading, user?.token]);
 
     const formatDate = (date) => {
         if (!date) return '—';
@@ -103,7 +104,10 @@ function Dashboard() {
             <header className="header">
                 <div>
                     <h1>Journeys</h1>
-                    <p>Manage your coaching journeys</p>
+                    <p>
+                        {user?.name ? `${user.name} (${isAdmin ? 'Admin' : 'Coach'}) · ` : ''}
+                        Manage your coaching journeys
+                    </p>
                 </div>
 
                 <button onClick={() => navigate(-1)}>

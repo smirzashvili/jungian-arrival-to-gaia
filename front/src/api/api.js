@@ -1,10 +1,36 @@
 import axios from 'axios';
 
 const baseUrl = '' // ""
-// const baseUrl = 'http://192.168.0.100:3001'\
+// const baseUrl = 'http://192.168.0.100:3001'
+// Coach/Admin session token (set by AuthContext after login).
+let platformAccessToken = null;
+
+export const setPlatformAccessToken = (token) => {
+    platformAccessToken = token;
+};
+
+const authHeader = (accessToken = platformAccessToken) =>
+    accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
+
+// Exchange the short-lived token from jungiancoachingschool.com for an app session.
+export const exchangeSsoToken = async (token) => {
+    try {
+        const response = await axios.post(`${baseUrl}/api/auth/sso`, { token });
+        return response.data; // { token, user }
+    } catch (error) {
+        throw new Error(error.response?.data?.message || 'Login failed');
+    }
+};
+
+export const getMe = async (accessToken) => {
+    const response = await axios.get(`${baseUrl}/api/auth/me`, {
+        headers: authHeader(accessToken),
+    });
+    return response.data.user;
+};
 
 
-export const createJourney = async (data, accessToken = "local-admin-token-123") => {
+export const createJourney = async (data, accessToken) => {
     try {
         const response = await axios.post(
             `${baseUrl}/api/journeys`,
@@ -12,7 +38,7 @@ export const createJourney = async (data, accessToken = "local-admin-token-123")
             {
                 headers: {
                     'Content-Type': 'application/json',
-                    Authorization: `Bearer ${accessToken}`,
+                    ...authHeader(accessToken),
                 },
                 withCredentials: true,
             }
@@ -30,14 +56,12 @@ export const createJourney = async (data, accessToken = "local-admin-token-123")
     }
 };
 
-export const getJourneys = async (accessToken = "local-admin-token-123") => {
+export const getJourneys = async (accessToken) => {
     try {
         const response = await axios.get(
             `${baseUrl}/api/journeys`,
             {
-                headers: {
-                    Authorization: `Bearer ${accessToken}`,
-                },
+                headers: authHeader(accessToken),
                 withCredentials: true,
             }
         );

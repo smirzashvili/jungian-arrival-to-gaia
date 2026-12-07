@@ -12,6 +12,7 @@ import { pool } from './db/index.js';
 import JourneysRouter from './routes/journeys.route.js';
 import SessionsRouter from './routes/sessions.route.js';
 import CoinsRouter from './routes/coins.route.js';
+import RoleAuthRouter from './routes/roleauth.route.js';
 import initializeSocket from './socket/socket.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -28,6 +29,7 @@ const allowedOrigins = [
   'http://192.168.0.100:5173',
   'http://192.168.0.100:3001',
   'https://jungian-arrival-to-gaia.onrender.com',
+  'https://heroinequestapp.jungiancoachingschool.com',
 ];
 
 const server = http.createServer(app);
@@ -74,6 +76,7 @@ app.use(express.static(path.join(__dirname, '/build/static')));
 app.use(express.static(path.join(__dirname, '/build/static/css')));
 app.use(express.static(path.join(__dirname, '/build/static/js')));
 
+app.use('/api/auth', RoleAuthRouter);
 app.use('/api/journeys', JourneysRouter);
 app.use('/api/sessions', SessionsRouter)
 app.use('/api/coins', CoinsRouter);
