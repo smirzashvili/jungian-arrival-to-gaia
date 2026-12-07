@@ -62,7 +62,6 @@ const initializeSocket = (io) => {
         ];
 
         const updateJourneyStep = async (route) => {
-            console.log(route);
 
             const normalizedRoute = route.startsWith('../')
                 ? route.replace('../', '/')
@@ -76,12 +75,6 @@ const initializeSocket = (io) => {
             if (!matchedRoute) {
                 throw new Error(`Invalid journey route: ${route}`);
             }
-
-            console.log({
-                route,
-                matchedRoute,
-                valueToSave: matchedRoute?.step,
-            });
 
             await pool.query(
                 `UPDATE journeys

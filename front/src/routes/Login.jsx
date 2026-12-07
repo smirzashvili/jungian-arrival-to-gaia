@@ -39,7 +39,6 @@ function Login() {
             lastName: state.lastName,
         })
         const journey = await api.createJourney(reqData);
-        console.log('Created journey:', journey);
         
         setIsCreating(false);
 
