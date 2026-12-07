@@ -15,13 +15,12 @@ export const generateCoin = async (req, res) => {
         }
 
         const result = await openai.images.generate({
-            model: 'gpt-image-1.5',
+            model: 'gpt-image-2.6-flare',
             prompt,
-            n: 1,
             size: '1024x1024',
             output_format: 'png',
             background: 'transparent',
-            quality: 'high',
+            quality: 'medium',
         });
 
         res.json({
