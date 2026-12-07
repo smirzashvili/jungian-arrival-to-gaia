@@ -583,7 +583,8 @@ button, a {
   font-size: calc(42px * var(--app-scale));
   margin: calc(16px * var(--app-scale));
 }
-.final > .box .printContainer p, .final > .box .printContainer blockquote {
+.final > .box .printContainer p,
+.final > .box .printContainer blockquote {
   font-size: calc(24px * var(--app-scale));
   margin-bottom: calc(8px * var(--app-scale));
 }
@@ -659,6 +660,64 @@ button, a {
   display: flex;
   z-index: 2;
 }
+.final.pdf-export {
+  height: auto !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  background-image: none !important;
+  align-items: flex-start !important;
+}
+.final.pdf-export .controlButtons,
+.final.pdf-export .backgroundSymbol {
+  display: none !important;
+}
+.final.pdf-export > .box {
+  width: 80% !important;
+  padding: 40px !important;
+}
+.final.pdf-export > .box.hasDone {
+  width: 80% !important;
+}
+.final.pdf-export .printContainer {
+  gap: 64px !important;
+}
+.final.pdf-export .printContainer h1 {
+  font-size: 58px !important;
+  margin-bottom: 32px !important;
+}
+.final.pdf-export .printContainer h2 {
+  font-size: 42px !important;
+  margin: 16px !important;
+}
+.final.pdf-export .printContainer p,
+.final.pdf-export .printContainer blockquote {
+  font-size: 24px !important;
+  margin-bottom: 8px !important;
+}
+.final.pdf-export .printContainer .signature-name {
+  font-size: 42px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+}
+.final.pdf-export .printContainer .signature-input-container {
+  display: none !important;
+}
+.final.pdf-export .printContainer .goddessesContainer {
+  display: flex !important;
+  gap: 120px !important;
+  width: 70% !important;
+}
+.final.pdf-export .printContainer .goddessesContainer > .item > img {
+  width: 122px !important;
+}
+.final.pdf-export .printContainer .goddessesContainer > .item > h1 {
+  font-size: 36px !important;
+  line-height: 20px !important;
+}
+.final.pdf-export .printContainer .generatedCoin {
+  display: block !important;
+  width: 40% !important;
+}
 @media screen and (max-width: 1000px) and (orientation: portrait) {
   .final {
     align-items: flex-start;
@@ -700,7 +759,8 @@ button, a {
     margin: 16px 0 8px 0;
     font-weight: bold;
   }
-  .final > .box .printContainer p, .final > .box .printContainer blockquote {
+  .final > .box .printContainer p,
+  .final > .box .printContainer blockquote {
     font-size: 18px;
     margin-bottom: 0;
   }
