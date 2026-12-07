@@ -109,23 +109,102 @@ function Final({completedGoddesses, generatedCoinSrc}) {
     socket?.emit('final:screen', { hasDone: true });
   }
 
+  // Wait until React has rendered the updated PDF styles.
+  const waitForPaint = () => {
+      return new Promise((resolve) => {
+          requestAnimationFrame(() => {
+              requestAnimationFrame(resolve);
+          });
+      });
+  };
+
+  // Wait for images inside the PDF element.
+  const waitForImages = async (element) => {
+      const images = Array.from(element.querySelectorAll('img'));
+
+      await Promise.all(
+          images.map(async (img) => {
+              if (typeof img.decode === 'function') {
+                  try {
+                      await img.decode();
+                  } catch (error) {
+                      console.warn('Could not decode PDF image:', img.src);
+                  }
+                  return;
+              }
+
+              if (img.complete) return;
+
+              await new Promise((resolve) => {
+                  img.onload = resolve;
+                  img.onerror = resolve;
+              });
+          })
+      );
+  };
+
   const generatePdfBase64 = async () => {
+    const element = printRef.current;
+
+    if (!element) {
+        throw new Error('PDF content element was not found.');
+    }
+
+    // Wait for fonts.
+    await document.fonts.ready;
+
+    // Wait for images.
+    await waitForImages(element);
+
     const blob = await html2pdf()
-      .set({
-        margin: 0,
-        filename: 'commitment-contract.pdf',
-        image: { type: 'jpeg', quality: 0.95 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      })
-      .from(printRef.current)
-      .outputPdf('blob');
+        .set({
+            margin: 0,
+            filename: 'commitment-contract.pdf',
+
+            image: {
+                type: 'jpeg',
+                quality: 0.95,
+            },
+
+            html2canvas: {
+                scale: 2,
+                useCORS: true,
+                allowTaint: false,
+                backgroundColor: '#ffffff',
+                logging: false,
+
+                // Use a consistent desktop viewport for PDF rendering.
+                windowWidth: 1440,
+                scrollX: 0,
+                scrollY: 0,
+            },
+
+            jsPDF: {
+                unit: 'mm',
+                format: 'a4',
+                orientation: 'portrait',
+            },
+        })
+        .from(element)
+        .outputPdf('blob');
 
     return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onloadend = () => resolve(reader.result.split(',')[1]); // strip "data:application/pdf;base64,"
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
+        const reader = new FileReader();
+
+        reader.onloadend = () => {
+            const result = reader.result;
+
+            if (typeof result !== 'string') {
+                reject(new Error('Could not convert PDF to Base64.'));
+                return;
+            }
+
+            resolve(result.split(',')[1]);
+        };
+
+        reader.onerror = reject;
+
+        reader.readAsDataURL(blob);
     });
   };
 
@@ -133,30 +212,35 @@ function Final({completedGoddesses, generatedCoinSrc}) {
     if (!socket || isSaving) return;
 
     try {
-      setIsSaving(true);
+        setIsSaving(true);
 
-      // 2. Wait for React to commit and the browser to paint the new styles
-      await new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve))
-      );
+        // Allow React to apply the .pdf-export class.
+        await waitForPaint();
 
-      const pdfBase64 = await generatePdfBase64();
+        const pdfBase64 = await generatePdfBase64();
 
-      // .timeout() makes the callback's first arg an error if the server never acks
-      socket.timeout(60000).emit('final:pdf:save', { pdfBase64 }, (err, response) => {
-        setIsSaving(false);
+        socket.timeout(60000).emit(
+            'final:pdf:save',
+            { pdfBase64 },
+            (err, response) => {
+                setIsSaving(false);
 
-        if (err || !response?.success) {
-          console.error('PDF save failed', err || response?.message);
-          return;
-        }
+                if (err || !response?.success) {
+                    console.error(
+                        'PDF save failed:',
+                        err || response?.message
+                    );
+                    return;
+                }
 
-        // Optionally open/download it:
-        window.open(response.pdfUrl, '_blank');
-      });
+                if (response.pdfUrl) {
+                    window.open(response.pdfUrl, '_blank');
+                }
+            }
+        );
     } catch (error) {
-      console.error('PDF generation failed:', error);
-      setIsSaving(false);
+        console.error('PDF generation failed:', error);
+        setIsSaving(false);
     }
   };
 
