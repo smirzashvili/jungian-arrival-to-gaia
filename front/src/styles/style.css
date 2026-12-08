@@ -679,23 +679,23 @@ button, a {
   width: 80% !important;
 }
 .final.pdf-export .printContainer {
-  gap: 64px !important;
+  gap: 42px !important;
 }
 .final.pdf-export .printContainer h1 {
-  font-size: 58px !important;
-  margin-bottom: 32px !important;
+  font-size: 42px !important;
+  margin-bottom: 24px !important;
 }
 .final.pdf-export .printContainer h2 {
-  font-size: 42px !important;
+  font-size: 32px !important;
   margin: 16px !important;
 }
 .final.pdf-export .printContainer p,
 .final.pdf-export .printContainer blockquote {
-  font-size: 24px !important;
-  margin-bottom: 8px !important;
+  font-size: 20px !important;
+  margin-bottom: 6px !important;
 }
 .final.pdf-export .printContainer .signature-name {
-  font-size: 42px !important;
+  font-size: 36px !important;
   height: 30px !important;
   line-height: 30px !important;
 }
@@ -711,7 +711,7 @@ button, a {
   width: 122px !important;
 }
 .final.pdf-export .printContainer .goddessesContainer > .item > h1 {
-  font-size: 36px !important;
+  font-size: 24px !important;
   line-height: 20px !important;
 }
 .final.pdf-export .printContainer .generatedCoin {

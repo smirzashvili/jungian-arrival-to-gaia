@@ -196,26 +196,26 @@
         }
 
         .printContainer {
-            gap: 64px !important;
+            gap: 42px !important;
 
             h1 {
-                font-size: 58px !important;
-                margin-bottom: 32px !important;
+                font-size: 42px !important;
+                margin-bottom: 24px !important;
             }
 
             h2 {
-                font-size: 42px !important;
+                font-size: 32px !important;
                 margin: 16px !important;
             }
 
             p,
             blockquote {
-                font-size: 24px !important;
-                margin-bottom: 8px !important;
+                font-size: 20px !important;
+                margin-bottom: 6px !important;
             }
 
             .signature-name {
-                font-size: 42px !important;
+                font-size: 36px !important;
                 height: 30px !important;
                 line-height: 30px !important;
             }
@@ -235,7 +235,7 @@
                     }
 
                     & > h1 {
-                        font-size: 36px !important;
+                        font-size: 24px !important;
                         line-height: 20px !important;
                     }
                 }
