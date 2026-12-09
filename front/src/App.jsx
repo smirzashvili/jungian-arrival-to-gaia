@@ -14,8 +14,22 @@ import Dashboard from './routes/Dashboard';
 import SessionRoute from './hoc/SessionRoute';
 import Error from './routes/Error';
 import { useAuth } from './context/AuthContext';
+import coinStagesData from './data/coinStages';
 
 function App() {
+
+  //preload some imgaes
+  useEffect(() => {
+    coinStagesData.forEach((stage) => {
+      const link = document.createElement('link');
+
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = stage.img;
+
+      document.head.appendChild(link);
+    });
+  }, []);
 
   useAppScale();
   
