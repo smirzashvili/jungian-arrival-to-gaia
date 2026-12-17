@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { pool } from '../db/index.js';
+import { deleteFromR2 } from '../utils/r2.js';
 
 export const createJourney = async (req, res) => {
     const { firstName, lastName } = req.body;
@@ -89,7 +90,7 @@ export const createJourney = async (req, res) => {
             )
             VALUES ($1, $2)
             `,
-            [journey.id, tokenHash]
+            [journey.id, rawToken]
         );
 
         await client.query('COMMIT');
@@ -101,7 +102,7 @@ export const createJourney = async (req, res) => {
             status: journey.status,
             currentStage: journey.current_stage,
             currentStep: journey.current_step,
-            sessionToken: tokenHash,
+            sessionToken: rawToken,
         });
     } catch (error) {
         await client.query('ROLLBACK');
@@ -167,5 +168,134 @@ export const getJourneys = async (req, res) => {
         res.status(500).json({
             message: 'Failed to load journeys',
         });
+    }
+};
+
+export const deleteJourney = async (req, res) => {
+    const { id } = req.params;
+    const { role, userId } = req.user;
+
+    console.log(id, role, userId);
+
+    if (!['ADMIN', 'COACH'].includes(role)) {
+        return res.status(403).json({
+            message: 'You are not authorized to delete journeys',
+        });
+    }
+
+    const client = await pool.connect();
+
+    try {
+        await client.query('BEGIN');
+
+        // Check journey ownership.
+        const journeyResult = await client.query(
+            `
+            SELECT id
+            FROM journeys
+            WHERE id = $1
+              AND ($2 = 'ADMIN' OR coach_id::text = $3)
+            FOR UPDATE
+            `,
+            [id, role, String(userId)]
+        );
+
+        if (journeyResult.rows.length === 0) {
+            await client.query('ROLLBACK');
+
+            return res.status(404).json({
+                message: 'Journey not found or you are not authorized to delete it',
+            });
+        }
+
+        // Get generated coin URLs.
+        const coinsResult = await client.query(
+            `
+            SELECT file_url
+            FROM generated_coins
+            WHERE journey_id = $1
+            `,
+            [id]
+        );
+
+        // Get generated PDF URLs.
+        const pdfsResult = await client.query(
+            `
+            SELECT file_url
+            FROM generated_pdfs
+            WHERE journey_id = $1
+            `,
+            [id]
+        );
+
+        const filesToDelete = [
+            ...coinsResult.rows.map(row => row.file_url),
+            ...pdfsResult.rows.map(row => row.file_url),
+        ].filter(Boolean);
+
+        // Delete database records.
+        await client.query(
+            'DELETE FROM session_access_tokens WHERE journey_id = $1',
+            [id]
+        );
+
+        await client.query(
+            'DELETE FROM journey_stages WHERE journey_id = $1',
+            [id]
+        );
+
+        await client.query(
+            'DELETE FROM generated_coins WHERE journey_id = $1',
+            [id]
+        );
+
+        await client.query(
+            'DELETE FROM generated_pdfs WHERE journey_id = $1',
+            [id]
+        );
+
+        await client.query(
+            'DELETE FROM journeys WHERE id = $1',
+            [id]
+        );
+
+        await client.query('COMMIT');
+
+        // Delete generated files from Cloudflare R2.
+        const deletionResults = await Promise.allSettled(
+            filesToDelete.map(fileUrl => deleteFromR2(fileUrl))
+        );
+
+        const failedDeletions = deletionResults
+            .map((result, index) => ({
+                result,
+                fileUrl: filesToDelete[index],
+            }))
+            .filter(item => item.result.status === 'rejected');
+
+        if (failedDeletions.length > 0) {
+            console.error(
+                'Some R2 files could not be deleted:',
+                failedDeletions
+            );
+        }
+
+        return res.json({
+            message: 'Journey deleted successfully',
+            id,
+            r2FilesDeleted: filesToDelete.length - failedDeletions.length,
+            r2FilesFailed: failedDeletions.length,
+        });
+
+    } catch (error) {
+        await client.query('ROLLBACK');
+
+        console.error('Failed to delete journey:', error);
+
+        return res.status(500).json({
+            message: 'Failed to delete journey',
+        });
+    } finally {
+        client.release();
     }
 };

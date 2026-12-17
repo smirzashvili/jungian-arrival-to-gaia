@@ -836,14 +836,14 @@ button, a {
 .dashboard > .table .table-header,
 .dashboard > .table .table-row {
   display: grid;
-  grid-template-columns: 0.8fr 0.4fr 0.4fr 0.8fr 0.5fr 0.5fr 0.3fr 0.3fr 0.2fr;
+  grid-template-columns: 0.6fr 0.4fr 0.4fr 0.7fr 0.5fr 0.5fr 0.3fr 0.3fr 0.2fr 0.2fr;
   align-items: center;
   padding: calc(18px * var(--app-scale)) calc(24px * var(--app-scale));
   gap: calc(16px * var(--app-scale));
 }
 .dashboard > .table .table-header.admin,
 .dashboard > .table .table-row.admin {
-  grid-template-columns: 0.8fr 0.8fr 0.4fr 0.4fr 0.8fr 0.5fr 0.5fr 0.3fr 0.3fr 0.2fr;
+  grid-template-columns: 0.6fr 0.6fr 0.3fr 0.3fr 0.6fr 0.4fr 0.4fr 0.3fr 0.3fr 0.2fr 0.2fr;
 }
 .dashboard > .table .table-header {
   font-size: calc(18px * var(--app-scale));
@@ -851,7 +851,7 @@ button, a {
   color: rgba(0, 0, 0, 0.55);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
-.dashboard > .table .table-header div:last-child {
+.dashboard > .table .table-header div:nth-child(9), .dashboard > .table .table-header div:nth-child(10) {
   text-align: center;
 }
 .dashboard > .table .table-row {
@@ -866,6 +866,10 @@ button, a {
 }
 .dashboard > .table .table-row:hover {
   background-color: rgba(255, 255, 255, 0.65);
+}
+.dashboard > .table .table-row div:nth-child(9), .dashboard > .table .table-row div:nth-child(10) {
+  display: flex;
+  justify-content: center;
 }
 .dashboard > .table .status {
   display: inline-flex;
@@ -899,6 +903,13 @@ button, a {
 .dashboard > .table .actions button:hover {
   background: rgba(0, 0, 0, 0.13);
 }
+.dashboard > .table .actions .deleteButton {
+  background-color: #B83D44;
+  color: white;
+}
+.dashboard > .table .actions .deleteButton:hover {
+  background: #882025;
+}
 @media screen and (max-width: 1000px) and (orientation: portrait) {
   .dashboard {
     padding: 16px;
@@ -928,11 +939,11 @@ button, a {
     min-width: 1100px;
     padding: 12px;
     gap: 10px;
-    grid-template-columns: 140px 110px 90px 160px 140px 140px 110px 110px 110px;
+    grid-template-columns: 140px 110px 90px 160px 140px 140px 110px 110px 110px 100px;
   }
   .dashboard > .table .table-header.admin,
   .dashboard > .table .table-row.admin {
-    grid-template-columns: 140px 140px 110px 90px 160px 140px 140px 110px 110px 110px;
+    grid-template-columns: 160px 160px 110px 90px 160px 140px 140px 100px 100px 110px 60px;
   }
   .dashboard > .table .table-header {
     position: sticky;

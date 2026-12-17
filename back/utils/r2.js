@@ -1,4 +1,4 @@
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import crypto from 'node:crypto';
 
 const r2 = new S3Client({
@@ -46,4 +46,25 @@ export const uploadPdfToR2 = async (pdfBase64) => {
     }));
 
     return `${process.env.R2_PUBLIC_URL}/${key}`;
+};
+
+export const deleteFromR2 = async (fileUrl) => {
+    if (!fileUrl) return;
+
+    const publicUrl = process.env.R2_PUBLIC_URL.replace(/\/$/, '');
+
+    if (!fileUrl.startsWith(`${publicUrl}/`)) {
+        throw new Error('Invalid R2 file URL');
+    }
+
+    const key = decodeURIComponent(
+        fileUrl.slice(publicUrl.length + 1)
+    );
+
+    await r2.send(
+        new DeleteObjectCommand({
+            Bucket: process.env.R2_BUCKET_NAME,
+            Key: key,
+        })
+    );
 };

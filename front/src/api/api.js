@@ -149,3 +149,24 @@ export const generateCoin = async (prompt) => {
         throw new Error(message);
     }
 };
+
+
+export const deleteJourney = async (id, accessToken) => {
+    try {
+        const response = await axios.delete(
+            `${baseUrl}/api/journeys/${id}`,
+            {
+                headers: authHeader(accessToken),
+                withCredentials: true,
+            }
+        );
+
+        return response.data;
+    } catch (error) {
+        const message =
+            error.response?.data?.message ||
+            'Failed to delete journey';
+
+        throw new Error(message);
+    }
+};

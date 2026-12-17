@@ -99,6 +99,25 @@ function Dashboard() {
         return <Navigate to="/error" replace />;
     }
 
+    const handleDelete = async (journey) => {
+        const confirmed = window.confirm(
+            `Are you sure you want to permanently delete the journey for ${journey.clientName || 'this client'}?`
+        );
+
+        if (!confirmed) return;
+
+        try {
+            await api.deleteJourney(journey.id, user.token);
+
+            setJourneys(prev =>
+                prev.filter(item => item.id !== journey.id)
+            );
+        } catch (error) {
+            console.error('Failed to delete journey:', error);
+            alert(error.message);
+        }
+    };
+
     return (
         <div className="dashboard">
             <header className="header">
@@ -128,6 +147,7 @@ function Dashboard() {
                     <div>Generated Coin</div>
                     <div>Generated PDF</div>
                     <div>Session Link</div>
+                    <div>Actions</div>
                 </div>
 
                 {isLoading ? (
@@ -206,6 +226,17 @@ function Dashboard() {
                                     // disabled={!journey.sessionToken}
                                 >
                                     Copy Link
+                                </button>
+                            </div>
+                            <div className="actions">
+                                <button
+                                    className='deleteButton'
+                                    onClick={() =>
+                                        handleDelete(journey)
+                                    }
+                                    // disabled={!journey.sessionToken}
+                                >
+                                    Delete
                                 </button>
                             </div>
                         </div>
