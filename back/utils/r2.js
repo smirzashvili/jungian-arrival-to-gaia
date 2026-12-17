@@ -37,13 +37,15 @@ export const uploadPdfToR2 = async (pdfBase64) => {
 
     const key = `generated_pdfs/${crypto.randomUUID()}.pdf`;
 
-    await r2.send(new PutObjectCommand({
+    const res = await r2.send(new PutObjectCommand({
         Bucket: process.env.R2_BUCKET_NAME,
         Key: key,
         Body: buffer,
         ContentType: 'application/pdf',
         ContentDisposition: 'attachment; filename="arrival-to-gaia.pdf"',
     }));
+
+    console.log('pdf', res)
 
     return `${process.env.R2_PUBLIC_URL}/${key}`;
 };
@@ -61,10 +63,12 @@ export const deleteFromR2 = async (fileUrl) => {
         fileUrl.slice(publicUrl.length + 1)
     );
 
-    await r2.send(
+    const res =await r2.send(
         new DeleteObjectCommand({
             Bucket: process.env.R2_BUCKET_NAME,
             Key: key,
         })
     );
+
+    console.log('delete', res)
 };
