@@ -5,8 +5,8 @@ import { allowRoles } from "../middlewares/allowRoles.js";
 
 const JourneysRouter = express.Router()
 
-JourneysRouter.post('/', createJourney)
-JourneysRouter.get('/', getJourneys)
-JourneysRouter.delete('/:id', authenticatePlatformUser, deleteJourney);
+JourneysRouter.post('/', authenticatePlatformUser, allowRoles('ADMIN', 'COACH'), createJourney);
+JourneysRouter.get('/', authenticatePlatformUser, allowRoles('ADMIN', 'COACH'), getJourneys);
+JourneysRouter.delete('/:id', authenticatePlatformUser, allowRoles('ADMIN', 'COACH'), deleteJourney);
 
 export default JourneysRouter
