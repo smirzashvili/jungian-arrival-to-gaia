@@ -358,11 +358,6 @@ const initializeSocket = (io) => {
                 [journeyId, permanentImageUrl]
             );
 
-            // Send permanent URL to the other device
-            socket.to(room).emit('coin:generation:completed', {
-                imageUrl: permanentImageUrl,
-            });
-
             socket.to(room).emit('coin:generation:completed', { imageUrl: permanentImageUrl });
 
             callback?.({
